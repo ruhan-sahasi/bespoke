@@ -1348,7 +1348,7 @@ for (const b of [mon, sun]) b.onclick = () => { localStorage.setItem("answered",
       long = css => page(`<aside><h2>Opening hours</h2><p>${P}</p></aside><main><h1>Every reader</h1>${`<p>${P}</p>`.repeat(16)}</main>`, `body{margin:0}aside,main{padding:30px}${css}`),
       r = await run("look.mjs", [
         file("hours.html", long("")), "--as", "page", "--hand", /^HAND (\w+)/m.exec(d.out)[1], "--no-record", "--out", join(dir, "pinned"),
-        "--keep", "no-idea", "a plain notice", "--against", file("hours-too.html", long(BESIDE))
+        "--keep", "no-idea", "a plain notice", ...STILL, "--against", file("hours-too.html", long(BESIDE))
       ], home),
       briefs = [...r.out.matchAll(/Read (\/.+reader-\d\.md) and do what it says/g)].map(m => readFileSync(m[1], "utf8"));
     assert.equal(briefs.length, 2, r.out);
@@ -1371,7 +1371,7 @@ for (const b of [mon, sun]) b.onclick = () => { localStorage.setItem("answered",
         d = await run("deal.mjs", ["--job", "look-up", "--as", "page", "--tone", "calm", "--about", "library opening hours"], home),
         r = await run("look.mjs", [
           file(`${name}.html`, ours), "--as", "page", "--hand", /^HAND (\w+)/m.exec(d.out)[1], "--no-record", "--out", join(dir, name),
-          "--keep", "more-to-read", "both hold the same words", "--against", file(`${name}-too.html`, theirs)
+          "--keep", "more-to-read", "both hold the same words", ...STILL, "--against", file(`${name}-too.html`, theirs)
         ], home),
         briefs = [...r.out.matchAll(/Read (\/.+reader-\d\.md) and do what it says/g)].map(m => readFileSync(m[1], "utf8"));
       assert.equal(briefs.length, 2, r.out);

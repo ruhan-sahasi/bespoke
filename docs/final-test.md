@@ -377,13 +377,13 @@ The bread stall is the only page that was finished by the skill’s own rules, w
 ![A page about a student council’s budget, being scrolled: a striped tower of 48,000 dollars comes apart into five stacks, and further down the visitor sets a guess](pictures/live-council.gif)
 ![A page for a night market, being scrolled: the evening goes from yellow to dark and the string of bulbs lights up](pictures/live-market.gif)
 
-**The kettle lost**, on every question and with both judges. The ordinary page squashed its kettle by itself in the first seconds and had a slider for it in the first view. The skill’s page kept that for its foot. Since then the guide says that what a thing is known for happens first.
+**The kettle lost**, on every question and with both judges. The ordinary page squashed its kettle by itself in the first seconds and had a slider for it in the first view. The skill’s page kept that for the bottom of the page. Since then the guide says that what a thing is known for happens first.
 
 **What the judges held against the others.** The same few things came back on nearly every page: text too small beside a large picture, empty stretches while scrolling, a scene that holds longer than it has something new to show, and on a phone buttons or labels on top of the drawing. The guide has had a rule for each of them since. No page has been made with those rules yet.
 
 **What the script got wrong.** While the pages were being made, the checker turned out to be mistaken in three ways, and sent builders back for nothing: it did not see a drawing move when the page draws it anew each time, it pulled a slider that already stood at its end the wrong way, and it called words faint that were only waiting for their turn in a scene. All three are mended, each with a test.
 
-**What this does not show.** The judges are Claudes and saw films cut into still frames, not the pages themselves. The pages were made and judged in Chrome. Two of them, the night market and the student council’s money, were also scrolled once in Safari’s engine, and their scenes play there too. None has been tried in Firefox or on a real phone. And two judges for each page are few: they agree with each other more than people would.
+**What this does not show.** The judges are Claudes and saw films cut into still frames, not the pages themselves. The pages were made and judged in Chrome. Five of them, the bread stall, the climbing gym, the night market, the portfolio and the student council’s money, were also scrolled once in Safari’s engine, at the width of a desk and of a phone, and their scenes play there too. At the width of a phone two labels of the student council’s page run into each other and one leaves the screen. None has been tried in Firefox or on a real phone. And two judges for each page are few: they agree with each other more than people would.
 
 ## The twenty requests, and both answers to each
 
