@@ -876,6 +876,9 @@ async function collect(index, told, views) {
     };
   };
 
+  // How far apart the style wants the lines.
+  const lineOf = q => (q.lineHeight === "normal" ? parseFloat(q.fontSize) * 1.2 : parseFloat(q.lineHeight));
+
   const textPart = (el, s, turns, z, nodes, company) => {
     const by = grown(el),
       pad = k => (parseFloat(s[k]) || 0) * by,
@@ -892,8 +895,8 @@ async function collect(index, told, views) {
     cx.font = `${s.fontStyle} ${s.fontWeight} ${big}px ${s.fontFamily}`;
     const fm = cx.measureText("Hg"),
       natural = fm.fontBoundingBoxAscent + fm.fontBoundingBoxDescent;
-    const lh = s.lineHeight === "normal" ? natural : parseFloat(s.lineHeight) * by,
-      inside = s.listStylePosition === "inside";
+    const inside = s.listStylePosition === "inside";
+    let lh = s.lineHeight === "normal" ? natural : parseFloat(s.lineHeight) * by;
 
     // The words on the line where the mark of a list stands take it along, if PowerPoint knows its kind. An inside mark
     // that it does not know keeps its room.
@@ -905,9 +908,6 @@ async function collect(index, told, views) {
     if (li) mark.done = true;
     if (level && !li && inside) company = true;
 
-    // The range box is one natural line box tall per row; the CSS line box is centred on it.
-    box.y = ink.t - F.top - (lh - natural) / 2;
-    box.h = ink.b - ink.t + lh - natural;
     let align = sideOf(s);
     if (/flex|grid/.test(s.display) && s.justifyContent === "center") align = "center";
     if (/flex|grid/.test(s.display)) {
@@ -919,6 +919,14 @@ async function collect(index, told, views) {
       set = upright ? lines(texts, align === "left" ? box.x + F.left : null) : null,
       one = set ? !set.cuts.length : ink.rows === 1,
       soft = set ? set.cuts.filter(c => !c.hard) : [];
+
+    // Large words push the lines of a small paragraph apart. PowerPoint has one distance for all of its lines, so it gets
+    // the one that brings the last line to its place.
+    if (set?.apart > lh + 0.5 && texts.some(({ node: { parentElement: e } }) => lineOf(getComputedStyle(e)) * grown(e) > lh + 0.5)) lh = set.apart;
+
+    // The range box is one natural line box tall per row; the CSS line box is centred on it.
+    box.y = ink.t - F.top - (lh - natural) / 2;
+    box.h = ink.b - ink.t + lh - natural;
 
     // Words that follow or go round a picture or a label start where they start on the page.
     let first = 0;
@@ -954,9 +962,11 @@ async function collect(index, told, views) {
   };
 
   // Where the browser broke the lines. Also how wide a box has to be for its widest line (lo), and how wide it may be
-  // before the first word of some line would fit on the line above (hi). `left`: the edge that every line starts from.
+  // before the first word of some line would fit on the line above (hi), and how far apart the lines are.
+  // `left`: the edge that every line starts from.
   const lines = (texts, left) => {
-    const cuts = [];
+    const cuts = [],
+      feet = []; // the line on which each row stands, by its largest letters: a small mark may stand higher or lower
     let last = null,
       start = 0,
       lo = 0,
@@ -966,6 +976,13 @@ async function collect(index, told, views) {
     const settle = () => {
       if (word) hi = Math.min(hi, word.room + word.to - word.from);
       word = null;
+    };
+    const stand = (q, e, look) => {
+      const large = parseFloat(look.fontSize) * grown(e),
+        row = feet.at(-1);
+      if (row.large >= large) return;
+      cx.font = `${look.fontStyle} ${look.fontWeight} ${look.fontSize} ${look.fontFamily}`;
+      Object.assign(row, { large, y: q.bottom - cx.measureText("H").fontBoundingBoxDescent * grown(e) });
     };
     for (const { node, hard } of texts) {
       const s = node.nodeValue,
@@ -990,11 +1007,16 @@ async function collect(index, told, views) {
           beside = last && !fresh && q.left >= last.right - 1 && q.top < last.bottom; // small after large
         if (last && !beside && m - last.m > q.height * 0.5) {
           cuts.push({ node, i, hard: fresh });
+          feet.push({ large: 0 });
           settle();
           const split = !gap && !/[-–—]/.test(last.letter); // broken inside a word
           if (!fresh) word = { from: q.left, room: last.right - start + gap, split };
           start = left ?? q.left;
-        } else if (!last) start = left ?? q.left;
+        } else if (!last) {
+          start = left ?? q.left;
+          feet.push({ large: 0 });
+        }
+        stand(q, node.parentElement, look);
         if (word) word.to = q.right;
         if (word?.split || /[-–—\u2e80-\u9fff]/.test(s[i])) settle(); // a line may break here without a space
         lo = Math.max(lo, q.right - start);
@@ -1004,7 +1026,7 @@ async function collect(index, told, views) {
       }
     }
     settle();
-    return { cuts, lo, hi };
+    return { cuts, lo, hi, apart: feet.length > 1 ? (feet.at(-1).y - feet[0].y) / (feet.length - 1) : 0 };
   };
 
   // The same breaks as places in the words, counted in letters. White space does not count: the page may hold more of
@@ -1198,8 +1220,7 @@ async function collect(index, told, views) {
 
       // An empty cell has no height of its own on the page, but PowerPoint gives it that of one line. Where there is
       // less room than that, its letters are smaller.
-      const lineOf = q => (q.lineHeight === "normal" ? parseFloat(q.fontSize) * 1.2 : parseFloat(q.lineHeight)),
-        blank = (el, room) => {
+      const blank = (el, room) => {
           const q = getComputedStyle(el),
             lh = lineOf(q) * grown(el),
             fit = lh > room ? Math.max(0, room) / lh : 1;

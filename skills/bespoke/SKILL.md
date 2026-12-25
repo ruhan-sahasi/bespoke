@@ -87,8 +87,11 @@ TROUBLE   what they say goes wrong for them, if anything: two things they mix up
           they will have to give in earnest, says which part it belongs to, and has nothing beside it that gives it
           away. The reason follows, and the ones they missed can be called up again
 AGAIN     in a tool: what they will do over and over (put in a cost, tick a day, find a name), and each thing it asks
-          them for then. Only what they named themselves; anything else is filled in already and seldom touched. The
-          rule that works on it is the one they gave, no finer, in a sentence they could repeat to somebody else
+          them for then: only what they named themselves. What is nearly always so is filled in (today); what differs
+          each time waits empty, so that nobody saves a guess. Beside it stand how to make an exception and what the
+          entry will do. The rule that works on it is the one they gave, no finer, in a sentence they could repeat to
+          somebody else. Each result has beside it, in figures, what it is made of, so that they can show it to
+          somebody who doubts it
 FIRST     everything in the first view, top to bottom, as real words and real things: the picture, the title, and only
           what the reader needs in order to start
 PICTURE   what is drawn, from which data or measurements, in the system's own way of drawing, in a place of its own:

@@ -292,6 +292,21 @@ test("small words after a large figure stay on its line", () => {
   assert.deepEqual(broken(s), ["2.4 million and 3.1 more"]);
 });
 
+test("large words inside a small paragraph keep the room between their lines", async () => {
+  const d = await deck(
+      "tall",
+      `p{position:absolute;left:100px;width:600px;margin:0;font:40px/1.1 Arial}b{font-size:80px;line-height:1}i{font-size:28px;line-height:60px;vertical-align:14px}`,
+      `<section><h2>Two answers</h2><p style="top:200px"><b>Can we start on Monday January 11?</b></p>
+      <p style="top:600px"><b>Who?</b> Somebody who knows the till and the regulars by name, every day from seven on.</p>
+      <p style="top:850px"><i>6</i> The senate can only decide when fifteen of its seats are filled.</p></section>`
+    ),
+    // in pixels of the page
+    apart = words => [...d.slide[0].matchAll(/<p:sp>.*?<\/p:sp>/gs)].map(m => m[0]).find(s => plain(s).join().includes(words)).match(/<a:spcPts val="(\d+)"/)[1] / 50;
+  assert.ok(Math.abs(apart("Can we start") - 80) < 1, `${apart("Can we start")} px from line to line, 80 on the page`);
+  assert.ok(apart("Who?") > 44 && apart("Who?") < 65, `${apart("Who?")} px, though only the first line has a large word`);
+  assert.ok(Math.abs(apart("The senate can") - 44) < 1, `${apart("The senate can")} px, though the raised number pushes nothing apart`);
+});
+
 test("a break stays where the look of the words changes, and never falls inside a word", () => {
   const [, , mixed, long] = shapes(slide[8]);
   assert.deepEqual(broken(mixed), ["aaaa bbbb cccc ddd", "eeee ffff"]);

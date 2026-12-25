@@ -186,6 +186,150 @@ These are the ten requests, with both answers by Opus 5.5.
 |---|---|
 | ![Laundry room poster, without the skill](pictures/laundry-room-rules-ten-more-without.jpg) | ![Laundry room poster, with the skill](pictures/laundry-room-rules-ten-more-with.jpg) |
 
+## The last trial runs
+
+All numbers above come from pieces that were made ten or more at a time. At the very end a few more were made the way you would make them, one to five at a time, most of them from requests nobody had used before. New Claudes looked at each pair: four compared the two, and two to four others did the reader’s jobs with both. This time they saw every section of a page, whatever menu it stood behind.
+
+| | The one they would send | More beautiful | Jobs done sooner with the skill’s piece, and without it | Would use the skill’s again |
+|---|---|---|---|---|
+| Statistics crib sheet, one page to print, Opus 5.6 | 4 of 4 | 4 of 4 | 6, 0 | 2 of 2 |
+| Economics study guide, web page, Opus 5.5 | 4 of 4 | 4 of 4 | **2, 10** | **0 of 4** |
+| Slides on smallpox, PowerPoint, Opus 5.5 | 4 of 4 | 4 of 4 | **0, 6** | **0 of 2** |
+
+So all twelve would have sent the skill’s piece and found it more beautiful, and two of the three ordinary ones were still the better tool. The slides were quicker to glance at while talking. The ordinary study guide let the student do more: sort ten cases into the very two things they had said they mix up, call up the questions they missed, and read everything on one page the night before.
+
+The skill’s own readers had chosen its study guide all the same, and that was the skill’s fault. The menu of its own page had been opened for them, but of the ordinary one they had seen only the first of eight sections. They had been asked what was too much, and never what was missing. And what the student had said goes wrong for them came third. So the skill was changed, in seven steps.
+
+**First step:**
+
+- The readers see every part a menu leads to, of both pieces.
+- They name what the other piece lets its reader learn, try out or decide that this one does not, and that goes in.
+- The plan has a place for what the person says goes wrong for them.
+
+**Second step, after two study guides:**
+
+- What goes wrong for them is what the first view and the picture are about. Short cases to try follow, and each asks for the whole answer the exam would want.
+- A graph or a form looks the way they will meet it in earnest.
+- The checker also looks whether a quiz shows its answers, holds every “up”, “down”, “more” and “less” against the picture, and puts examples into the formulas they stand beside. Two of these mistakes had got through. Six checkers with the old instructions all missed them, and seven with the new ones all found them.
+- What goes in after the content was checked is checked again. A wrong formula had come in that way. Tried on that piece, the second check found it three times out of three.
+
+**Third step, after an app:**
+
+- In a tool, the plan names what its reader will do over and over. That asks only for what they named themselves, and the rule it works by is the one they gave, no finer. The rent app had wanted to know for every shop which days it was for, and charged people for part of it.
+- The ordinary version of a tool opens with a few entries in it. It had come up empty, so the skill’s own readers never saw how much quicker it was to fill in.
+- The checker tries things in another order too, such as a cost that is put in after somebody has paid. That app then asked them for the whole sum again. Three checkers with the old instructions missed it, and three with the new ones found it.
+
+**Fourth step, after the third economics guide:**
+
+- A working stands one step to a line, and a question says which part it belongs to. Most of the readers had stumbled over sums run together in a paragraph.
+- The script points out a formula that goes on in the next line. The three study guides before this had ten, five and three of those, the ordinary ones one between them.
+
+**Fifth step, after a deck for a café owner:**
+
+- The title of a slide is the whole answer, with every figure it needs, in up to 16 words. The titles of that deck were short signs, and the explanation stood in a strip at the foot. The ordinary deck said it all in its titles, and all four readers got their answers from there. In a small test the first wording of this rule gave titles of 17 to 27 words, which is why it has a limit.
+- The title of the last slide says all of the decision: what, where, when, for how long and at what cost.
+- When this deck was made again, its own readers saw lines of text printed over each other. The converter had given large words inside a small paragraph the line spacing of the small ones. That is mended. In seven finished decks it changes 5 of 439 text boxes, and each is now closer to the page it was made from.
+
+**Sixth step, after the app was made again:**
+
+- In a tool, each result has the figures beside it that it is made of. The new app drew what each person owes for each day as a bar, with no amount on it. The ordinary one printed the amounts, and that is what ends an argument.
+- An entry form fills in only what is nearly always so. The new app had filled in who paid, and that is easily saved wrong. It also says how to make an exception.
+- The checker types in values that lie beyond what the page shows. An absence that ran into the next month had been cut short without a word.
+
+**Seventh step, after the slides on smallpox met their first opponent again:**
+
+- On every slide each colour and each kind of mark carries its name, even when an earlier slide said it. This deck drew people as squares, and nothing on the slide said that a red one was ill and a black one vaccinated. A room cannot turn back. In a small test on another topic, all 15 slides that used colours named them after the change, and 8 of 15 before it.
+- A figure the speaker says stands there as it is said, and large. That the new needle took a quarter of the vaccine had been drawn as “four times as far”.
+
+This is how the pieces made after each step did, all of them with Opus 5.5:
+
+| | The one they would send | More beautiful | Jobs done sooner with the skill’s piece, and without it | Would use the skill’s again | Mistakes in the content, with the skill and without it (serious ones in brackets) |
+|---|---|---|---|---|---|
+| **After the first step** | | | | | |
+| Discrete maths study guide | 4 of 4 | 4 of 4 | 8, 4 | 4 of 4 | 4 (1), 5 (1) |
+| Economics study guide, made again | 4 of 4 | 4 of 4 | 8, 4 | 2 of 4 | 3 (1), 3 |
+| The same guide against the stronger ordinary one of the first table | 4 of 4 | 4 of 4 | **1, 11** | **0 of 4** |  |
+| **After the second** | | | | | |
+| Spanish past tenses, one page to print | 4 of 4 | 4 of 4 | 5, 5 | 4 of 4 | 0, 0 |
+| Economics study guide, third try | 4 of 4 | 4 of 4 | 8, 4 | 3 of 4 | 2 (1), 7 (1) |
+| The same guide against the stronger ordinary one of the first table | 4 of 4 | 4 of 4 | 7, 5 | 2 of 4 |  |
+| Slides on smallpox, made again | 4 of 4 | 4 of 4 | 6, 5 | 3 of 4 | 1, 1 |
+| The same slides against the ordinary ones of the first table | 4 of 4 | 4 of 4 | **0, 9** | **0 of 4** |  |
+| Web app for four people who share a house | 4 of 4 | 4 of 4 | 4, 4 | **0 of 4** | 4 (2), 3 (1) |
+| Slides to win over a café owner, PowerPoint | 4 of 4 | 4 of 4 | **2, 10** | **0 of 4** | 2, 3 (2) |
+| Landing page for a start-up, shown to two groups | 8 of 8 | 8 of 8 | 20, 1 | 8 of 8 | 1 (1), 2 |
+| **After the third** | | | | | |
+| The app, made again | 4 of 4 | 4 of 4 | **3, 8** | **0 of 4** | 5 (1), 3 |
+| **After the fourth** | | | | | |
+| Linear algebra study guide | 4 of 4 | 4 of 4 | 10, 2 | 4 of 4 | 2, 4 (1) |
+| **After the fifth** | | | | | |
+| The slides for the café owner, made again | 4 of 4 | 4 of 4 | 9, 3 | 4 of 4 | 2 (1), 4 (1) |
+| The same slides against the ordinary ones of the first try | 4 of 4 | 4 of 4 | 7, 5 | 3 of 4 |  |
+| **After the sixth** | | | | | |
+| Web app that compares two job offers | 4 of 4 | 4 of 4 | 12, 0 | 4 of 4 | 3, 2 |
+
+Each of the 68 times that a new Claude compared two of these pieces, it would have sent the skill’s and found it more beautiful. Against the ordinary version made for it, readers did 95 jobs sooner with the skill’s piece and 50 sooner with the other; 11 were level.
+
+Three pieces could be held against the same strong ordinary one before and after the changes. For the economics guide the jobs went from 2, 10 to 7, 5, and for the café owner’s slides from 2, 10 to 7, 5. For the slides on smallpox nothing was gained: 0, 6 before and 0, 9 after. Their 6, 5 in the table was against an easier opponent. The last step came out of that.
+
+The skill’s own readers are a check and no proof. They passed the first deck for the café owner and both tries at the shared house, and new readers were quicker with the ordinary ones. They turned down the landing page and the second café deck, three times each, and both were handed over with a note that said so. All the new Claudes that saw those two against the ordinary version made for them would have sent the skill’s piece.
+
+### Discrete maths study guide
+
+> my discrete math final is on tuesday, can you make me an interactive study guide i can work through on my laptop, one html file. its the counting and probability part: sum and product rule, permutations, combinations, stars and bars, inclusion exclusion, pigeonhole, conditional probability and bayes. i always mix up when order matters and when it doesnt, and whether things can repeat. use small numbers i can check by hand. and practice problems at the end that tell me why i was wrong
+
+| Without the skill | With it |
+|---|---|
+| ![Discrete maths study guide, without the skill](pictures/counting-final-last-runs-without.jpg) | ![Discrete maths study guide, with the skill](pictures/counting-final-last-runs-with.jpg) |
+
+### Linear algebra study guide
+
+> my linear algebra midterm is monday. can you make me an interactive study guide i can go through on my laptop, one html file. its row reduction, pivots and free variables, null space and rank, determinants, eigenvalues and eigenvectors. use A = [1 2 1; 2 4 0; 3 6 1] for the row reduction part, it has one free variable, and B = [4 1; 2 3] for the eigenvalues, they are 5 and 2. i keep messing up signs when i row reduce, and i never know what to do with the free variable, like how you get from the rref to the null space. practice problems at the end with every step shown
+
+| Without the skill | With it |
+|---|---|
+| ![Linear algebra study guide, without the skill](pictures/matrix-midterm-last-runs-without.jpg) | ![Linear algebra study guide, with the skill](pictures/matrix-midterm-last-runs-with.jpg) |
+
+### Spanish past tenses, one page to print
+
+> spanish 3 test thursday on preterite vs imperfect. can you make me a one page pdf cheat sheet i can print and keep next to me while i do practice sentences? needs the regular endings for both for -ar -er -ir, the irregular preterites (ser/ir, hacer, tener, estar, decir, venir, poner), the three irregular imperfects, and when you use which. i always pick the wrong one when a sentence has both, like "i was sleeping when the phone rang"
+
+| Without the skill | With it |
+|---|---|
+| ![Spanish past tenses, one page to print, without the skill](pictures/spanish-past-last-runs-without.jpg) | ![Spanish past tenses, one page to print, with the skill](pictures/spanish-past-last-runs-with.jpg) |
+
+### Landing page for a start-up
+
+> i need a landing page for our startup, one html file. its called Halfpast. cafes near campus throw out good food every night. with halfpast they list whats left 30 minutes before they close, you get a box of it for $5 and pick it up before they lock the door. 14 cafes so far, 3100 boxes saved since september, the cafe keeps $4 of the 5. free app for iphone and android. people should get it in 5 seconds and download it, and cafe owners need to find where to sign up. i want movement and real design quality, it should be really unique and interactive, every startup page looks the same and mine always come out like that too
+
+| Without the skill | With it |
+|---|---|
+| ![Landing page for a start-up, without the skill](pictures/halfpast-page-last-runs-without.jpg) | ![Landing page for a start-up, with the skill](pictures/halfpast-page-last-runs-with.jpg) |
+
+### Slides to win over a café owner
+
+> powerpoint …, 6 or 7 slides. we present to the owner of a coffee shop next to campus on wednesday, 10 minutes, 8 people around a table with a tv. she asked us why mornings got slower. what we found: orders from 7 to 9am went from 118 a day in september to 84 in november. we timed 60 orders, average is 6 min 40 from door to drink: 4 min standing in line to pay, 2 min 10 making it, 30 sec until its handed over. of 212 people who came in 43 left without ordering. the place across the street has phone ordering and takes 2 min 30. our recommendation: a second register from 7 to 9 only. thats 2 hours of one person, $34 a day. she keeps about $4 of an average order so she needs 9 more orders a day to break even, we think she gets 20 to 25 back. what we want from her: try it for two weeks starting january 11. last time the client said at the end "ok so what do you want me to do", that cant happen again
+
+| Without the skill | With it |
+|---|---|
+| ![Slides to win over a café owner, without the skill](pictures/cafe-mornings-last-runs-without.jpg) | ![Slides to win over a café owner, with the skill](pictures/cafe-mornings-last-runs-with.jpg) |
+
+### Web app for four people who share a house
+
+> me and my 3 housemates (maya, jonah, priya, theo) split everything and every month it ends in an argument. can you make a small web app, one html file, that i keep open on my laptop, where i put in who paid for what and it says who owes who at the end of the month with as few payments as possible. rent is 3200, jonah pays it on the 1st, theo's room is tiny so he pays 650 and the other three split the rest evenly. the part that always goes wrong is when someone wasnt there for something, like priya was away for two weeks in november so she shouldnt pay for those groceries. it should still be there when i reopen it
+
+| Without the skill | With it |
+|---|---|
+| ![Web app for four people who share a house, without the skill](pictures/house-money-last-runs-without.jpg) | ![Web app for four people who share a house, with the skill](pictures/house-money-last-runs-with.jpg) |
+
+### Web app that compares two job offers
+
+> can you make me a little web app to compare two job offers over 4 years, one html file, i'll use it on my laptop. offer 1 is nyc, 145k base, 20k bonus a year, 80k stock that vests over 4 years, 25k signing, rent there is about 3400 a month. offer 2 is chicago, 128k base, 30k bonus a year, 15k signing, no stock, rent about 2100. i want to change any of the numbers and see what happens, like if the stock ends up worth half. every time i do this in my head i get a different answer and my parents keep asking me how i got it
+
+| Without the skill | With it |
+|---|---|
+| ![Web app that compares two job offers, without the skill](pictures/job-offers-last-runs-without.jpg) | ![Web app that compares two job offers, with the skill](pictures/job-offers-last-runs-with.jpg) |
+
 ## The twenty requests, and both answers to each
 
 These are the pieces made with Opus 5.5. One request, choosing between four apartments, is in the numbers but not shown here, because the addresses invented for it read like real ones.

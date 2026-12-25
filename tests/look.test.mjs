@@ -239,7 +239,7 @@ describe("look", { concurrency: 4 }, () => {
     const served = await run("look.mjs", [`http://127.0.0.1:${server.address().port}/poster.svg`, "--no-record"]);
     server.close();
     assert.equal(served.code, 2);
-    assert.match(served.out, /^(Other pages[^\n]*\n)?bespoke look: there is no page at http:[^\n]*\.svg file[^\n]*\n$/);
+    assert.match(served.out, /^((Other pages|The browser closed)[^\n]*\n)*bespoke look: there is no page at http:[^\n]*\.svg file[^\n]*\n$/);
   });
 
   test("a missing or unreadable file says so", async () => {

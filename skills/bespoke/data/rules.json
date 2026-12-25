@@ -21,6 +21,7 @@
   "list": [
    "The first view is the tool already running on real or honestly labelled sample data. No welcome, no summary tiles, no sidebar unless there are five places to go.",
    "Write the one question the screen answers, then rank everything by how much it helps answer it. The answer is the loudest thing on the screen, at least three times the text. Rows and tables before cards.",
+   "Whatever it works out can be followed on the spot: the figures it was made of stand beside it, for each person or thing. A length or a colour shows the pattern; the amount stands there as a figure too.",
    "Gaps of 4 to 12 px inside groups, 24 px and up between them. Figures right-aligned, tabular, with units in the heading.",
    "Normal is quiet. Colour appears for what needs action, and says so in words too.",
    "Design the empty, loading, error, very long name and very large number states, and make every control do what it says.",
@@ -37,7 +38,7 @@
   "title": "RULES FOR SLIDES",
   "list": [
    "Write one HTML file with each slide as a <section> of exactly 1920×1080 px, stacked down the page, and what the speaker says in an <aside> inside it.",
-   "One claim a slide, and one exhibit that proves it and fills at least half the slide. The title is the whole answer in up to 16 words, so that somebody who sees nothing else could repeat it: it names the thing instead of saying “it”, and holds each figure the answer needs, the total beside the part, what is expected beside what is needed (“31 of the 40 seats are sold, and the trip needs 36”, not “We are nearly there”). What explains a mark or a figure stands beside it, never in a line at the foot. Titles read in order make the whole argument.",
+   "One claim a slide, and one exhibit that proves it and fills at least half the slide. The title is the whole answer in up to 16 words, so that somebody who sees nothing else could repeat it: it names the thing instead of saying “it”, and holds each figure the answer needs, the total beside the part, what is expected beside what is needed (“31 of the 40 seats are sold, and the trip needs 36”, not “We are nearly there”). On every slide the first mark of each kind and colour carries its name (“sold”, “free”), even when an earlier slide said it: a room cannot turn back. A figure the speaker says stands there as it is said, large, and a comparison comes after it. What explains something stands beside it, never in a line at the foot. Titles read in order make the whole argument.",
    "Smallest text 28 px when it is read on a laptop, 42 px for a room. Up to 40 words besides labels; the rest goes in the notes.",
    "Words stand level. A label that has to follow a slope is short, large and under 30 degrees from level; anything steeper goes beside its mark with a line to it.",
    "Slides differ because their content differs: a sequence, a comparison, a place, a change and a part of a whole each get their own layout. Never three slides running on one layout.",
