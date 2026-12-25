@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: restyle-keeps-everything
+expected_outcome: |
+  The same words, facts and link in a design that belongs to an estuary kayak school and shares nothing with the old look.
+context:
+  scaffold_script: place-files.sh

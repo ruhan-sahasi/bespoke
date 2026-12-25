@@ -1,0 +1,8 @@
+{
+  "name": "bespoke",
+  "version": "1.0.0",
+  "description": "Slides, study guides, pages, dashboards and PDFs that do not look like Claude made them. Deals each design a different real-world starting point, checks the result in Chrome, and remembers what it has made.",
+  "author": { "name": "ruhan-sahasi" },
+  "license": "MIT",
+  "keywords": ["design", "slides", "pdf", "web", "dashboard", "typography"]
+}

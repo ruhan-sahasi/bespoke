@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: deck-for-friends
+expected_outcome: |
+  Five slides that open in PowerPoint with editable text, each making one point with a drawing that shows it, readable from a sofa.

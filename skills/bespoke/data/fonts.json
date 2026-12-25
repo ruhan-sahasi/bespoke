@@ -1,0 +1,1689 @@
+{
+ "note": "Google Fonts, every spec checked 2026-12-23. URL: https://fonts.googleapis.com/css2?family=<spec>&display=swap",
+ "voices": {
+  "Engineering / signage": [
+   {
+    "web": "B612",
+    "spec": "B612:ital,wght@0,400;0,700;1,400;1,700",
+    "use": "both",
+    "partner": "B612 Mono",
+    "why": "Drawn and tested for aircraft cockpit screens; roomy, only 400 and 700 with italics"
+   },
+   {
+    "web": "B612 Mono",
+    "spec": "B612+Mono:ital,wght@0,400;0,700;1,400;1,700",
+    "use": "mono, labels",
+    "partner": "B612",
+    "why": "Cockpit mono; use where figures must not be confused"
+   },
+   {
+    "web": "Overpass",
+    "spec": "Overpass:ital,wght@0,100..900;1,100..900",
+    "use": "both",
+    "partner": "Overpass Mono",
+    "why": "Interpretation of US Highway Gothic road-sign letters"
+   },
+   {
+    "web": "Overpass Mono",
+    "spec": "Overpass+Mono:wght@300..700",
+    "use": "mono, labels",
+    "partner": "Overpass",
+    "why": "Road-sign mono, warmer than JetBrains Mono"
+   },
+   {
+    "web": "Saira",
+    "spec": "Saira:ital,wdth,wght@0,50..125,100..900;1,50..125,100..900",
+    "use": "display",
+    "partner": "Inria Serif",
+    "why": "Squared technical sans; swing wdth 50 to 125 for contrast inside one family"
+   },
+   {
+    "web": "Big Shoulders",
+    "spec": "Big+Shoulders:opsz,wght@10..72,100..900",
+    "use": "display from 32px",
+    "partner": "Chivo",
+    "why": "Made for the City of Chicago design system; tall, unreadable small"
+   },
+   {
+    "web": "Science Gothic",
+    "spec": "Science+Gothic:slnt,wdth,wght,CTRS@-10..0,50..200,100..900,0..85",
+    "use": "display, UI",
+    "partner": "STIX Two Text",
+    "why": "Modelled on Bank Gothic 1930-34; wdth 50 to 200 plus contrast axis"
+   },
+   {
+    "web": "Special Gothic",
+    "spec": "Special+Gothic:wdth,wght@75..125,400..700",
+    "use": "both",
+    "partner": "Special Gothic Expanded One",
+    "why": "Early 20th-century gothic, no italic; pairs with its own expanded and condensed cuts"
+   },
+   {
+    "web": "Stick No Bills",
+    "spec": "Stick+No+Bills:wght@200..800",
+    "use": "display",
+    "partner": "Sofia Sans",
+    "why": "Condensed stencil from a poster gallery in Galle; Latin and Sinhala"
+   },
+   {
+    "web": "Quantico",
+    "spec": "Quantico:ital,wght@0,400;0,700;1,400;1,700",
+    "use": "display, labels",
+    "partner": "B612",
+    "why": "Chamfered 30-degree military lettering"
+   },
+   {
+    "web": "Tektur",
+    "spec": "Tektur:wdth,wght@75..100,400..900",
+    "use": "display",
+    "partner": "Sometype Mono",
+    "why": "Octagonal curves, rectangular counters"
+   },
+   {
+    "web": "Strichpunkt Sans",
+    "spec": "Strichpunkt+Sans:wdth,wght@100..200,400..900",
+    "use": "display",
+    "partner": "Libertinus Serif",
+    "why": "Added 2026-05; wdth to 200 gives very wide grotesque headlines"
+   },
+   {
+    "web": "National Park",
+    "spec": "National+Park:wght@200..800",
+    "use": "both",
+    "partner": "Besley",
+    "why": "Routed letters of Rocky Mountain wooden trail signs"
+   },
+   {
+    "web": "Stardos Stencil",
+    "spec": "Stardos+Stencil:wght@400;700",
+    "use": "display",
+    "partner": "Old Standard TT",
+    "why": "Serif stencil: crates, archives, military stores"
+   },
+   {
+    "web": "Gidole",
+    "spec": "Gidole:wght@400",
+    "use": "captions, both",
+    "partner": "Courier Prime",
+    "why": "DIN 1451 variation; one weight, Greek and Cyrillic"
+   }
+  ],
+  "Transit / wayfinding / civic": [
+   {
+    "web": "Hammersmith One",
+    "spec": "Hammersmith+One:wght@400",
+    "use": "display",
+    "partner": "Cabin",
+    "why": "From the Johnston UK lettering tradition; figure 1 looks like capital I, so not for times or codes"
+   },
+   {
+    "web": "Cabin",
+    "spec": "Cabin:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700",
+    "use": "text",
+    "partner": "Hammersmith One",
+    "why": "Inspired by Johnston and Gill; wdth 75 to 100"
+   },
+   {
+    "web": "Sofia Sans",
+    "spec": "Sofia+Sans:ital,wght@0,1..1000;1,1..1000",
+    "use": "both",
+    "partner": "Sofia Sans Extra Condensed",
+    "why": "Commissioned for the city of Sofia; Greek and Cyrillic"
+   },
+   {
+    "web": "Sofia Sans Extra Condensed",
+    "spec": "Sofia+Sans+Extra+Condensed:ital,wght@0,1..1000;1,1..1000",
+    "use": "display",
+    "partner": "Sofia Sans",
+    "why": "Timetable and board headlines"
+   },
+   {
+    "web": "Pathway Extreme",
+    "spec": "Pathway+Extreme:ital,opsz,wdth,wght@0,8..144,75..100,100..900;1,8..144,75..100,100..900",
+    "use": "both",
+    "partner": "Manuale",
+    "why": "Optical size, width and weight axes with italics; quiet workhorse"
+   },
+   {
+    "web": "Radio Canada Big",
+    "spec": "Radio+Canada+Big:ital,wght@0,400..700;1,400..700",
+    "use": "display",
+    "partner": "Radio Canada",
+    "why": "The public broadcaster's headline cut"
+   },
+   {
+    "web": "Radio Canada",
+    "spec": "Radio+Canada:ital,wdth,wght@0,75..100,300..700;1,75..100,300..700",
+    "use": "text",
+    "partner": "Radio Canada Big",
+    "why": "The public broadcaster's text face, 2017"
+   },
+   {
+    "web": "Finlandica Headline",
+    "spec": "Finlandica+Headline:ital,wght@0,100..900;1,100..900",
+    "use": "display",
+    "partner": "Finlandica Text",
+    "why": "Finland's official typeface (Prime Minister's Office); axe-cut counters"
+   },
+   {
+    "web": "Finlandica Text",
+    "spec": "Finlandica+Text:ital,wght@0,100..900;1,100..900",
+    "use": "text",
+    "partner": "Finlandica Headline",
+    "why": "Text cut of the same; added 2026-05"
+   },
+   {
+    "web": "Signika",
+    "spec": "Signika:wght,GRAD@300..700,-30..0",
+    "use": "both",
+    "partner": "Andada Pro",
+    "why": "Drawn for wayfinding; GRAD axis changes weight without reflow"
+   },
+   {
+    "web": "Atkinson Hyperlegible Next",
+    "spec": "Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800",
+    "use": "text",
+    "partner": "Atkinson Hyperlegible Mono",
+    "why": "Braille Institute; for low-vision readers and dense forms"
+   },
+   {
+    "web": "Tilt Warp",
+    "spec": "Tilt+Warp:XROT,YROT@-45..45,-45..45",
+    "use": "display",
+    "partner": "Asap",
+    "why": "Shop-window sign painter's geometric"
+   },
+   {
+    "web": "Familjen Grotesk",
+    "spec": "Familjen+Grotesk:ital,wght@0,400..700;1,400..700",
+    "use": "both",
+    "partner": "Spectral",
+    "why": "Large ink traps that show at headline size"
+   },
+   {
+    "web": "League Gothic",
+    "spec": "League+Gothic:wdth@75..100",
+    "use": "display",
+    "partner": "Caladea",
+    "why": "Revival of Alternate Gothic 1903; wdth 75 to 100"
+   },
+   {
+    "web": "Michroma",
+    "spec": "Michroma:wght@400",
+    "use": "labels, short display",
+    "partner": "Encode Sans",
+    "why": "1960s Microgramma genre; very wide, keep under four words"
+   },
+   {
+    "web": "Krona One",
+    "spec": "Krona+One:wght@400",
+    "use": "display",
+    "partner": "Inria Sans",
+    "why": "From hand lettering on early 20th-century Swedish posters"
+   }
+  ],
+  "Newspaper / editorial": [
+   {
+    "web": "Libre Caslon Condensed",
+    "spec": "Libre+Caslon+Condensed:ital,wght@0,400..700;1,400..700",
+    "use": "display",
+    "partner": "Chivo",
+    "why": "Added 2026-09-28; narrow news headline serif with italics"
+   },
+   {
+    "web": "Redaction",
+    "spec": "Redaction:ital,wght@0,400;0,700;1,400",
+    "use": "both",
+    "partner": "Archivo Narrow",
+    "why": "Rooted in Times and Century Schoolbook, the faces of US court papers; Redaction 10 to 100 are decayed cuts"
+   },
+   {
+    "web": "Roboto Serif",
+    "spec": "Roboto+Serif:ital,opsz,wdth,wght,GRAD@0,8..144,50..150,100..900,-50..100;1,8..144,50..150,100..900,-50..100",
+    "use": "both",
+    "partner": "Archivo Narrow",
+    "why": "Black at wdth 50 is a strong tabloid head; optical sizes for text"
+   },
+   {
+    "web": "Playfair",
+    "spec": "Playfair:ital,opsz,wdth,wght@0,5..1200,87.5..112.5,300..900;1,5..1200,87.5..112.5,300..900",
+    "use": "both",
+    "partner": "Alegreya Sans",
+    "why": "The optical-size rebuild, not the worn Playfair Display; old-style figures"
+   },
+   {
+    "web": "Domine",
+    "spec": "Domine:wght@400..700",
+    "use": "both",
+    "partner": "Chivo",
+    "why": "Sturdy news text, no italic"
+   },
+   {
+    "web": "Noticia Text",
+    "spec": "Noticia+Text:ital,wght@0,400;0,700;1,400;1,700",
+    "use": "text",
+    "partner": "Asap",
+    "why": "Humanist slab for running news text"
+   },
+   {
+    "web": "Chivo",
+    "spec": "Chivo:ital,wght@0,100..900;1,100..900",
+    "use": "both",
+    "partner": "Domine",
+    "why": "Argentine grotesque, strong Black"
+   },
+   {
+    "web": "Manuale",
+    "spec": "Manuale:ital,wght@0,300..800;1,300..800",
+    "use": "text",
+    "partner": "Pathway Extreme",
+    "why": "Omnibus-Type press series"
+   },
+   {
+    "web": "Frank Ruhl Libre",
+    "spec": "Frank+Ruhl+Libre:wght@300..900",
+    "use": "both",
+    "partner": "Public Sans",
+    "why": "The standard Hebrew book and news face, with matched Latin"
+   },
+   {
+    "web": "Manufacturing Consent",
+    "spec": "Manufacturing+Consent:wght@400",
+    "use": "nameplate only",
+    "partner": "Libre Caslon Condensed",
+    "why": "Newspaper-masthead blackletter; one line per piece"
+   },
+   {
+    "web": "Six Caps",
+    "spec": "Six+Caps:wght@400",
+    "use": "huge display",
+    "partner": "Libre Caslon Text",
+    "why": "Extremely condensed; needs 80px or more"
+   },
+   {
+    "web": "Alumni Sans",
+    "spec": "Alumni+Sans:ital,wght@0,100..900;1,100..900",
+    "use": "display",
+    "partner": "Charis SIL",
+    "why": "From Impact-like black to hairline, italics"
+   },
+   {
+    "web": "Holtwood One SC",
+    "spec": "Holtwood+One+SC:wght@400",
+    "use": "display",
+    "partner": "Old Standard TT",
+    "why": "Wood-type poster caps"
+   },
+   {
+    "web": "Libre Bodoni",
+    "spec": "Libre+Bodoni:ital,wght@0,400..700;1,400..700",
+    "use": "both",
+    "partner": "Chivo",
+    "why": "From ATF Bodoni; use in place of Playfair Display"
+   }
+  ],
+  "Bookish": [
+   {
+    "web": "Literata",
+    "spec": "Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900",
+    "use": "both",
+    "partner": "Alegreya Sans",
+    "why": "Play Books reading face; opsz 7 to 72"
+   },
+   {
+    "web": "Alegreya",
+    "spec": "Alegreya:ital,wght@0,400..900;1,400..900",
+    "use": "text",
+    "partner": "Alegreya Sans",
+    "why": "Made for literature; old-style figures by default"
+   },
+   {
+    "web": "Alegreya Sans",
+    "spec": "Alegreya+Sans:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900",
+    "use": "text",
+    "partner": "Alegreya",
+    "why": "Calligraphic humanist sans; old-style figures by default"
+   },
+   {
+    "web": "Vollkorn",
+    "spec": "Vollkorn:ital,wght@0,400..900;1,400..900",
+    "use": "text",
+    "partner": "Ysabeau",
+    "why": "Dark, plain bread-and-butter text; old-style figures"
+   },
+   {
+    "web": "Ysabeau",
+    "spec": "Ysabeau:ital,wght@0,1..1000;1,1..1000",
+    "use": "text",
+    "partner": "Vollkorn",
+    "why": "Garamond skeleton as a sans; old-style figures"
+   },
+   {
+    "web": "Gentium Book Plus",
+    "spec": "Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700",
+    "use": "text",
+    "partner": "Andika",
+    "why": "Linguistics-grade coverage: Greek, Cyrillic, diacritics"
+   },
+   {
+    "web": "Libertinus Serif",
+    "spec": "Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700",
+    "use": "text",
+    "partner": "Libertinus Sans",
+    "why": "Academic book face from Linux Libertine"
+   },
+   {
+    "web": "Libertinus Sans",
+    "spec": "Libertinus+Sans:ital,wght@0,400;0,700;1,400",
+    "use": "text, captions",
+    "partner": "Libertinus Serif",
+    "why": "Flared humanist companion"
+   },
+   {
+    "web": "Brygada 1918",
+    "spec": "Brygada+1918:ital,wght@0,400..700;1,400..700",
+    "use": "both",
+    "partner": "Ancizar Sans",
+    "why": "Revival from Polish National Type Foundry matrices"
+   },
+   {
+    "web": "Piazzolla",
+    "spec": "Piazzolla:ital,opsz,wght@0,8..30,100..900;1,8..30,100..900",
+    "use": "both",
+    "partner": "Commissioner",
+    "why": "Angular, space-saving press serif; Greek and Cyrillic"
+   },
+   {
+    "web": "Faustina",
+    "spec": "Faustina:ital,wght@0,300..800;1,300..800",
+    "use": "text",
+    "partner": "Asap",
+    "why": "Press-series text serif with italics"
+   },
+   {
+    "web": "Ancizar Serif",
+    "spec": "Ancizar+Serif:ital,wght@0,300..900;1,300..900",
+    "use": "both",
+    "partner": "Ancizar Sans",
+    "why": "Universidad Nacional de Colombia identity, 300 to 900"
+   },
+   {
+    "web": "Inknut Antiqua",
+    "spec": "Inknut+Antiqua:wght@300;400;500;600;700;800;900",
+    "use": "display, short text",
+    "partner": "Ysabeau",
+    "why": "Heavy Venetian private-press flavour; needs line-height 1.7"
+   },
+   {
+    "web": "IM Fell English",
+    "spec": "IM+Fell+English:ital,wght@0,400;1,400",
+    "use": "display",
+    "partner": "Fanwood Text",
+    "why": "17th-century Oxford type with rough edges; do not set small"
+   },
+   {
+    "web": "Fanwood Text",
+    "spec": "Fanwood+Text:ital,wght@0,400;1,400",
+    "use": "text",
+    "partner": "IM Fell English",
+    "why": "Revival of Fairfield 1940; small on the body, set 15 percent larger"
+   },
+   {
+    "web": "Goudy Bookletter 1911",
+    "spec": "Goudy+Bookletter+1911:wght@400",
+    "use": "text, display",
+    "partner": "Cabin",
+    "why": "From Goudy's Kennerley; one weight"
+   },
+   {
+    "web": "Linden Hill",
+    "spec": "Linden+Hill:ital,wght@0,400;1,400",
+    "use": "text",
+    "partner": "Amarna",
+    "why": "From Goudy's Deepdene"
+   },
+   {
+    "web": "Cardo",
+    "spec": "Cardo:ital,wght@0,400;0,700;1,400",
+    "use": "text",
+    "partner": "Marcellus",
+    "why": "For classicists and biblical scholars; Greek and Hebrew"
+   },
+   {
+    "web": "Petrona",
+    "spec": "Petrona:ital,wght@0,100..900;1,100..900",
+    "use": "both",
+    "partner": "Anek Latin",
+    "why": "Asymmetric serifs, lively at headline size"
+   },
+   {
+    "web": "Castoro",
+    "spec": "Castoro:ital,wght@0,400..700;1,400..700",
+    "use": "text",
+    "partner": "Castoro Titling",
+    "why": "Dutch 16th-18th century synthesis; South Asian transliteration"
+   },
+   {
+    "web": "Besley",
+    "spec": "Besley:ital,wght@0,400..900;1,400..900",
+    "use": "both",
+    "partner": "National Park",
+    "why": "Clarendon with a full weight range and italics"
+   },
+   {
+    "web": "Neuton",
+    "spec": "Neuton:ital,wght@0,200;0,300;0,400;0,700;0,800;1,400",
+    "use": "text",
+    "partner": "Archivo Narrow",
+    "why": "Compact, dark, Dutch-leaning"
+   }
+  ],
+  "School / workbook": [
+   {
+    "web": "Andika",
+    "spec": "Andika:ital,wght@0,400;0,700;1,400;1,700",
+    "use": "text",
+    "partner": "Gentium Book Plus",
+    "why": "Designed for beginning readers: unmistakable a, g, I, l, 1"
+   },
+   {
+    "web": "ABeeZee",
+    "spec": "ABeeZee:ital,wght@0,400;1,400",
+    "use": "text",
+    "partner": "Betania Patmos",
+    "why": "Children's learning face; italic mirrors joined writing"
+   },
+   {
+    "web": "Betania Patmos",
+    "spec": "Betania+Patmos:wght@400",
+    "use": "handwriting model",
+    "partner": "ABeeZee",
+    "why": "Added 2026; plain literacy script, not decoration"
+   },
+   {
+    "web": "Playwrite IN",
+    "spec": "Playwrite+IN:wght@100..400",
+    "use": "handwriting model",
+    "partner": "Andika",
+    "why": "Indian school handwriting model"
+   },
+   {
+    "web": "Playwrite GB S",
+    "spec": "Playwrite+GB+S:ital,wght@0,100..400;1,100..400",
+    "use": "handwriting model",
+    "partner": "Andika",
+    "why": "English school handwriting model"
+   },
+   {
+    "web": "Playwrite US Trad",
+    "spec": "Playwrite+US+Trad:wght@100..400",
+    "use": "handwriting model",
+    "partner": "Andika",
+    "why": "US traditional cursive model"
+   },
+   {
+    "web": "Edu NSW ACT Foundation",
+    "spec": "Edu+NSW+ACT+Foundation:wght@400..700",
+    "use": "handwriting model",
+    "partner": "ABeeZee",
+    "why": "Australian state school standard"
+   },
+   {
+    "web": "Schoolbell",
+    "spec": "Schoolbell:wght@400",
+    "use": "notes",
+    "partner": "Andika",
+    "why": "Second-grade printing; margin notes only"
+   },
+   {
+    "web": "Klee One",
+    "spec": "Klee+One:wght@400;600",
+    "use": "text, notes",
+    "partner": "Zen Kaku Gothic New",
+    "why": "Pencil-drawn Japanese textbook feel, calm enough for paragraphs"
+   },
+   {
+    "web": "Balsamiq Sans",
+    "spec": "Balsamiq+Sans:ital,wght@0,400;0,700;1,400;1,700",
+    "use": "diagram labels",
+    "partner": "Courier Prime",
+    "why": "Wireframe lettering; good on sketches and flowcharts"
+   },
+   {
+    "web": "Shantell Sans",
+    "spec": "Shantell+Sans:ital,wght,BNCE,INFM,SPAC@0,300..800,-100..100,0..100,0..100;1,300..800,-100..100,0..100,0..100",
+    "use": "informal both",
+    "partner": "Familjen Grotesk",
+    "why": "BNCE, INFM and SPAC axes tune how loose it looks"
+   },
+   {
+    "web": "Mali",
+    "spec": "Mali:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700",
+    "use": "notes",
+    "partner": "K2D",
+    "why": "From a sixth-grader's hand; Thai and Latin"
+   }
+  ],
+  "Sport": [
+   {
+    "web": "Graduate",
+    "spec": "Graduate:wght@400",
+    "use": "display",
+    "partner": "Mohave",
+    "why": "American college block letters"
+   },
+   {
+    "web": "Mohave",
+    "spec": "Mohave:ital,wght@0,300..700;1,300..700",
+    "use": "both",
+    "partner": "Zilla Slab",
+    "why": "Titling sans with italics; scoreboards"
+   },
+   {
+    "web": "Racing Sans One",
+    "spec": "Racing+Sans+One:wght@400",
+    "use": "display",
+    "partner": "Saira",
+    "why": "High-contrast slanted sans"
+   },
+   {
+    "web": "Anybody",
+    "spec": "Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900",
+    "use": "display",
+    "partner": "Encode Sans",
+    "why": "Eurostile plus 1990s; wdth 50 to 150"
+   },
+   {
+    "web": "Jersey 10",
+    "spec": "Jersey+10:wght@400",
+    "use": "display",
+    "partner": "Sometype Mono",
+    "why": "Knit-chart jersey letters, capitals 10 stitches high; siblings 15, 20, 25"
+   },
+   {
+    "web": "Tourney",
+    "spec": "Tourney:ital,wdth,wght@0,75..125,100..900;1,75..125,100..900",
+    "use": "display",
+    "partner": "Mohave",
+    "why": "Inline stadium numerals; solid at 900"
+   },
+   {
+    "web": "BBH Bartle",
+    "spec": "BBH+Bartle:wght@400",
+    "use": "display",
+    "partner": "Akt",
+    "why": "Ultra-wide caps, added 2025-12"
+   },
+   {
+    "web": "BBH Bogle",
+    "spec": "BBH+Bogle:wght@400",
+    "use": "display",
+    "partner": "Akt",
+    "why": "Condensed sibling"
+   },
+   {
+    "web": "Alumni Sans Collegiate One",
+    "spec": "Alumni+Sans+Collegiate+One:ital,wght@0,400;1,400",
+    "use": "display",
+    "partner": "Alumni Sans",
+    "why": "Outlined varsity; above 32pt"
+   },
+   {
+    "web": "Khand",
+    "spec": "Khand:wght@300;400;500;600;700",
+    "use": "display",
+    "partner": "Martel",
+    "why": "Compact Devanagari and Latin headlines"
+   }
+  ],
+  "Legal / institutional / office": [
+   {
+    "web": "Charis SIL",
+    "spec": "Charis+SIL:ital,wght@0,400;0,700;1,400;1,700",
+    "use": "text",
+    "partner": "Public Sans",
+    "why": "Literacy and linguistics text face; very wide Latin and Cyrillic coverage"
+   },
+   {
+    "web": "Courier Prime",
+    "spec": "Courier+Prime:ital,wght@0,400;0,700;1,400;1,700",
+    "use": "typed text",
+    "partner": "Public Sans",
+    "why": "Screenplay Courier; exhibits, scripts, affidavits"
+   },
+   {
+    "web": "Bona Nova",
+    "spec": "Bona+Nova:ital,wght@0,400;0,700;1,400",
+    "use": "both",
+    "partner": "Bona Nova SC",
+    "why": "From the designer of Polish banknotes; old-style figures"
+   },
+   {
+    "web": "Montagu Slab",
+    "spec": "Montagu+Slab:opsz,wght@16..144,100..700",
+    "use": "display",
+    "partner": "Encode Sans",
+    "why": "19th-century slab with optical size"
+   },
+   {
+    "web": "Gelasio",
+    "spec": "Gelasio:ital,wght@0,400..700;1,400..700",
+    "use": "text",
+    "partner": "Public Sans",
+    "why": "Metric match for Georgia: preview stand-in for PPTX and DOCX"
+   },
+   {
+    "web": "Caladea",
+    "spec": "Caladea:ital,wght@0,400;0,700;1,400;1,700",
+    "use": "text",
+    "partner": "Carlito",
+    "why": "Metric match for Cambria; Carlito matches Calibri"
+   },
+   {
+    "web": "Marcellus",
+    "spec": "Marcellus:wght@400",
+    "use": "display",
+    "partner": "Cardo",
+    "why": "Flared Roman inscription letters"
+   },
+   {
+    "web": "Zilla Slab",
+    "spec": "Zilla+Slab:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700",
+    "use": "both",
+    "partner": "Fira Sans Condensed",
+    "why": "Mozilla's slab; crisp for policy and tables; old-style figures"
+   },
+   {
+    "web": "Cutive",
+    "spec": "Cutive:wght@400",
+    "use": "display, short text",
+    "partner": "Cutive Mono",
+    "why": "From IBM Executive and Smith-Premier typewriters"
+   },
+   {
+    "web": "Cutive Mono",
+    "spec": "Cutive+Mono:wght@400",
+    "use": "typed labels",
+    "partner": "Cutive",
+    "why": "Thin: 16px or more, and avoid on dark grounds"
+   }
+  ],
+  "Scientific": [
+   {
+    "web": "STIX Two Text",
+    "spec": "STIX+Two+Text:ital,wght@0,400..700;1,400..700",
+    "use": "text",
+    "partner": "Encode Sans",
+    "why": "Built for scientific and technical publishing; pairs with STIX maths"
+   },
+   {
+    "web": "Encode Sans",
+    "spec": "Encode+Sans:wdth,wght@75..125,100..900",
+    "use": "text, UI",
+    "partner": "STIX Two Text",
+    "why": "wdth 75 to 125, 100 to 900; dense tables"
+   },
+   {
+    "web": "Old Standard TT",
+    "spec": "Old+Standard+TT:ital,wght@0,400;0,700;1,400",
+    "use": "text",
+    "partner": "GFS Neohellenic",
+    "why": "Late 19th-century textbook and journal face"
+   },
+   {
+    "web": "GFS Neohellenic",
+    "spec": "GFS+Neohellenic:ital,wght@0,400;0,700;1,400;1,700",
+    "use": "text",
+    "partner": "Old Standard TT",
+    "why": "Classicists' Greek with Latin"
+   },
+   {
+    "web": "Inria Serif",
+    "spec": "Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700",
+    "use": "both",
+    "partner": "Inria Sans",
+    "why": "Made for the French computing research institute"
+   },
+   {
+    "web": "Inria Sans",
+    "spec": "Inria+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700",
+    "use": "text",
+    "partner": "Inria Serif",
+    "why": "Same institute; humanist and slightly sharp"
+   },
+   {
+    "web": "TASA Orbiter",
+    "spec": "TASA+Orbiter:wght@400..800",
+    "use": "display",
+    "partner": "TASA Explorer",
+    "why": "Taiwan Space Agency neo-grotesque"
+   },
+   {
+    "web": "TASA Explorer",
+    "spec": "TASA+Explorer:wght@400..800",
+    "use": "display",
+    "partner": "TASA Orbiter",
+    "why": "Taiwan Space Agency geometric sibling, large x-height"
+   },
+   {
+    "web": "Commissioner",
+    "spec": "Commissioner:slnt,wght,FLAR,VOLM@-12..0,100..900,0..100,0..100",
+    "use": "both",
+    "partner": "Piazzolla",
+    "why": "FLAR and VOLM axes turn a plain sans into a flared one"
+   },
+   {
+    "web": "Andada Pro",
+    "spec": "Andada+Pro:ital,wght@0,400..840;1,400..840",
+    "use": "text",
+    "partner": "Signika",
+    "why": "Organic slab for Spanish and Guarani bilingual text"
+   },
+   {
+    "web": "Datatype",
+    "spec": "Datatype:wdth,wght@50..150,100..900",
+    "use": "inline charts",
+    "partner": "Encode Sans",
+    "why": "Typing {b:30,70,50} draws a bar chart, {l:...} a sparkline, {p:75} a pie"
+   }
+  ],
+  "Luxury / fashion / culture": [
+   {
+    "web": "Italiana",
+    "spec": "Italiana:wght@400",
+    "use": "display",
+    "partner": "Tenor Sans",
+    "why": "From Italian calligraphy masters; hairline, 40px or more; old-style figures"
+   },
+   {
+    "web": "Bellefair",
+    "spec": "Bellefair:wght@400",
+    "use": "display",
+    "partner": "Tenor Sans",
+    "why": "Latin and Hebrew drawn together"
+   },
+   {
+    "web": "Gilda Display",
+    "spec": "Gilda+Display:wght@400",
+    "use": "display",
+    "partner": "Ysabeau",
+    "why": "Smooth high-contrast roman"
+   },
+   {
+    "web": "Forum",
+    "spec": "Forum:wght@400",
+    "use": "display",
+    "partner": "Commissioner",
+    "why": "Antique Roman proportions, Cyrillic"
+   },
+   {
+    "web": "Imbue",
+    "spec": "Imbue:opsz,wght@10..100,100..900",
+    "use": "display",
+    "partner": "Ysabeau",
+    "why": "Ultra-condensed didone, opsz 10 to 100"
+   },
+   {
+    "web": "Kalnia",
+    "spec": "Kalnia:wdth,wght@100..125,100..700",
+    "use": "display",
+    "partner": "Anek Latin",
+    "why": "Victorian fat-face with width axis"
+   },
+   {
+    "web": "Viaoda Libre",
+    "spec": "Viaoda+Libre:wght@400",
+    "use": "display",
+    "partner": "Mukta",
+    "why": "From Vietnamese ornament"
+   },
+   {
+    "web": "Jacques Francois",
+    "spec": "Jacques+Francois:wght@400",
+    "use": "display, short text",
+    "partner": "Federo",
+    "why": "Revival of a c.1760 Enschede specimen; old-style figures"
+   },
+   {
+    "web": "Federo",
+    "spec": "Federo:wght@400",
+    "use": "display",
+    "partner": "Jacques Francois",
+    "why": "From Erbar's 1909 Feder Grotesk"
+   },
+   {
+    "web": "Antic Didone",
+    "spec": "Antic+Didone:wght@400",
+    "use": "display",
+    "partner": "Encode Sans",
+    "why": "Lighter fashion-magazine didone"
+   },
+   {
+    "web": "Amarna",
+    "spec": "Amarna:ital,wght@0,100..700;1,100..700",
+    "use": "both",
+    "partner": "Linden Hill",
+    "why": "Semi-glyphic sans after Gill Sans and Albertus"
+   },
+   {
+    "web": "Faculty Glyphic",
+    "spec": "Faculty+Glyphic:wght@400",
+    "use": "both",
+    "partner": "Literata",
+    "why": "Carved-letter sans after Wolpe and Johnston; one weight"
+   },
+   {
+    "web": "Tenor Sans",
+    "spec": "Tenor+Sans:wght@400",
+    "use": "text, display",
+    "partner": "Italiana",
+    "why": "Humanist, almost flared; one weight"
+   }
+  ],
+  "Playful": [
+   {
+    "web": "Baloo 2",
+    "spec": "Baloo+2:wght@400..800",
+    "use": "display",
+    "partner": "Mukta",
+    "why": "Rounded, nine Indian scripts across the Baloo set"
+   },
+   {
+    "web": "DynaPuff",
+    "spec": "DynaPuff:wdth,wght@75..100,400..700",
+    "use": "display",
+    "partner": "Andika",
+    "why": "Letters bounce by contextual alternates"
+   },
+   {
+    "web": "Bagel Fat One",
+    "spec": "Bagel+Fat+One:wght@400",
+    "use": "display",
+    "partner": "SN Pro",
+    "why": "Bread-roll heavy; Korean and Latin"
+   },
+   {
+    "web": "Climate Crisis",
+    "spec": "Climate+Crisis:YEAR@1979..2050",
+    "use": "display",
+    "partner": "Encode Sans",
+    "why": "YEAR axis melts with Arctic sea-ice data 1979 to 2050"
+   },
+   {
+    "web": "Caprasimo",
+    "spec": "Caprasimo:wght@400",
+    "use": "display",
+    "partner": "Epunda Sans",
+    "why": "Cooper Black stand-in"
+   },
+   {
+    "web": "Darumadrop One",
+    "spec": "Darumadrop+One:wght@400",
+    "use": "display",
+    "partner": "Zen Maru Gothic",
+    "why": "Japanese folk-toy lettering"
+   },
+   {
+    "web": "Sansita",
+    "spec": "Sansita:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700;1,800;1,900",
+    "use": "display",
+    "partner": "Asap",
+    "why": "Food-packaging sans with calligraphic lowercase"
+   },
+   {
+    "web": "Savate",
+    "spec": "Savate:ital,wght@0,200..900;1,200..900",
+    "use": "display, both",
+    "partner": "Faustina",
+    "why": "Reverse contrast, with italics"
+   },
+   {
+    "web": "Oi",
+    "spec": "Oi:wght@400",
+    "use": "one word",
+    "partner": "Zilla Slab",
+    "why": "Ultra-fat Clarendon parody"
+   },
+   {
+    "web": "Londrina Solid",
+    "spec": "Londrina+Solid:wght@100;300;400;900",
+    "use": "display",
+    "partner": "Andada Pro",
+    "why": "Sao Paulo street lettering; pound sign is odd, avoid for prices"
+   },
+   {
+    "web": "Danfo",
+    "spec": "Danfo:ELSH@0..100",
+    "use": "display",
+    "partner": "Overpass",
+    "why": "Vinyl lettering from Lagos buses"
+   },
+   {
+    "web": "Caacupe One",
+    "spec": "Caacupe+One:wght@400",
+    "use": "display",
+    "partner": "Asap",
+    "why": "Painted street letters of a Buenos Aires villa"
+   },
+   {
+    "web": "Tagesschrift",
+    "spec": "Tagesschrift:wght@400",
+    "use": "display",
+    "partner": "Brygada 1918",
+    "why": "Broad-nib roman drawn in a single day"
+   }
+  ],
+  "Hand-lettered": [
+   {
+    "web": "Yuyu",
+    "spec": "Yuyu:wght@400",
+    "use": "notes, display",
+    "partner": "Familjen Grotesk",
+    "why": "Tall narrow hand, added 2026"
+   },
+   {
+    "web": "Agrave Pro",
+    "spec": "Agrave+Pro:wght@100..700",
+    "use": "notes, longer text",
+    "partner": "ABeeZee",
+    "why": "Handwriting made for paragraphs, 100 to 700, small caps"
+   },
+   {
+    "web": "Mansalva",
+    "spec": "Mansalva:wght@400",
+    "use": "annotations",
+    "partner": "Andada Pro",
+    "why": "Two alternates per letter, so it repeats less"
+   },
+   {
+    "web": "Architects Daughter",
+    "spec": "Architects+Daughter:wght@400",
+    "use": "drawing notes",
+    "partner": "B612",
+    "why": "Squared architect's lettering"
+   },
+   {
+    "web": "Covered By Your Grace",
+    "spec": "Covered+By+Your+Grace:wght@400",
+    "use": "annotations",
+    "partner": "National Park",
+    "why": "Teacher's marker hand"
+   },
+   {
+    "web": "Sedgwick Ave Display",
+    "spec": "Sedgwick+Ave+Display:wght@400",
+    "use": "display",
+    "partner": "Chivo",
+    "why": "Graffiti handstyle"
+   },
+   {
+    "web": "Story Script",
+    "spec": "Story+Script:wght@400",
+    "use": "short heads",
+    "partner": "Signika",
+    "why": "Clean informal script"
+   },
+   {
+    "web": "Yuji Boku",
+    "spec": "Yuji+Boku:wght@400",
+    "use": "display",
+    "partner": "Shippori Mincho",
+    "why": "Calligrapher's brush, Japanese and Latin"
+   },
+   {
+    "web": "Shippori Mincho",
+    "spec": "Shippori+Mincho:wght@400;500;600;700;800",
+    "use": "both",
+    "partner": "Zen Kaku Gothic New",
+    "why": "From a Tsukiji foundry Mincho for novels"
+   },
+   {
+    "web": "Molle",
+    "spec": "Molle:ital,wght@1,400",
+    "use": "display",
+    "partner": "Cabin",
+    "why": "Italian poster script, italic only"
+   }
+  ],
+  "Mono but warm": [
+   {
+    "web": "Sometype Mono",
+    "spec": "Sometype+Mono:ital,wght@0,400..700;1,400..700",
+    "use": "mono, labels",
+    "partner": "Tektur",
+    "why": "Japanese-designed; made for tables as well as code"
+   },
+   {
+    "web": "Xanh Mono",
+    "spec": "Xanh+Mono:ital,wght@0,400;1,400",
+    "use": "display, notes",
+    "partner": "Viaoda Libre",
+    "why": "Vietnamese high-contrast mono with true italic"
+   },
+   {
+    "web": "Red Hat Mono",
+    "spec": "Red+Hat+Mono:ital,wght@0,300..700;1,300..700",
+    "use": "code",
+    "partner": "Inria Sans",
+    "why": "From Pentagram's Red Hat identity"
+   },
+   {
+    "web": "Azeret Mono",
+    "spec": "Azeret+Mono:ital,wght@0,100..900;1,100..900",
+    "use": "labels, display",
+    "partner": "Familjen Grotesk",
+    "why": "OCR and old operating systems"
+   },
+   {
+    "web": "Fragment Mono",
+    "spec": "Fragment+Mono:ital,wght@0,400;1,400",
+    "use": "code, labels",
+    "partner": "Special Gothic",
+    "why": "Helvetica logic in mono"
+   },
+   {
+    "web": "Recursive",
+    "spec": "Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1",
+    "use": "code, UI",
+    "partner": "Recursive",
+    "why": "CASL axis brings sign-painter warmth; MONO axis covers both roles"
+   },
+   {
+    "web": "Victor Mono",
+    "spec": "Victor+Mono:ital,wght@0,100..700;1,100..700",
+    "use": "code",
+    "partner": "Ysabeau",
+    "why": "Slender with cursive italics"
+   },
+   {
+    "web": "Lekton",
+    "spec": "Lekton:ital,wght@0,400;0,700;1,400",
+    "use": "labels, code",
+    "partner": "Forum",
+    "why": "After Olivetti typewriters, ISIA Urbino"
+   },
+   {
+    "web": "Sono",
+    "spec": "Sono:wght,MONO@200..800,0..1",
+    "use": "mono, text",
+    "partner": "Baloo 2",
+    "why": "Soft; MONO axis switches to proportional"
+   },
+   {
+    "web": "Iosevka Charon",
+    "spec": "Iosevka+Charon:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700",
+    "use": "dense UI",
+    "partner": "Iosevka Charon Mono",
+    "why": "Narrow quasi-proportional for crowded tables"
+   },
+   {
+    "web": "Libertinus Mono",
+    "spec": "Libertinus+Mono:wght@400",
+    "use": "code in books",
+    "partner": "Libertinus Serif",
+    "why": "Serif mono for textbooks"
+   },
+   {
+    "web": "Intel One Mono",
+    "spec": "Intel+One+Mono:ital,wght@0,300..700;1,300..700",
+    "use": "code",
+    "partner": "Public Sans",
+    "why": "Drawn with low-vision developers"
+   }
+  ],
+  "Indic and other scripts": [
+   {
+    "web": "Tiro Devanagari Hindi",
+    "spec": "Tiro+Devanagari+Hindi:ital,wght@0,400;1,400",
+    "use": "text",
+    "partner": "Anek Devanagari",
+    "why": "From the Murty Classical Library of India"
+   },
+   {
+    "web": "Tiro Devanagari Sanskrit",
+    "spec": "Tiro+Devanagari+Sanskrit:ital,wght@0,400;1,400",
+    "use": "text",
+    "partner": "Anek Devanagari",
+    "why": "Same series, for Sanskrit"
+   },
+   {
+    "web": "Tiro Bangla",
+    "spec": "Tiro+Bangla:ital,wght@0,400;1,400",
+    "use": "text",
+    "partner": "Anek Bangla",
+    "why": "Same source, manuscript letterforms"
+   },
+   {
+    "web": "Tiro Tamil",
+    "spec": "Tiro+Tamil:ital,wght@0,400;1,400",
+    "use": "text",
+    "partner": "Anek Tamil",
+    "why": "Same source, Tamil metal type"
+   },
+   {
+    "web": "Tiro Telugu",
+    "spec": "Tiro+Telugu:ital,wght@0,400;1,400",
+    "use": "text",
+    "partner": "Anek Telugu",
+    "why": "Same series"
+   },
+   {
+    "web": "Tiro Gurmukhi",
+    "spec": "Tiro+Gurmukhi:ital,wght@0,400;1,400",
+    "use": "text",
+    "partner": "Anek Gurmukhi",
+    "why": "Same series"
+   },
+   {
+    "web": "Anek Latin",
+    "spec": "Anek+Latin:wdth,wght@75..125,100..800",
+    "use": "both",
+    "partner": "Petrona",
+    "why": "Latin of a ten-script family; wdth 75 to 125"
+   },
+   {
+    "web": "Anek Devanagari",
+    "spec": "Anek+Devanagari:wdth,wght@75..125,100..800",
+    "use": "both",
+    "partner": "Tiro Devanagari Hindi",
+    "why": "Condensed to expanded headlines and UI"
+   },
+   {
+    "web": "Anek Gujarati",
+    "spec": "Anek+Gujarati:wdth,wght@75..125,100..800",
+    "use": "both",
+    "partner": "Rasa",
+    "why": "Same system, Gujarati"
+   },
+   {
+    "web": "Yatra One",
+    "spec": "Yatra+One:wght@400",
+    "use": "display",
+    "partner": "Mukta",
+    "why": "Mumbai local railway hand-painted signs"
+   },
+   {
+    "web": "Mukta",
+    "spec": "Mukta:wght@200;300;400;500;600;700;800",
+    "use": "text, UI",
+    "partner": "Yatra One",
+    "why": "Devanagari, Latin; sister families for Gujarati, Gurmukhi, Tamil"
+   },
+   {
+    "web": "Eczar",
+    "spec": "Eczar:wght@400..800",
+    "use": "both",
+    "partner": "Khand",
+    "why": "Energetic Devanagari and Latin serif"
+   },
+   {
+    "web": "Martel",
+    "spec": "Martel:wght@200;300;400;600;700;800;900",
+    "use": "text",
+    "partner": "Khand",
+    "why": "Reading University Devanagari; old-style figures"
+   },
+   {
+    "web": "Vesper Libre",
+    "spec": "Vesper+Libre:wght@400;500;700;900",
+    "use": "text",
+    "partner": "Akshar",
+    "why": "Warm Devanagari and Latin text"
+   },
+   {
+    "web": "Akshar",
+    "spec": "Akshar:wght,CTRS@300..700,0..100",
+    "use": "display",
+    "partner": "Vesper Libre",
+    "why": "Devanagari headline sans"
+   },
+   {
+    "web": "Kripa",
+    "spec": "Kripa:wght@100..900",
+    "use": "both",
+    "partner": "Martel",
+    "why": "Added 2026-09; tight geometric Devanagari and Latin"
+   },
+   {
+    "web": "Rozha One",
+    "spec": "Rozha+One:wght@400",
+    "use": "display",
+    "partner": "Martel",
+    "why": "Extreme-contrast Devanagari"
+   },
+   {
+    "web": "Shrikhand",
+    "spec": "Shrikhand:wght@400",
+    "use": "display",
+    "partner": "Rasa",
+    "why": "Gujarati sweet-shop italic"
+   },
+   {
+    "web": "Rasa",
+    "spec": "Rasa:ital,wght@0,300..700;1,300..700",
+    "use": "text",
+    "partner": "Shrikhand",
+    "why": "Gujarati and Latin reading serif"
+   },
+   {
+    "web": "Catamaran",
+    "spec": "Catamaran:wght@100..900",
+    "use": "text, UI",
+    "partner": "Tiro Tamil",
+    "why": "Tamil and Latin, nine weights"
+   },
+   {
+    "web": "Manjari",
+    "spec": "Manjari:wght@100;400;700",
+    "use": "text",
+    "partner": "Anek Malayalam",
+    "why": "Malayalam and Latin, rounded"
+   },
+   {
+    "web": "Amiri",
+    "spec": "Amiri:ital,wght@0,400;0,700;1,400;1,700",
+    "use": "text",
+    "partner": "Reem Kufi",
+    "why": "Revival of Cairo's Bulaq Press naskh"
+   },
+   {
+    "web": "Reem Kufi",
+    "spec": "Reem+Kufi:wght@400..700",
+    "use": "display",
+    "partner": "Amiri",
+    "why": "Early Kufic"
+   },
+   {
+    "web": "Markazi Text",
+    "spec": "Markazi+Text:wght@400..700",
+    "use": "text",
+    "partner": "Vazirmatn",
+    "why": "Compact Arabic text, from Holloway's Markazi"
+   },
+   {
+    "web": "Vazirmatn",
+    "spec": "Vazirmatn:wght@100..900",
+    "use": "UI",
+    "partner": "Markazi Text",
+    "why": "Persian and Arabic interface sans"
+   },
+   {
+    "web": "Rakkas",
+    "spec": "Rakkas:wght@400",
+    "use": "display",
+    "partner": "Markazi Text",
+    "why": "Egyptian film-poster lettering"
+   },
+   {
+    "web": "Lalezar",
+    "spec": "Lalezar:wght@400",
+    "use": "display",
+    "partner": "Vazirmatn",
+    "why": "1960s-70s Iranian film titles"
+   },
+   {
+    "web": "David Libre",
+    "spec": "David+Libre:wght@400;500;700",
+    "use": "text",
+    "partner": "Suez One",
+    "why": "Ismar David's Hebrew, 3 weights"
+   },
+   {
+    "web": "Suez One",
+    "spec": "Suez+One:wght@400",
+    "use": "display",
+    "partner": "David Libre",
+    "why": "Hebrew calligraphic headline"
+   },
+   {
+    "web": "Menbere",
+    "spec": "Menbere:wght@100..700",
+    "use": "both",
+    "partner": "Noto Sans Ethiopic",
+    "why": "Ethiopic with Latin"
+   },
+   {
+    "web": "Golos Text",
+    "spec": "Golos+Text:wght@400..900",
+    "use": "UI, text",
+    "partner": "Piazzolla",
+    "why": "Russian public-service sites; Cyrillic first"
+   },
+   {
+    "web": "Hahmlet",
+    "spec": "Hahmlet:wght@100..900",
+    "use": "both",
+    "partner": "Gowun Dodum",
+    "why": "Korean serif from a 1940s Hamlet film poster"
+   },
+   {
+    "web": "Black Han Sans",
+    "spec": "Black+Han+Sans:wght@400",
+    "use": "display",
+    "partner": "Gowun Dodum",
+    "why": "Heavy square Hangul"
+   },
+   {
+    "web": "LXGW WenKai TC",
+    "spec": "LXGW+WenKai+TC:wght@300;400;700",
+    "use": "text",
+    "partner": "Noto Sans TC",
+    "why": "Traditional Chinese kai style"
+   },
+   {
+    "web": "Dela Gothic One",
+    "spec": "Dela+Gothic+One:wght@400",
+    "use": "display",
+    "partner": "Zen Kaku Gothic New",
+    "why": "Flat, very thick Japanese poster gothic"
+   },
+   {
+    "web": "Zen Kaku Gothic New",
+    "spec": "Zen+Kaku+Gothic+New:wght@300;400;500;700;900",
+    "use": "text, UI",
+    "partner": "Shippori Mincho",
+    "why": "Plain Japanese sans with good Latin"
+   },
+   {
+    "web": "Chonburi",
+    "spec": "Chonburi:wght@400",
+    "use": "display",
+    "partner": "Sarabun",
+    "why": "Thai and Latin, high contrast"
+   }
+  ],
+  "Quiet UI sans": [
+   {
+    "web": "Akt",
+    "spec": "Akt:wght@100..900",
+    "use": "UI",
+    "partner": "Andada Pro",
+    "why": "Added 2026; interface-first neutral"
+   },
+   {
+    "web": "Valley Sans",
+    "spec": "Valley+Sans:ital,wght@0,100..900;1,100..900",
+    "use": "UI, text",
+    "partner": "Faustina",
+    "why": "From Tove Jansson lettering, for Moomin; warm without being cute"
+   },
+   {
+    "web": "Miranda Sans",
+    "spec": "Miranda+Sans:ital,wght@0,400..700;1,400..700",
+    "use": "text, UI",
+    "partner": "Petrona",
+    "why": "Calm screen reading face"
+   },
+   {
+    "web": "Scoutie Sans",
+    "spec": "Scoutie+Sans:ital,wght@0,200..800;1,200..800",
+    "use": "UI",
+    "partner": "Domine",
+    "why": "Help Scout's compact interface face"
+   },
+   {
+    "web": "Asap",
+    "spec": "Asap:ital,wdth,wght@0,75..125,100..900;1,75..125,100..900",
+    "use": "UI",
+    "partner": "Faustina",
+    "why": "Every weight has the same width, so bold on hover never reflows"
+   },
+   {
+    "web": "Asap Sharp",
+    "spec": "Asap+Sharp:ital,wdth,wght@0,75..125,100..900;1,75..125,100..900",
+    "use": "UI",
+    "partner": "Noticia Text",
+    "why": "Square-cornered Asap, same equal widths"
+   },
+   {
+    "web": "Zalando Sans",
+    "spec": "Zalando+Sans:ital,wdth,wght@0,75..125,200..900;1,75..125,200..900",
+    "use": "UI",
+    "partner": "Zalando Sans Expanded",
+    "why": "Retail identity with width range"
+   },
+   {
+    "web": "SN Pro",
+    "spec": "SN+Pro:ital,wght@0,200..900;1,200..900",
+    "use": "text",
+    "partner": "Bagel Fat One",
+    "why": "Rounded, tuned for Markdown notes"
+   },
+   {
+    "web": "Epunda Slab",
+    "spec": "Epunda+Slab:ital,wght@0,300..900;1,300..900",
+    "use": "both",
+    "partner": "Epunda Sans",
+    "why": "Angled sturdy serifs, 300 to 900"
+   },
+   {
+    "web": "Epunda Sans",
+    "spec": "Epunda+Sans:ital,wght@0,300..900;1,300..900",
+    "use": "text, UI",
+    "partner": "Epunda Slab",
+    "why": "Slanted cuts, high x-height"
+   }
+  ]
+ },
+ "plain": [
+  {
+   "web": "Literata",
+   "spec": "Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900",
+   "office": "Bookman Old Style",
+   "mac": "Charter"
+  },
+  {
+   "web": "STIX Two Text",
+   "spec": "STIX+Two+Text:ital,wght@0,400..700;1,400..700",
+   "office": "Cambria",
+   "mac": "STIX Two Text"
+  },
+  {
+   "web": "Vollkorn",
+   "spec": "Vollkorn:ital,wght@0,400..900;1,400..900",
+   "office": "Constantia",
+   "mac": "Iowan Old Style"
+  },
+  {
+   "web": "Asap",
+   "spec": "Asap:ital,wdth,wght@0,75..125,100..900;1,75..125,100..900",
+   "office": "Candara",
+   "mac": "Seravek"
+  },
+  {
+   "web": "Alegreya",
+   "spec": "Alegreya:ital,wght@0,400..900;1,400..900",
+   "office": "Goudy Old Style",
+   "mac": "Hoefler Text"
+  },
+  {
+   "web": "Gelasio",
+   "spec": "Gelasio:ital,wght@0,400..700;1,400..700",
+   "office": "Georgia",
+   "mac": "Charter"
+  },
+  {
+   "web": "Libertinus Serif",
+   "spec": "Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700",
+   "office": "Book Antiqua",
+   "mac": "Iowan Old Style"
+  },
+  {
+   "web": "Commissioner",
+   "spec": "Commissioner:slnt,wght,FLAR,VOLM@-12..0,100..900,0..100,0..100",
+   "office": "Corbel",
+   "mac": "Seravek"
+  },
+  {
+   "web": "Besley",
+   "spec": "Besley:ital,wght@0,400..900;1,400..900",
+   "office": "Century Schoolbook",
+   "mac": "Superclarendon"
+  },
+  {
+   "web": "Inria Serif",
+   "spec": "Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700",
+   "office": "Constantia",
+   "mac": "Charter"
+  },
+  {
+   "web": "Andada Pro",
+   "spec": "Andada+Pro:ital,wght@0,400..840;1,400..840",
+   "office": "Lucida Bright",
+   "mac": "Charter"
+  },
+  {
+   "web": "Encode Sans",
+   "spec": "Encode+Sans:wdth,wght@75..125,100..900",
+   "office": "Tahoma",
+   "mac": "Seravek"
+  },
+  {
+   "web": "Overpass",
+   "spec": "Overpass:ital,wght@0,100..900;1,100..900",
+   "office": "News Gothic MT",
+   "mac": "DIN Alternate"
+  },
+  {
+   "web": "Atkinson Hyperlegible",
+   "spec": "Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700",
+   "office": "Verdana",
+   "mac": "Seravek"
+  }
+ ],
+ "office": [
+  "Arial",
+  "Arial Black",
+  "Calibri",
+  "Calibri Light",
+  "Cambria",
+  "Candara",
+  "Consolas",
+  "Constantia",
+  "Corbel",
+  "Courier New",
+  "Franklin Gothic Medium",
+  "Gabriola",
+  "Georgia",
+  "Impact",
+  "Lucida Console",
+  "Lucida Sans Unicode",
+  "Palatino Linotype",
+  "Tahoma",
+  "Times New Roman",
+  "Trebuchet MS",
+  "Verdana",
+  "Comic Sans MS",
+  "Arial Narrow",
+  "Arial Rounded MT Bold",
+  "Baskerville Old Face",
+  "Bell MT",
+  "Bernard MT Condensed",
+  "Book Antiqua",
+  "Bookman Old Style",
+  "Britannic Bold",
+  "Calisto MT",
+  "Century",
+  "Century Gothic",
+  "Century Schoolbook",
+  "Cooper Black",
+  "Copperplate Gothic Bold",
+  "Footlight MT Light",
+  "Franklin Gothic Book",
+  "Franklin Gothic Demi",
+  "Franklin Gothic Demi Cond",
+  "Franklin Gothic Medium Cond",
+  "Franklin Gothic Heavy",
+  "Garamond",
+  "Gill Sans MT",
+  "Gill Sans MT Condensed",
+  "Gill Sans Ultra Bold",
+  "Gloucester MT Extra Condensed",
+  "Goudy Old Style",
+  "Lucida Bright",
+  "Lucida Fax",
+  "Lucida Sans",
+  "Lucida Sans Typewriter",
+  "Modern No. 20",
+  "News Gothic MT",
+  "Onyx",
+  "Perpetua",
+  "Perpetua Titling MT",
+  "Rockwell",
+  "Rockwell Condensed",
+  "Rockwell Extra Bold",
+  "Stencil",
+  "Tw Cen MT",
+  "Tw Cen MT Condensed",
+  "Tw Cen MT Condensed Extra Bold",
+  "Wide Latin"
+ ],
+ "worn": [
+  "archivo",
+  "avenir next",
+  "bebas neue",
+  "bodoni moda",
+  "bricolage grotesque",
+  "cabinet grotesk",
+  "caveat",
+  "clash display",
+  "cormorant",
+  "cormorant garamond",
+  "crimson pro",
+  "crimson text",
+  "dm mono",
+  "dm sans",
+  "dm serif display",
+  "dm serif text",
+  "eb garamond",
+  "figtree",
+  "fira code",
+  "fraunces",
+  "geist",
+  "geist mono",
+  "general sans",
+  "hanken grotesk",
+  "ibm plex mono",
+  "ibm plex sans",
+  "ibm plex serif",
+  "instrument sans",
+  "instrument serif",
+  "inter",
+  "inter tight",
+  "jetbrains mono",
+  "jost",
+  "lato",
+  "lexend",
+  "libre baskerville",
+  "libre caslon display",
+  "libre caslon text",
+  "lora",
+  "manrope",
+  "merriweather",
+  "mona sans",
+  "montserrat",
+  "newsreader",
+  "nunito",
+  "onest",
+  "open sans",
+  "oswald",
+  "outfit",
+  "playfair display",
+  "plus jakarta sans",
+  "poppins",
+  "public sans",
+  "raleway",
+  "roboto",
+  "rubik",
+  "satoshi",
+  "schibsted grotesk",
+  "sora",
+  "source serif 4",
+  "space grotesk",
+  "space mono",
+  "syne",
+  "unbounded",
+  "urbanist",
+  "work sans"
+ ]
+}

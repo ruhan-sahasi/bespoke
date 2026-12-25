@@ -1,0 +1,73 @@
+{
+ "page": {
+  "title": "RULES FOR A WEB PAGE OR ARTIFACT",
+  "list": [
+   "One HTML file: <!doctype html>, a real <title>, a viewport meta tag, styles inside. Fonts by Google css2 link; a second link ending in &text= brings signs the first leaves out, such as ≥ or √. Pictures drawn in SVG, canvas or CSS, or embedded; pages published on claude.ai block remote images.",
+   "It must read well at 390, 720 and 1440 px wide. The first screen on a phone shows the point, not a header.",
+   "One palette, chosen on purpose, held in light and dark mode alike: set color-scheme and paint html and body, so the viewer’s dark mode cannot repaint it.",
+   "Body 16 to 19 px in a column of 45 to 75 characters. The title at least four times the body, headings half as large again as the body and heavy, and what the reader keeps looking for as loud as a heading. Four or five sizes in total.",
+   "A menu only if there are places to go. Sections differ in shape because their content differs.",
+   "Links say where they go, buttons say what happens. Touch targets 44 px, inputs 16 px, visible keyboard focus, prefers-reduced-motion respected.",
+   "A screen can do what paper cannot: let the reader work the thing. Drag the value, run the step, try the question, turn the part. One thing that really responds beats ten effects. Nothing fades in on scroll."
+  ],
+  "plain": [
+   "One HTML file: <!doctype html>, a real <title> (it names the tab, not the page), a viewport meta tag, styles inside, one Google css2 link for the typeface.",
+   "Readable at 390, 720 and 1440 px wide with nothing running off the side. If it can all show on one laptop screen without small type, let it.",
+   "Set color-scheme to light and paint html and body white, so a viewer in dark mode sees the same page."
+  ]
+ },
+ "app": {
+  "title": "RULES FOR A WORKING SCREEN",
+  "list": [
+   "The first view is the tool already running on real or honestly labelled sample data. No welcome, no summary tiles, no sidebar unless there are five places to go.",
+   "Write the one question the screen answers, then rank everything by how much it helps answer it. The answer is the loudest thing on the screen, at least three times the text. Rows and tables before cards.",
+   "Gaps of 4 to 12 px inside groups, 24 px and up between them. Figures right-aligned, tabular, with units in the heading.",
+   "Normal is quiet. Colour appears for what needs action, and says so in words too.",
+   "Design the empty, loading, error, very long name and very large number states, and make every control do what it says.",
+   "Works at 390, 720 and 1440 px, by keyboard and by thumb. One palette held in both light and dark mode, chosen for where it is used.",
+   "One HTML file, fonts by one css2 link, no remote images."
+  ],
+  "plain": [
+   "One HTML file: <!doctype html>, a real <title>, a viewport meta tag, styles inside, one Google css2 link for the typeface.",
+   "Controls are the browser’s own, large enough to tap, and do what they say. Readable at 390, 720 and 1440 px wide with nothing running off the side.",
+   "Set color-scheme to light and paint html and body white, so a viewer in dark mode sees the same page."
+  ]
+ },
+ "slides": {
+  "title": "RULES FOR SLIDES",
+  "list": [
+   "Write one HTML file with each slide as a <section> of exactly 1920×1080 px, stacked down the page, and what the speaker says in an <aside> inside it.",
+   "One claim a slide, as a full sentence of up to 14 words, and one exhibit that proves it and fills at least half the slide. Titles read in order make the whole argument.",
+   "Smallest text 28 px when it is read on a laptop, 42 px for a room. Up to 40 words besides labels; the rest goes in the notes.",
+   "Words stand level. A label that has to follow a slope is short, large and under 30 degrees from level; anything steeper goes beside its mark with a line to it.",
+   "Slides differ because their content differs: a sequence, a comparison, a place, a change and a part of a whole each get their own layout. Never three slides running on one layout.",
+   "No agenda, no thank-you, no logo strip. The last slide is the decision or the next step.",
+   "To be shown from a browser: write no slide controls of your own. pack.mjs adds them, fits each slide to any window and puts the fonts inside, so it also works in a room with no internet.",
+   "For PowerPoint: use the Office faces named above and flat fills, keep icons, painted labels and bars out of table cells (such a table comes apart into boxes), then run to-pptx.mjs slides.html deck.pptx and look at the .pptx too. Text and tables stay editable; a drawing marked data-picture goes in as one picture.",
+   "For slides made inside claude.ai: keep that format’s file rules, take the look from this hand and ignore its style advice."
+  ],
+  "plain": [
+   "One HTML file with each slide as a <section> of exactly 1920×1080 px, stacked down the page. For PowerPoint, then run to-pptx.mjs slides.html deck.pptx and look at the .pptx too.",
+   "One point a slide, smallest text 36 px, the first line starting at the same place on every slide."
+  ]
+ },
+ "print": {
+  "title": "RULES FOR PRINT AND PDF",
+  "list": [
+   "Write HTML with each sheet as <section class=\"page\"> of exactly 816×1056 px (Letter) or 794×1123 px (A4), @page{size:Letter;margin:0} and break-after:page on all but the last. Any other sheet goes the same way, with its size in both places: a poster at the size they name (11×17 inches are 1056×1632 px), a card or a program to fold as 1056×816 px with the fold in the middle, its back and front on the first side, its inside on the second. look.mjs makes the PDF.",
+   "It is a sheet, not a web page: margins and columns first. Margins 36 to 60 pt. Text 10 to 11.5 pt for somebody at a desk, 14 and more for readers who are old or have little light. On a wall it is 16 and more, and 60 and more for the few words that have to be read from across the room. Nothing under 8.5, labels inside drawings included. Columns of 45 to 70 characters.",
+   "The title is at least four times the text, headings half as large again and heavy, and the one kind of thing this reader keeps looking for (the term, the formula, the price, the date) as loud as a heading.",
+   "Fill the sheet or use fewer sheets: no page less than three-quarters full, none crammed. Cut words before shrinking type.",
+   "Nothing is split across pages. Every page can be used by itself.",
+   "Sent to be read on a screen, or printed by a shop, it keeps the system’s full ground. Only a sheet they will print themselves takes the paper as its ground. When nobody says who prints it, a poster, menu, invitation or program goes to a shop and everything else is printed at home. On paper as the ground, the system’s ground colour fills one solid area of each page, up to a quarter of it, with the title and the picture on it, and its strongest colour marks what they look for, so it can be written on and survives a grey printer.",
+   "Fonts: one css2 link for each weight and style, single values (or the Mac face, if one is named above), so the PDF holds real letters.",
+   "Formulas are MathML in STIX Two Math from its own css2 link, at least as large as the text around them: they are what people came for. A local .otf prints as pictures of letters. Chrome ignores vertical-align: baseline in printed tables, so give the first line of every cell in a row the same height.",
+   "Page numbers and a running name only from three pages up. Rules only between rows of data."
+  ],
+  "plain": [
+   "Write HTML with each sheet as <section class=\"page\"> of exactly 816×1056 px (Letter) or 794×1123 px (A4), @page{size:Letter;margin:0} and break-after:page on all but the last. Any other sheet goes the same way, with its size in both places. look.mjs makes the PDF.",
+   "Margins of 54 pt or more, text 10.5 to 12 pt, one column unless the lines are short. Nothing is split across pages.",
+   "Fonts: one css2 link for each weight and style, single values (or the Mac face, if one is named above), so the PDF holds real letters."
+  ]
+ }
+}

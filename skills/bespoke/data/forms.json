@@ -1,0 +1,587 @@
+{
+ "recall": {
+  "title": "Memorise / recall",
+  "setting": "card or phone at 33-40 cm, minutes a day over weeks.",
+  "forms": [
+   {
+    "name": "Question card deck",
+    "why": "One cue per card; answer physically hidden; order can change; the pile shrinks",
+    "carry": "A7 landscape (105 x 74 mm), 8 per A4; 4.25 x 2.75 in, 8 per Letter. Mirror the backs for duplex. HTML: one card, wrong card goes to the end of the stack"
+   },
+   {
+    "name": "Leitner box",
+    "why": "Compartments 1, 2, 5, 8 and 14 cm deep; right moves on, wrong returns to the first; a compartment is reviewed when it fills",
+    "carry": "Five columns in 1:2:5:8:14 with counts. This replaces a progress ring"
+   },
+   {
+    "name": "Fold-over strip",
+    "why": "Questions left, answers right, fold line between; a whole page is testable in place",
+    "carry": "Two-column PDF with a printed fold line. HTML: answers covered until typed"
+   },
+   {
+    "name": "Blank twin plate",
+    "why": "Labelled figure, then the same figure unlabelled; recall by position",
+    "carry": "Page 1 labelled, page 2 blank, never on one spread"
+   },
+   {
+    "name": "Relearning record",
+    "why": "Terms down, four dated session boxes across; makes the spacing visible",
+    "carry": "Print the dates in advance"
+   }
+  ],
+  "numbers": "One fact per card; 8-10 definitions per stack; front up to 12 words, back up to 25; cue 14-20 pt; notes printed on one side so the blank back can be used for recall; at least 3 further sessions a day or more apart. Best gap: 20-40% of the wait for a test about a week away, 5-10% for a year away.",
+  "leave": "visible answers, takeaway boxes, icons, hero header.",
+  "test": "can the answer be seen before the learner commits? If yes, it is a look-up sheet.",
+  "see": "Can the answer be seen before the learner tries? Cover the answers, try three, and say whether it is clear what is being asked and where the answer will be."
+ },
+ "look-up": {
+  "title": "Look something up under time pressure",
+  "setting": "40-100 cm, seconds, stressed or one-handed.",
+  "forms": [
+   {
+    "name": "Emergency-manual page",
+    "why": "One event per page. Contents on the cover, two columns with dot leaders. Red outer edge with event number and name stepped down the page. Bands in action order with vertical labels. \"Go to event #6\". Explicit END",
+    "carry": "Stepped edge tabs, band order = action order, numbered cross-references"
+   },
+   {
+    "name": "Two-door index (Emergency Response Guidebook)",
+    "why": "Yellow pages by ID number, blue by name; both lead to one orange guide number; exceptions flagged in the index",
+    "carry": "Two ways in, one destination, same colour in both places"
+   },
+   {
+    "name": "Timetable matrix",
+    "why": "Times down and services across was faster and more accurate; time-of-day headings; clear missed-stop symbol",
+    "carry": "Time on the vertical axis, rules between groups only"
+   },
+   {
+    "name": "Crib sheet / ready reckoner",
+    "why": "Ordered like the course or task; general pattern rather than worked example; \"use when\" notes",
+    "carry": "One page, 3-5 zones, trigger beside each formula"
+   }
+  ],
+  "numbers": "Two significant digits for figures being compared, sort by size, averages shown, gap every 5 or so rows, numbers compared down a column. One page per event, two at most. Right page in 5 s, right line in 3 s. x-height 2.5 mm if hands are busy; 8-9 pt only for a seated exam sheet.",
+  "leave": "introductions, explanations, equal-weight cards, centred text.",
+  "test": "name five random facts and time a stranger. Then print in grey: do the sections still separate?",
+  "see": "Pick five facts at random and find each one. Say how many places you looked first, and which was hardest to find."
+ },
+ "decide": {
+  "title": "Decide which method applies",
+  "setting": "desk, problem in front, before any working.",
+  "forms": [
+   {
+    "name": "Dichotomous key",
+    "why": "Numbered couplets; both leads describe the same observable feature; each ends in a name or a go-to number",
+    "carry": "n-1 couplets for n methods; noun first; no negatives; no three-way splits; quantify; most distinctive first (Saupe)"
+   },
+   {
+    "name": "Look-alike pair table",
+    "why": "Problems that look the same but need different methods, side by side",
+    "carry": "Problem / what gives it away / method"
+   },
+   {
+    "name": "Left-to-right tree",
+    "why": "One question per box, ends in an action",
+    "carry": "Flow left-to-right and top-to-bottom"
+   },
+   {
+    "name": "Field-guide plate (Peterson)",
+    "why": "Similar species on one plate, pointers only to the marks that differ, minimal text",
+    "carry": "Same scale and pose, arrows on the difference only"
+   },
+   {
+    "name": "If/then table",
+    "why": "Conditions as columns, one action per row",
+    "carry": "For 3 or more conditions"
+   }
+  ],
+  "numbers": "One feature per question; up to 7 couplets per page; each endpoint gives the method and its first line of working.",
+  "leave": "a summary of every method. It teaches the methods, not the choice.",
+  "test": "six shuffled problems, name the method only; at least 5 of 6 right.",
+  "see": "Make up three cases and use it to decide each one. Say where you hesitated."
+ },
+ "rehearse": {
+  "title": "Rehearse speaking",
+  "setting": "standing, 40-70 cm, eyes must return to people.",
+  "forms": [
+   {
+    "name": "Numbered cue cards",
+    "why": "3 x 5 in, one side, just enough words to jog memory, delivery cues in another colour, time marks such as \"halfway\" (Hamilton College)",
+    "carry": "Number, minute mark, up to 5 lines"
+   },
+   {
+    "name": "Speech-form script (Churchill)",
+    "why": "Staggered short lines, so pauses and stress show as shape",
+    "carry": "Break lines at breath, ragged right, never justified"
+   },
+   {
+    "name": "Topic card (IELTS Part 2)",
+    "why": "One prompt, three points, one \"why\"; 1 minute to prepare, 1-2 to talk",
+    "carry": "Fixed prompt shape, timer"
+   },
+   {
+    "name": "Prompt-book spread",
+    "why": "Script on one page, cues in columns on the facing page; \"standby\" before \"go\"",
+    "carry": "Talks with slides, demo and people"
+   },
+   {
+    "name": "4/3/2 ladder",
+    "why": "Same talk in 4, then 3, then 2 minutes",
+    "carry": "Three boxes with times"
+   },
+   {
+    "name": "Lead sheet",
+    "why": "Melody, chords and words only; the performer fills in the rest",
+    "carry": "Opening line, turns and closing line verbatim; the rest as cues"
+   }
+  ],
+  "numbers": "110-140 words a minute: 220-280 words for 2 minutes. Script 16-20 pt, bottom margin 2 in so eyes do not drop.",
+  "leave": "paragraphs, page furniture.",
+  "test": "give the talk once with the card at waist height and never lose your place.",
+  "see": "Glance at it for two seconds, look away and say the next line. Could you find your place again?"
+ },
+ "mechanism": {
+  "title": "Learn a mechanism",
+  "setting": "40-60 cm, minutes, looking back and forth.",
+  "forms": [
+   {
+    "name": "Parts-and-steps plate",
+    "why": "Labelled parts plus the same drawing in two or more states with labelled actions",
+    "carry": "Same viewpoint, states side by side"
+   },
+   {
+    "name": "Exploded view",
+    "why": "Parts move along few axes, just far enough to be seen; sub-assemblies separate first; containers are split",
+    "carry": "Also works for software stacks and arguments"
+   },
+   {
+    "name": "Contextual cutaway",
+    "why": "The whole object cut open, with the detail exploded beside it",
+    "carry": "Small whole, large detail, joined by a line"
+   },
+   {
+    "name": "Process strip",
+    "why": "3-7 frames, one change per frame",
+    "carry": "Fixed camera; arrows only for motion or cause"
+   }
+  ],
+  "numbers": "One cause per frame; labels up to 5 words touching the part; no separate legend under 12 parts; one accent colour for what changes; labels at least 8 pt sans on paper, 16-17 px on screen.",
+  "leave": "decorative icons, stock photos, glow, numbered cards for something that is not a sequence.",
+  "test": "hide the words: can someone say what moves first? Hide the picture: do the words say what causes what?",
+  "see": "From the picture alone, say what happens first, next and last, and what causes what. Then check that against the words."
+ },
+ "procedure": {
+  "title": "Follow a procedure",
+  "setting": "hands busy, glance-act-glance, interruptions.",
+  "forms": [
+   {
+    "name": "READ-DO card",
+    "why": "Read a line, do it. Item ..... value",
+    "carry": "Two close columns with dot leaders, not full page width"
+   },
+   {
+    "name": "DO-CONFIRM list",
+    "why": "Work from memory, then check at a named pause point",
+    "carry": "Pause point as the title"
+   },
+   {
+    "name": "Job breakdown sheet (TWI)",
+    "why": "Step / key point / reason; pocket card 3.25 x 5.25 in",
+    "carry": "For training, not for the run itself"
+   },
+   {
+    "name": "Assembly plates",
+    "why": "One significant part per frame, new parts clearly visible, earlier parts as context, guidelines and arrows",
+    "carry": "Setup guides; skip repeats after the first few"
+   }
+  ],
+  "numbers": "5-9 items per pause point, 60-90 s, one page (Gawande extracts). Critical items first; the response states the value; the last line announces completion; order follows physical layout. x-height at least 2.5 mm, line gap 25-33% of type size, black on white or yellow, long text in lower case.",
+  "leave": "reasons on the run card, screenshots of obvious steps.",
+  "test": "interrupt the user at random. Do they resume on the right line?",
+  "see": "Stop at a step in the middle and come back to it. Can you tell which step you were on, and what to do next?"
+ },
+ "compare": {
+  "title": "Compare options",
+  "setting": "seated, minutes, looking back and forth across options",
+  "forms": [
+   {
+    "name": "Repeating label panel (US Nutrition Facts)",
+    "why": "Same fields in the same order on every option. Minimum sizes 22 pt deciding number, 16 its name, 10 serving, 8 rows, 6 footnote. Hairlines between rows, thick bars between groups, % of a daily reference (21 CFR 101.9(d))",
+    "carry": "One identical panel per option; raise footnotes to 8 pt"
+   },
+   {
+    "name": "Tasting sheet",
+    "why": "One block repeated per sample; 0-15 intensity line marked low/medium/high; tick-box descriptors; notes column; describing kept separate from liking (1-9)",
+    "carry": "Split \"what it is like\" from \"how much I want it\""
+   },
+   {
+    "name": "Ranked table",
+    "why": "Sorted by the deciding measure, average row, two-digit figures",
+    "carry": "For more than 5 options, options become rows"
+   },
+   {
+    "name": "Range-line sheet",
+    "why": "Each value sits on a worst-average-best line",
+    "carry": "Replaces lone big numbers"
+   },
+   {
+    "name": "Only-what-differs sheet",
+    "why": "Shared features in one sentence, then rows that differ",
+    "carry": "\"Hide same rows\" toggle"
+   }
+  ],
+  "numbers": "Static table: up to 5 options; most dynamic tools accept 3-4; 2 on a phone; sticky headers; same attributes for all. Conclusion written above the table.",
+  "leave": "three pricing cards, walls of ticks, \"most popular\" badges with no basis.",
+  "test": "\"Which is best for X, and why?\" answered correctly in 10 seconds.",
+  "see": "Answer “which is best for this reader, and why?” in ten seconds, and say what you looked at to do it."
+ },
+ "persuade": {
+  "title": "Persuade an audience in a room",
+  "setting": "projected, read from up to six picture heights away, someone talking",
+  "forms": [
+   {
+    "name": "Assertion-evidence slide",
+    "why": "A full-sentence claim, then the thing that proves it",
+    "carry": "Claim up to 2 lines, left aligned"
+   },
+   {
+    "name": "Big-type slide (Takahashi)",
+    "why": "One or two words, many slides, each shown briefly",
+    "carry": "Turns, pauses, punchlines"
+   },
+   {
+    "name": "20 x 20 (PechaKucha)",
+    "why": "20 slides x 20 s = 6 min 40",
+    "carry": "About 37-46 spoken words a slide"
+   },
+   {
+    "name": "Exhibit plate",
+    "why": "One object or figure with a short label",
+    "carry": "Label up to 50 words for one graphic"
+   },
+   {
+    "name": "Live build",
+    "why": "Demo, object, or drawing made in front of people",
+    "carry": "A nearly blank slide that lets it happen"
+   }
+  ],
+  "numbers": "Type 42 px or more on a 1920 px slide; lists of 2-4 items; about 20 on-slide words per minute at most.",
+  "leave": "agenda slide, topic titles, logo strip, footers, one repeated layout.",
+  "test": "shrink each slide to the size of a stamp: can you still tell what it claims? Then read only the titles: do they make the argument?",
+  "see": "Read only the titles, in order. Do they make the whole argument? Then say what would stop you agreeing."
+ },
+ "approve": {
+  "title": "Get a busy person to approve something",
+  "setting": "paper or phone, under a minute, interrupted",
+  "forms": [
+   {
+    "name": "Decision memo with sign-off line",
+    "why": "Recommendation first; Approve / Decline / Discuss at the end",
+    "carry": "The decision box is the only strong element"
+   },
+   {
+    "name": "A3 report (Toyota)",
+    "why": "One sheet, seven boxes in fixed order: context, current state, goal, causes, countermeasures, plan, follow-up; the limit forces thinking",
+    "carry": "Landscape A3 or 11 x 17, problem left, plan right"
+   },
+   {
+    "name": "SBAR note",
+    "why": "Situation, background, assessment, recommendation",
+    "carry": "Urgent hand-offs"
+   },
+   {
+    "name": "Short ask",
+    "why": "One request, one date, one link",
+    "carry": "Email or message"
+   }
+  ],
+  "numbers": "Ask, cost and deadline in the first 50 words; one decision per page; up to 3 options including doing nothing; 10-11 pt print; the ask visible on the first phone screen.",
+  "leave": "cover, background-first order, KPI tiles, thank-you page.",
+  "test": "10 seconds, then: what am I asked, by when, what happens if I say no?",
+  "see": "After ten seconds, say what this is, what you would be saying yes to, and the first thing you would still have to ask."
+ },
+ "monitor": {
+  "title": "Monitor something live",
+  "setting": "on all day, glanced at from 1 to 4 m, or beside other work",
+  "forms": [
+   {
+    "name": "Flight-strip bay",
+    "why": "One strip per aircraft; position and order carry state; dividers name bays; a strip pushed out of line means \"look at me\"",
+    "carry": "Rows that move between bays; offset for attention"
+   },
+   {
+    "name": "Track-and-trigger chart",
+    "why": "Dots plotted on printed normal/abnormal bands, with the action on the band",
+    "carry": "Bands behind the data, instruction at the threshold"
+   },
+   {
+    "name": "Dark panel (Airbus)",
+    "why": "Nothing lit when all is normal",
+    "carry": "A quiet page is the good state"
+   },
+   {
+    "name": "Metric rows",
+    "why": "Name, sparkline, bullet bar, value; about seven fit where three gauges were",
+    "carry": "One line per metric"
+   },
+   {
+    "name": "Departure board",
+    "why": "Time-ordered rows, one status column",
+    "carry": "Queues, jobs, deliveries"
+   }
+  ],
+  "numbers": "One screen, no scrolling. No more than 12 alarms an hour per operator, split 80% low, 15% medium, 5% high. Lines at least 1.5 mm at 4 m, 4.5 mm at 12 m; red has one meaning; red and blue kept apart. Bullet bars start at zero, ideally 3 bands, at most 5. Show last-updated time and a stale state. Status in word, shape and colour.",
+  "leave": "greeting header, icon tiles, gauges, one colour per card, gradients.",
+  "test": "from the real distance, 5 seconds, one fault injected: is something wrong, and where?",
+  "see": "In five seconds, say whether anything is wrong, where, and what to do about it."
+ },
+ "track": {
+  "title": "Track personal progress",
+  "setting": "seconds a day for weeks",
+  "forms": [
+   {
+    "name": "Franklin's grid",
+    "why": "13 virtues x 7 days, a dot only for a fault, one focus per page",
+    "carry": "One mark type, whole week visible"
+   },
+   {
+    "name": "Wall calendar chain",
+    "why": "The run is visible from across the room",
+    "carry": "Add a repair slot"
+   },
+   {
+    "name": "Punch card with a head start",
+    "why": "A 10-step card with 2 already stamped beat an 8-step card",
+    "carry": "Count honest prior work as done"
+   },
+   {
+    "name": "Training log",
+    "why": "Planned / done / note",
+    "carry": "The gap between plan and actual is the content"
+   },
+   {
+    "name": "Leitner box",
+    "why": "Position shows mastery",
+    "carry": "For study"
+   }
+  ],
+  "numbers": "Mark in under 10 s; the whole period in one view; missed days neutral; total beside streak.",
+  "leave": "rings, flames, confetti, decimals.",
+  "test": "after a missed day, does the page still invite the next mark?",
+  "see": "Say what you would mark today, and whether it still invites you back after a missed day."
+ },
+ "explore": {
+  "title": "Explore a dataset",
+  "setting": "seated, many minutes, questions nobody planned",
+  "forms": [
+   {
+    "name": "Small multiples",
+    "why": "Same axes, many frames, the odd one shows itself",
+    "carry": "Sort frames by a measure, not the alphabet"
+   },
+   {
+    "name": "Star atlas",
+    "why": "Index chart leads to numbered plates; one symbol key throughout",
+    "carry": "Overview map with plate numbers"
+   },
+   {
+    "name": "Catalogue raisonne",
+    "why": "One numbered record per item, fixed fields, history at the end",
+    "carry": "Permanent IDs and record pages"
+   },
+   {
+    "name": "Faceted contact sheet",
+    "why": "Thumbnails, with counts beside each category",
+    "carry": "Counts update with filters"
+   },
+   {
+    "name": "Ranked annotated table",
+    "why": "Rounded, sorted, averages, a sentence of finding",
+    "carry": "Often better than a chart under about 20 rows"
+   }
+  ],
+  "numbers": "Charts at least 80 px tall for a 0-100 scale; gridlines at least 8 px apart. Label directly, start grey, use grouping to set up comparisons.",
+  "leave": "summary tiles as the opening, generated \"insights\".",
+  "test": "three questions the author did not plan for.",
+  "see": "Ask it three questions the maker may not have planned for, and say which of them it could answer."
+ },
+ "navigate": {
+  "title": "Navigate a place, route or system",
+  "setting": "moving, glance and go",
+  "forms": [
+   {
+    "name": "Strip map (Ogilby 1675; AAA TripTik)",
+    "why": "One route, in order, side roads only as stubs; Ogilby used 1 inch to the mile with numbered miles",
+    "carry": "Onboarding paths, course routes"
+   },
+   {
+    "name": "Sketch route map (LineDrive)",
+    "why": "Short legs stretched, long ones shrunk, angles tidied, every turn visible and named",
+    "carry": "Add an inset at the destination"
+   },
+   {
+    "name": "Schematic network",
+    "why": "Few bends per line, parallel lines, even station density",
+    "carry": "Service and dependency maps"
+   },
+   {
+    "name": "You-are-here board",
+    "why": "Up = ahead of you; must match where it stands",
+    "carry": "Current location always named"
+   },
+   {
+    "name": "Sign sequence",
+    "why": "One decision per sign",
+    "carry": "One next step per screen"
+   }
+  ],
+  "numbers": "Room for about 13 turns, the median route tested. Name every decision point. Letters 1 cm high for every 3 m of reading distance.",
+  "leave": "true scale, everything off-route.",
+  "test": "cover all but the next decision: can they act? How would they know they went wrong?",
+  "see": "Find the way to one place. At each turn, say how you would know if you had gone wrong."
+ },
+ "story": {
+  "title": "Tell a story or history over time",
+  "setting": "seated or on a wall, minutes",
+  "forms": [
+   {
+    "name": "Lane chart (Priestley 1765)",
+    "why": "Uniform scale, about 2,000 names in six occupational lanes, ten-year ticks, 2 x 3 ft sheet",
+    "carry": "Lanes = people or themes; overlap is visible"
+   },
+   {
+    "name": "Flow map (Minard)",
+    "why": "Line width = how many remain",
+    "carry": "Funnels, attrition, budgets"
+   },
+   {
+    "name": "Band chart",
+    "why": "158 x 31 cm strip; relative power as changing width",
+    "carry": "Tall scroll, share across"
+   },
+   {
+    "name": "Filmstrip",
+    "why": "Equal frames, order matters, duration does not",
+    "carry": "Process or incident stories"
+   },
+   {
+    "name": "Annotated line",
+    "why": "One series, events written on it",
+    "carry": "When a number is the story"
+   },
+   {
+    "name": "Scroll sequence",
+    "why": "Text and picture advance together",
+    "carry": "One change per step"
+   }
+  ],
+  "numbers": "Duration = chronological scale; order = sequential; before/after = relative. Mark any break. Up to 6 lanes. Captions up to 50 words, on the event.",
+  "leave": "alternating cards on a centre line with dots and icons.",
+  "test": "\"How long between A and B?\" and \"What else was happening then?\" answered without reading the body text.",
+  "see": "Say how long passed between two events and what else was happening then, without reading the body text."
+ },
+ "launch": {
+  "title": "Advertise or launch something",
+  "setting": "passing by, seconds, curious at best",
+  "forms": [
+   {
+    "name": "Billboard",
+    "why": "Image, line, name. About 7 s of view; 9 words or fewer (Lamar)",
+    "carry": "First screen of a landing page"
+   },
+   {
+    "name": "Show poster (Hatch)",
+    "why": "Few words so the image can fill the sheet; quick to read",
+    "carry": "Event pages, single dominant block"
+   },
+   {
+    "name": "Film one-sheet",
+    "why": "27 x 40 in; big title, picture, dense credit block in condensed type at 25-35% of title height",
+    "carry": "One loud thing, one quiet dense block, nothing in between"
+   },
+   {
+    "name": "Two-thirds picture ad",
+    "why": "Picture on top, headline, copy in columns below",
+    "carry": "Products that need explaining"
+   },
+   {
+    "name": "Label or tag",
+    "why": "Name, what it is, quantity, price",
+    "carry": "Product pages, drops"
+   }
+  ],
+  "numbers": "9 words or fewer carry the first screen. Name, what it is, price and main action stay where people expect them, because an unfamiliar layout is judged uglier within 50 ms: put the difference in picture, type, proportion and content. Three quarters of viewing time goes to the first two screens.",
+  "leave": "badge, headline, two buttons, three feature cards, invented logos and quotes.",
+  "test": "print on a Letter sheet, 6 feet away, 5 seconds, cover it, ask what was on it.",
+  "see": "Look for five seconds, look away, and say what it is, when and where, and what to do next."
+ },
+ "transact": {
+  "title": "Apply or transact in an app",
+  "setting": "phone in one hand, wanting to be done",
+  "forms": [
+   {
+    "name": "One-question card",
+    "why": "One thing per page; eligibility first; only relevant questions (GOV.UK)",
+    "carry": "Phone-first flows"
+   },
+   {
+    "name": "Ballot",
+    "why": "Lower case, left aligned, one sans, at least 12 pt print or 3-4 mm on screen, contest heading above names, equal weight per choice",
+    "carry": "Settings, votes, consent"
+   },
+   {
+    "name": "Betting slip / basket",
+    "why": "One line per pick, stake box, live total and return, stays in view",
+    "carry": "Any multi-item action"
+   },
+   {
+    "name": "Receipt / check your answers",
+    "why": "Every answer in order, \"Change\" beside each, nothing sent until confirmed (GOV.UK)",
+    "carry": "Before every irreversible step"
+   },
+   {
+    "name": "Pass ordered by use",
+    "why": "Portrait, most needed facts first, readable while tucked in a passport",
+    "carry": "Tickets, bookings, pickup codes"
+   }
+  ],
+  "numbers": "Targets at least 24 x 24 CSS px, 44 for important ones. Label above field, error beside field, keep what was typed, button names the result. Ask only what this step needs.",
+  "leave": "marketing copy, centred forms, placeholder text as label.",
+  "test": "complete it one-handed on a phone with one deliberate mistake.",
+  "see": "Do the task in your head on the phone view, one-handed, with one mistake on the way. Say where you would get lost."
+ },
+ "code": {
+  "title": "Understand code",
+  "setting": "at a desk, editor open beside it",
+  "forms": [
+   {
+    "name": "Annotated listing",
+    "why": "Notes run parallel to the code, tied to lines",
+    "carry": "Two columns, notes 35-40% wide; stacks on a phone"
+   },
+   {
+    "name": "Trace table",
+    "why": "One row per step, one column per variable, updated line by line",
+    "carry": "Loops, recursion, state bugs"
+   },
+   {
+    "name": "Railroad diagram",
+    "why": "Follow the track to build a valid statement; loops and bypasses visible; cross-links between rules (SQLite)",
+    "carry": "Syntax, config, API options"
+   },
+   {
+    "name": "Labelled worked example",
+    "why": "Code grouped under the purpose of each chunk",
+    "carry": "Tutorials"
+   },
+   {
+    "name": "Call strip",
+    "why": "Functions in the order they run, with file names",
+    "carry": "\"Where do I start\" in a README"
+   }
+  ],
+  "numbers": "Up to 30 lines per plate, 80 characters a line, 3 highlighted lines per step; mono 14-16 px or 9-10 pt; real selectable text.",
+  "leave": "fake window chrome, code as images, comments on obvious lines.",
+  "test": "\"What is x after line n?\" and \"Which line would you change to do Y?\"",
+  "see": "Say what one value is after a line you choose, and which line you would change to get a different result."
+ }
+}

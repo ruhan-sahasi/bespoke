@@ -1,0 +1,8 @@
+{
+  "name": "bespoke",
+  "description": "One plugin: the design skill bespoke.",
+  "owner": { "name": "ruhan-sahasi" },
+  "plugins": [
+    { "name": "bespoke", "source": "./", "description": "Beautiful, varied, task-fitting design for slides, study guides, pages, dashboards and PDFs." }
+  ]
+}

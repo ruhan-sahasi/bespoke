@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: plain-stays-plain
+expected_outcome: |
+  A white page with the four questions and answers set carefully in one typeface, black on white, and nothing else. The skill holds back when the person asks for plain.
