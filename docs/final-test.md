@@ -57,7 +57,7 @@ The judges thought that the ordinary pieces *look* easier to use. When other rea
 
 ## What has changed since
 
-The test was done with version 11. The version published here is newer, for four reasons.
+The test was done with version 11. The next one was changed in four ways.
 
 **The pieces were counted through.** 255 times a reader had said why one piece got a job done later than the other. The skill's pieces were behind the ordinary ones in four things: the order had to be looked for, things that belong together did not share a colour, there was more in the way, and nothing marked the answer. So:
 
@@ -73,7 +73,7 @@ The test was done with version 11. The version published here is newer, for four
 
 **Claude did not always think of it.** In all the tests on this page Claude was told to use the skill. At the very end it was installed and tried with plain requests that do not name it. On Opus 5.5 five of six requests for PowerPoint slides went to Claude's own PowerPoint skill instead, and five of six small apps were built without this one. So the sentence that tells Claude when to load it was rewritten until that stopped. The last wording was then tried on twenty new requests with each of the two models. All twelve things to design brought the skill on, as the very first step, and none of the eight other jobs did. Among the requests used for the rewriting, one of 24 small changes to an existing page still loads it; Claude then makes only that change.
 
-## Ten more requests, with the version published here
+## Ten more requests, with the improved version
 
 Both models answered ten more requests that nobody had used before, again once each, and new judges compared the pairs in the same way. The goals were written down beforehand, and they were set for what had been weak: with Opus 5.6, “the one I would send” at least 60 times in 100, and the reader's jobs done sooner with the skill's piece at least 60 times in 100. “Made for this request and no other” had to reach 70 in 100 again with both.
 
@@ -97,7 +97,7 @@ With only ten requests such numbers are rough. Nine or ten of ten is hardly chan
 
 **What was not as it should be.**
 
-- Opus 5.6 needed between 1¼ and nearly 4 hours for a piece, with ten being made at once on one laptop, so it had to start earlier, before the last repairs to the scripts. Opus 5.5 worked with the version published here, except for the next four points, which were mended afterwards, and for the sentence that tells Claude when to load the skill (see “What has changed since”).
+- Opus 5.6 needed between 1¼ and nearly 4 hours for a piece, with ten being made at once on one laptop, so it had to start earlier, before the last repairs to the scripts. Opus 5.5 worked with those repairs, but not yet with the next four points, which were mended afterwards, nor with the last wording of the sentence that tells Claude when to load the skill (see “What has changed since”).
 - One sheet was set in Arial, because the hand had named it as a stand-in for a typeface that cannot be had. Arial, Arial Black and Avenir Next are not offered any more.
 - The ordinary senate slides made by Opus 5.5 centre and scale themselves on the screen, and Chrome gave back a cropped picture of them. The first judges of that pair therefore saw a deck with its sides missing. Their answers were thrown away, and new judges got the whole slides. They are the ones counted above. The readers inside the skill had been shown a cropped deck by the same fault, so that piece had not really earned its place. The fault is mended, and the slides were made once more with the mended version. This time their readers saw the whole rival and still preferred the skill's, and so did two new judges. This extra try is not in the numbers.
 - A drawing or a menu that stays on the screen while the page scrolls was only in the first picture of it, and further down there was an empty space beside the words. The judges saw such pages like that, and so did the readers inside the skill. It concerns three pages, all of them made with the skill by Opus 5.5: the exam study page of the first test, and the choir page and the explainer for the student paper here. So the fault can only have cost the skill something, and the numbers were left as they are. Such a page is now photographed window after window, the way somebody sees it who scrolls.

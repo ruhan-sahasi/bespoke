@@ -37,11 +37,11 @@
   "title": "RULES FOR SLIDES",
   "list": [
    "Write one HTML file with each slide as a <section> of exactly 1920×1080 px, stacked down the page, and what the speaker says in an <aside> inside it.",
-   "One claim a slide, as a full sentence of up to 14 words, and one exhibit that proves it and fills at least half the slide. Titles read in order make the whole argument.",
+   "One claim a slide, and one exhibit that proves it and fills at least half the slide. The title is the whole answer in up to 16 words, so that somebody who sees nothing else could repeat it: it names the thing instead of saying “it”, and holds each figure the answer needs, the total beside the part, what is expected beside what is needed (“31 of the 40 seats are sold, and the trip needs 36”, not “We are nearly there”). What explains a mark or a figure stands beside it, never in a line at the foot. Titles read in order make the whole argument.",
    "Smallest text 28 px when it is read on a laptop, 42 px for a room. Up to 40 words besides labels; the rest goes in the notes.",
    "Words stand level. A label that has to follow a slope is short, large and under 30 degrees from level; anything steeper goes beside its mark with a line to it.",
    "Slides differ because their content differs: a sequence, a comparison, a place, a change and a part of a whole each get their own layout. Never three slides running on one layout.",
-   "No agenda, no thank-you, no logo strip. The last slide is the decision or the next step.",
+   "No agenda, no thank-you, no logo strip. The last slide is the decision or the next step. Its title says all of it (what, where or in which hours, from when, for how long, at what cost), and under it stands only what the listeners have to answer or do now.",
    "To be shown from a browser: write no slide controls of your own. pack.mjs adds them, fits each slide to any window and puts the fonts inside, so it also works in a room with no internet.",
    "For PowerPoint: use the Office faces named above and flat fills, keep icons, painted labels and bars out of table cells (such a table comes apart into boxes), then run to-pptx.mjs slides.html deck.pptx and look at the .pptx too. Text and tables stay editable; a drawing marked data-picture goes in as one picture.",
    "For slides made inside claude.ai: keep that format’s file rules, take the look from this hand and ignore its style advice."

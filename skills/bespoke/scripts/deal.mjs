@@ -410,9 +410,11 @@ if (command === "verdict") {
     each = got.map((g, i) => `  ${codes[i]} had yours as piece ${yours[i]}: ${lost(g) ? `lost on ${lost(g)}` : "won everything"}`);
   keep({ ...h, rounds });
 
-  const tidy = "Correct what they named, wherever that only makes the same design clearer, and anything wrong in the content.";
+  // Only what is used on a screen can grow by a part without anything else getting fuller.
+  const screens = h.as === "page" || h.as === "app",
+    tidy = `Correct what they named, wherever that only makes the same design clearer, and anything wrong in the content. What they found missing goes in too${screens ? ", on a screen of its own if it would crowd what is there" : ", if it crowds nothing"}.`;
   if (won)
-    console.log(`WON\n${each.join("\n")}\n\nBoth would send yours and find it the more beautiful, and ${sooner === 2 ? "both were" : "one was"} done sooner with it. No more readers. ${tidy} Look once more to see that nothing broke, and hand it over.`);
+    console.log(`WON\n${each.join("\n")}\n\nBoth would send yours and find it the more beautiful, and ${sooner === 2 ? "both were" : "one was"} done sooner with it. No more readers. ${tidy} Look once more: that shows whether anything broke, and has what you put in checked. Then hand it over.`);
   else if (rounds.length >= limit) {
     const top = rounds[best],
       missed = [...new Set(top.got.flatMap(g => POINTS.filter((_, n) => !g[n])))].join(", ");
@@ -420,7 +422,7 @@ if (command === "verdict") {
   } else if (dropped)
     console.log(`THE IDEA IS WRONG, not its details (round ${rounds.length} of ${limit})\n${each.join("\n")}\n\n${!wins(rounds[0]) ? "Both prefer the other piece in everything." : first ? "Neither would send it, and neither thinks it was made for this request." : "Twice running nobody would have sent it, and more polish does not change that."} Keep a copy of this version, in case the new one does worse. Then go back to step 5 with what they told you, and plan a new picture and a new page in the same system. This time the picture is the reader’s own thing, shown directly, so that nothing has to be worked out first. Then look again, with new readers.`);
   else
-    console.log(`NOT YET (round ${rounds.length} of ${limit})\n${each.join("\n")}\n\nKeep a copy of this version, in case a later one does worse. Then change it in this order.\n1. OUT: take out what they never needed, what says something again, and what crowds the things they came for. A fact they missed takes the place of something that went. When you are done there is clearly less in the piece than before.\n2. TOGETHER: bring together what they had to collect. Where they were done sooner with the other piece, take over how it arranges that part: what stands beside what, and in which order. Its picture and its look stay its own.\n3. BETTER: then enlarge, redraw and reletter, in this design’s own way of drawing. An idea that had to be worked out first is replaced by the reader’s own thing, shown directly.\nThen look again, with new readers.`);
+    console.log(`NOT YET (round ${rounds.length} of ${limit})\n${each.join("\n")}\n\nKeep a copy of this version, in case a later one does worse. Then change it in this order.\n1. OUT: take out what they never needed, what says something again, and what crowds the things they came for. What they found missing takes the place of something that went${screens ? ", or gets a screen of its own" : ""}. When you are done there is clearly less ${screens ? "on each screen" : "in the piece"} than before.\n2. TOGETHER: bring together what they had to collect. Where they were done sooner with the other piece, take over how it arranges that part: what stands beside what, and in which order. Its picture and its look stay its own.\n3. BETTER: then enlarge, redraw and reletter, in this design’s own way of drawing. An idea that had to be worked out first is replaced by the reader’s own thing, shown directly.\nThen look again, with new readers.`);
   process.exit(0);
 }
 
@@ -480,7 +482,7 @@ if (command === "pick") {
       `You are an art director choosing which design gets made. What the client asked for:\n\n<request>\n${request}\n</request>${h.brand ? `\n\nIt stays in their own brand: ${h.brand}.` : ""}\n`,
       `Three proposals, in no order:\n`,
       ...h.proposals.map((p, i) => `${i + 1}. ${p.text.replace(/\n/g, "\n   ")}\n`),
-      `Picture each one finished by a good studio, in this reader’s hands. For each, say in one line what it does best and what is wrong with it. Then rank them in the order you would commission them for this reader. First comes the one that gets this reader’s job done soonest, shows the main point of this content at a glance with nothing to decode, and could only have been made from this content. Last come the ones you have seen many times. For the one you put first, say what must be got right, and anything in it that is false, missing, hard to read or unclear. Open no other files. Under 250 words.\n`
+      `Picture each one finished by a good studio, in this reader’s hands. For each, say in one line what it does best and what is wrong with it. Then rank them in the order you would commission them for this reader. First comes the one that gets this reader’s job done soonest, shows the main point of this content (what goes wrong for this reader, where they said so) at a glance with nothing to decode, and could only have been made from this content. Last come the ones you have seen many times. For the one you put first, say what must be got right, and anything in it that is false, missing, hard to read or unclear. Open no other files. Under 250 words.\n`
     ].join("\n")
   );
   if (others.length) console.log(`(Left out, because it stands under a heading of its own: ${others.join(", ")}.)\n`);

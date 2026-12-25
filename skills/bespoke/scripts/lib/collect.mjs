@@ -636,18 +636,44 @@ async function collect({ root: rootSelector = null, limit = 6000, rules: sheet =
       (letters.length > 2 && letters === letters.toUpperCase() && letters !== letters.toLowerCase());
     const bg = backdrop(el);
 
-    // In a large title each line is measured by itself, because letters that hang down may be in only one of them.
-    const words = lines.length > 1 && lines.length < 7 && size >= 28 && text.length < 200 ? lines.map(() => "") : null;
-    if (words)
-      for (const r of runs)
-        for (const m of r.node.nodeValue.matchAll(/\S+/g)) {
+    // Each word with the line it stands on.
+    const worded = () =>
+      runs.flatMap(r =>
+        [...r.node.nodeValue.matchAll(/\S+/g)].map(m => {
           const range = document.createRange();
           range.setStart(r.node, m.index);
           range.setEnd(r.node, m.index + m[0].length);
           const q = range.getClientRects()[0],
             i = q ? lines.findIndex(l => q.top + q.height / 2 >= l.t && q.top + q.height / 2 <= l.b) : -1;
-          if (i >= 0) words[i] += ` ${m[0]}`;
-        }
+          return { word: m[0], i, r, from: m.index, to: m.index + m[0].length };
+        })
+      );
+
+    // In a large title each line is measured by itself, because letters that hang down may be in only one of them.
+    const words = lines.length > 1 && lines.length < 7 && size >= 28 && text.length < 200 ? lines.map(() => "") : null;
+    if (words) for (const { word, i } of worded()) if (i >= 0) words[i] += ` ${word}`;
+
+    // Where a formula goes on in the next line although nobody put a break there: a sign at the end of the one or at the
+    // start of the other, between two numbers or letters. Beside an equals sign anything may stand.
+    const broken = [];
+    if (lines.length > 1 && !svg && text.length < 3000 && /[=≈≠≤≥]/.test(text) && !main.el.closest("pre,code")) {
+      const all = worded(),
+        sign = /^[=≈≠≤≥+×÷·−±-]$/,
+        part = /\d|^[([√]*\p{L}{1,3}[′'’]?[)\],.;:]*$/u;
+      all.forEach((b, n) => {
+        const a = all[n - 1];
+        if (!a || a.i < 0 || b.i <= a.i) return;
+        const at = sign.test(a.word) ? n - 1 : sign.test(b.word) ? n : -1,
+          [left, right] = [all[at - 1], all[at + 1]];
+        if (at < 0 || !left || !right) return;
+        if (!/[=≈≠≤≥]/.test(all[at].word) && !(part.test(left.word) && part.test(right.word))) return;
+        const gap = document.createRange();
+        gap.setStart(a.r.node, a.to);
+        gap.setEnd(b.r.node, b.from);
+        if (gap.cloneContents().querySelector("br") || (/pre/.test(css(a.r.el).whiteSpace) && /\n/.test(gap.toString()))) return;
+        broken.push(`${all.slice(Math.max(0, n - 3), n).map(w => w.word).join(" ")} / ${all.slice(n, n + 3).map(w => w.word).join(" ")}`);
+      });
+    }
     const inkOf = t => ink(s, s.textTransform === "uppercase" ? t.toUpperCase() : t);
 
     texts.push({
@@ -699,6 +725,7 @@ async function collect({ root: rootSelector = null, limit = 6000, rules: sheet =
       letters: svg ? curved(el) : null,
       slope: slope(el),
       ellipsis: bs.textOverflow === "ellipsis" && el.scrollWidth > el.clientWidth + 1,
+      ...(broken.length && { broken: broken.slice(0, 4) }),
       heading: (el.closest("h1,h2,h3,h4,h5,h6") || {}).tagName?.toLowerCase() || null,
       link: !!el.closest("a[href]") || (runs.length === 1 && !!main.el.closest("a")),
       button: !!el.closest("button,[role=button],input[type=submit]"),

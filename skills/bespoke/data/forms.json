@@ -27,6 +27,16 @@
     "name": "Relearning record",
     "why": "Terms down, four dated session boxes across; makes the spacing visible",
     "carry": "Print the dates in advance"
+   },
+   {
+    "name": "Sorting drill",
+    "why": "Two things a learner mixes up: eight to ten short cases in mixed order, each with the whole answer the exam would want (which of the two, and of what), the reason right after each pick",
+    "carry": "For whatever they say they confuse. No label beside a case names its topic. The missed ones can be called up again; on paper the reasons stand at the foot"
+   },
+   {
+    "name": "Night-before page",
+    "why": "The whole subject on one screen: each rule in one line, with a small case beside it that can be checked by hand",
+    "carry": "The last part of a guide, and in its menu; one printed page"
    }
   ],
   "numbers": "One fact per card; 8-10 definitions per stack; front up to 12 words, back up to 25; cue 14-20 pt; notes printed on one side so the blank back can be used for recall; at least 3 further sessions a day or more apart. Best gap: 20-40% of the wait for a test about a week away, 5-10% for a year away.",
@@ -162,6 +172,16 @@
     "name": "Process strip",
     "why": "3-7 frames, one change per frame",
     "carry": "Fixed camera; arrows only for motion or cause"
+   },
+   {
+    "name": "Sorting drill",
+    "why": "Two things a learner mixes up: eight to ten short cases in mixed order, each with the whole answer the exam would want (which of the two, and of what), the reason right after each pick",
+    "carry": "For whatever they say they confuse. No label beside a case names its topic. The missed ones can be called up again; on paper the reasons stand at the foot"
+   },
+   {
+    "name": "Night-before page",
+    "why": "The whole subject on one screen: each rule in one line, with a small case beside it that can be checked by hand",
+    "carry": "The last part of a guide, and in its menu; one printed page"
    }
   ],
   "numbers": "One cause per frame; labels up to 5 words touching the part; no separate legend under 12 parts; one accent colour for what changes; labels at least 8 pt sans on paper, 16-17 px on screen.",

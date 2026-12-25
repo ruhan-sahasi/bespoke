@@ -467,13 +467,14 @@ export async function launch() {
     });
 
   // A tab of its own, which also collects whatever goes wrong while it loads. A fresh one knows nothing of what a
-  // page stored in another.
-  async function newPage({ fresh = false } = {}) {
+  // page stored in another. One that only reads may fetch things and send nothing, so that a press changes nothing anywhere.
+  async function newPage({ fresh = false, reads = false } = {}) {
     const browserContextId = fresh ? (await send("Target.createBrowserContext")).browserContextId : undefined;
     const { targetId } = await send("Target.createTarget", { url: "about:blank", browserContextId });
     const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
     const cmd = (method, params) => send(method, params, sessionId);
     await Promise.all([cmd("Page.enable"), cmd("Runtime.enable"), cmd("Network.enable"), cmd("Log.enable")]);
+    if (reads) await cmd("Fetch.enable", { patterns: [{ urlPattern: "http*" }] });
     // Chrome stops drawing whatever it takes for hidden, and that can be a page of ours behind another one. A script that
     // waits for the next picture then waits for good.
     await cmd("Emulation.setFocusEmulationEnabled", { enabled: true });
@@ -533,6 +534,12 @@ export async function launch() {
           break;
         case "Page.loadEventFired":
           firstLoad?.();
+          break;
+        case "Fetch.requestPaused":
+          (/^(GET|HEAD|OPTIONS)$/.test(p.request.method)
+            ? cmd("Fetch.continueRequest", { requestId: p.requestId })
+            : cmd("Fetch.failRequest", { requestId: p.requestId, errorReason: "BlockedByClient" })
+          ).catch(() => {});
           break;
         case "Page.javascriptDialogOpening":
           cmd("Page.handleJavaScriptDialog", { accept: false }).catch(() => {});

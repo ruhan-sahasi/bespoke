@@ -3,6 +3,7 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash, randomBytes, randomInt } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { MARK, inWords, launch, pressAll, runAgain } from "./lib/chrome.mjs";
@@ -17,6 +18,7 @@ import { free, shelf } from "./lib/shelf.mjs";
 import { ensureDir, guess, open, rasterPdf, scratch, spelled } from "./lib/sources.mjs";
 import { stand } from "./lib/stand.mjs";
 import { longGrounds, lowerBars, openUp, sample, windowsOf } from "./lib/whole.mjs";
+import { partsOf } from "./lib/menu.mjs";
 import * as ledger from "./lib/ledger.mjs";
 
 const HELP = `node look.mjs <design> [options]
@@ -48,7 +50,7 @@ Exit code 0: ready to hand over. 1: something to fix, or a PDF or picture, which
 const args = process.argv.slice(2),
   opt = { keep: {}, state: [] },
   rest = [],
-  OPTION = /^--(as|hand|against|beside|request|name|series|theme|out|json|no-record|alone|help)(?:=([^]*))?$/,
+  OPTION = /^--(as|hand|against|beside|request|name|series|theme|out|json|no-record|alone|parts|help)(?:=([^]*))?$/,
   stop = message => {
     console.error(`bespoke look: ${message}`);
     process.exit(2);
@@ -63,7 +65,7 @@ for (let i = 0; i < args.length; i++) {
     const what = args[++i] || "",
       presses = (args[++i] || "").split(";").map(s => s.trim()).filter(Boolean);
     opt.state.push({ name: what, presses });
-  } else if (/^(json|no-record|alone|help)$/.test(name)) opt[name] = true;
+  } else if (/^(json|no-record|alone|parts|help)$/.test(name)) opt[name] = true;
   else if (name) {
     if (value === undefined && (i + 1 >= args.length || OPTION.test(args[i + 1]))) stop(`--${name} needs something after it. See --help`);
     opt[name] = value ?? args[++i];
@@ -271,13 +273,13 @@ async function piled(browser, list, w, h, { each = 2, scale = 1 } = {}) {
   return pictures;
 }
 
-// A page many screens long on a phone: its strips as columns that stand side by side, five to a picture.
-async function columns(browser, list, w) {
+// A page many screens long: its strips as columns that stand side by side, `each` to a picture.
+async function columns(browser, list, w, each = 5) {
   const page = await browser.newPage(),
     file = join(scratch("columns"), "c.html"),
     pictures = [];
-  for (let i = 0; i < list.length; i += 5) {
-    const some = list.slice(i, i + 5);
+  for (let i = 0; i < list.length; i += each) {
+    const some = list.slice(i, i + each);
     writeFileSync(file, `<!doctype html><style>body{margin:0;background:#8b8b8b;display:flex;gap:20px;align-items:flex-start}img{width:${w}px;display:block}</style>${some.map(p => `<img src="data:image/jpeg;base64,${p.data.toString("base64")}">`).join("")}`);
     await page.size(some.length * (w + 20) - 20, Math.max(...some.map(p => p.h)));
     await page.goto(pathToFileURL(file).href, { settle: 60 });
@@ -956,6 +958,33 @@ try {
         }
       }
       info.states = opt.state.length;
+
+      // What a menu leads to, for somebody who compares two pages and cannot press anything: each part whole.
+      if (opt.parts) {
+        const open = async () => {
+            const p = await browser.newPage({ fresh: true, reads: true });
+            await p.size(vw, vh);
+            await p.media({ scheme: theme });
+            await p.goto(source.url, { settle: 250 });
+            await setTheme(p, theme);
+            await p.rest(quiet ? undefined : 900);
+            return p;
+          },
+          parts = await partsOf(open, async p => {
+            await p.rest(quiet ? undefined : 900);
+            await p.eval(scrolledPast);
+            await p.eval("scrollTo(0, 0)");
+            const first = await p.shot(),
+              seen = await windowsOf(p, { quiet, most: 8 }),
+              all = await p.eval("Math.max(document.documentElement.scrollHeight, document.body.scrollHeight)");
+            return { first, columns: await columns(browser, seen ? await piled(browser, seen, vw, vh) : await strips(p, vw, 0, Math.min(all, 8 * vh), 2 * vh), vw, 2) };
+          }).catch(() => []); // a page that breaks when it is pressed was pictured as it opens
+        for (const [i, part] of parts.entries()) {
+          for (const [j, data] of part.columns.entries()) put(`part-${i + 1}${j ? `-${j + 1}` : ""}.jpg`, data);
+          shots.push({ label: `part: ${part.name}`, data: part.first, width: 540, height: 338 });
+        }
+        info.parts = parts.length;
+      }
       info.windows = !!(windows || phone.windows);
       info.theme = themes ? theme : null;
     }
@@ -1098,7 +1127,7 @@ const generic = points >= 2,
   sound = !source.pages && !generic && !fails.length && !repeats.length;
 
 // Another file looked at the way this one was: what that look answers, or null when the file would not open.
-const lookAt = (file, to, { light = false, states = [] } = {}) => {
+const lookAt = (file, to, { light = false, states = [], parts = false } = {}) => {
   // On a busy computer a file may not open the first time.
   for (let go = 0; go < 2; go++)
     try {
@@ -1106,7 +1135,7 @@ const lookAt = (file, to, { light = false, states = [] } = {}) => {
         spawnSync(
           process.execPath,
           [fileURLToPath(import.meta.url), file, "--as", kind, "--out", to, "--theme", light ? "light" : theme, "--alone", "--no-record", "--json",
-            ...states.flatMap(s => ["--state", s.name, s.presses.join(" ; ")])],
+            ...(parts ? ["--parts"] : []), ...states.flatMap(s => ["--state", s.name, s.presses.join(" ; ")])],
           { encoding: "utf8", maxBuffer: 1 << 26 }
         ).stdout
       );
@@ -1140,7 +1169,7 @@ if (rival && hand && !settled && info.reading && existsSync(rival)) {
     of = `${size} ${Math.round(mtimeMs)}`;
   if (hand.theirs?.of !== of) {
     const raw = scratch("pair");
-    rivalSeen = { raw, ...lookAt(rival, raw) };
+    rivalSeen = { raw, ...lookAt(rival, raw, { parts: sound }) };
     if (rivalSeen.info?.reading) hand.theirs = { ...hand.theirs, ...rivalSeen.info.reading, of };
   }
   const place = kind === "slides" ? "on a slide" : kind !== "print" ? "on the first screen" : info.frames > 1 ? "on a sheet" : "on the sheet",
@@ -1162,25 +1191,27 @@ if (sound && rival && !settled && !tooMuch && existsSync(rival)) {
   const files = [source.path || rest[0], rival],
     first = randomInt(2);
   if (info.short) short = { file: files[0], ...info.short };
-  let apart = false; // the pictures of one of the two go down it window after window
+  let apart = false, // the pictures of one of the two go down it window after window
+    parts = false; // one of the two has a menu, and what it leads to was pictured
   const dirs = [first, 1 - first].map(which => {
     const known = which && rivalSeen?.info ? rivalSeen : null,
       raw = known?.raw || scratch("pair"),
       name = randomBytes(3).toString("hex"),
-      seen = !short && (known || lookAt(files[which], raw, { states: which ? [] : opt.state }));
+      seen = !short && (known || lookAt(files[which], raw, { parts: true, states: which ? [] : opt.state }));
     if (!seen) return null;
     if (seen.info.short) {
       short = { file: files[which], ...seen.info.short };
       return null;
     }
     apart ||= !!seen.info.windows;
+    parts ||= !!seen.info.parts;
     mkdirSync(join(at, name), { recursive: true });
     readers.push(name);
     for (const f of readdirSync(raw).filter(f => f.endsWith(".jpg"))) copyFileSync(join(raw, f), join(at, name, f));
     return join(at, name);
   });
   // Two readers, because one alone is too easily of another mind the next time. Each piece comes first once.
-  if (dirs.every(Boolean)) pair = Object.assign([{ dirs, yours: first + 1 }, { dirs: [...dirs].reverse(), yours: 2 - first }], { apart });
+  if (dirs.every(Boolean)) pair = Object.assign([{ dirs, yours: first + 1 }, { dirs: [...dirs].reverse(), yours: 2 - first }], { apart, parts });
   if (!opt.out && existsSync(at)) writeFileSync(join(at, MARK), ""); // it goes with its neighbour
 }
 
@@ -1190,6 +1221,34 @@ if (sound && !pair && twin && existsSync(twin)) plainSheet = lookAt(twin, join(o
 
 // The first screen of a quiz or a tool is the smaller part of it.
 const unpressed = paired && kind === "app" && !opt.state.length && main?.controls.some(c => c.tag !== "a");
+
+// What goes in after the content was checked would reach its reader unchecked. So a copy of the checked version is kept for
+// the day, and the words that are new since then are counted, those in scripts too, because a press brings them up.
+const target = source.path || rest[0],
+  checked = hand && /\.html?$/i.test(target) ? join(tmpdir(), "bespoke", `checked-${hand.id}.html`) : "",
+  wordsIn = f => {
+    const at = new Map(),
+      s = readFileSync(f, "utf8").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/data:[^"')\s]+/g, " ").replace(/<[^>]*>/g, " ");
+    for (const w of s.match(/[\p{L}\p{N}]+/gu) || []) at.set(w, (at.get(w) || 0) + 1);
+    return at;
+  },
+  added = (() => {
+    if (!checked || !settled || !existsSync(checked)) return 0;
+    const before = wordsIn(checked);
+    let n = 0;
+    for (const [w, k] of wordsIn(target)) n += Math.max(0, k - (before.get(w) || 0));
+    return n > 40 ? n : 0; // a sentence or two put right are the check's own doing
+  })(),
+  noteChecked = () => {
+    if (checked)
+      try {
+        const folder = dirname(checked);
+        mkdirSync(folder, { recursive: true });
+        for (const f of readdirSync(folder).filter(f => /^checked-/.test(f)).map(f => join(folder, f)))
+          if (Date.now() - statSync(f).mtimeMs > 864e5) rmSync(f, { force: true });
+        copyFileSync(target, checked);
+      } catch {} // then nothing can be said about what is new
+  };
 
 const ready = sound && !tooMuch && !(short && !plainSheet) && (!paired || !!settled || !!pair || !!plainSheet) && !unpressed;
 
@@ -1258,9 +1317,9 @@ else {
       : `\n${!hand ? ready ? "NOTHING HAS TO BE MENDED" : "NOT READY" : ready ? hand.plain
             ? "READY. Look at the sheet yourself, then hand it over"
             : settled === "won"
-              ? "READY. Two readers have chosen it already, so ask nobody else. Look at the sheet yourself, then hand it over"
+              ? `READY. Two readers have chosen it already, so ask nobody else. Look at the sheet yourself, then ${added ? "have what is new in it checked" : "hand it over"}`
               : settled
-                ? "READY. Its rounds with readers are over. Look at the sheet yourself, then hand over the version that did best"
+                ? `READY. Its rounds with readers are over. Look at the sheet yourself, then ${added ? "have what is new in it checked, and " : ""}hand over the version that did best`
                 : "READY for fresh eyes" : "NOT READY"}`
   );
   if (!hand && !source.pages)
@@ -1302,6 +1361,7 @@ else {
     pressed = info.states
       ? ` Pictures marked “pressed” show it after something was pressed.${pair ? " When only one of the two has them, the other one was not pressed: that is no fault of its own." : ""}`
       : "",
+    menu = pair?.parts ? " Pictures marked “part” show what else its menu leads to: each part whole, a long one in columns that go on from left to right." : "",
     going = (pair ? pair.apart : info.windows)
       ? " Where part of a page stays on the screen while the rest scrolls, its pictures go down it window after window, and that part is in every one of them."
       : "",
@@ -1316,9 +1376,8 @@ else {
 
   // Whether it says and shows the right things is asked of somebody who does not judge how it looks. The prompt names our own
   // file, so it stays away from the two who must not know whose is whose.
-  const proof = () => {
-    const target = source.path || rest[0],
-      how = /\.html?$/i.test(target)
+  const proof = since => {
+    const how = /\.html?$/i.test(target)
         ? " (HTML; leave out its data: URIs when you print any of it)"
         : /\.pptx$/i.test(target)
           ? " (read ppt/slides, ppt/charts and ppt/notesSlides with Python’s zipfile module, without unpacking it)"
@@ -1329,10 +1388,13 @@ else {
     const steps = [
       `Write down everything the request gives or asks for, one line each. Is each of them in the piece, and right?`,
       `Count and measure what is drawn: units in rows, people, slices, squares, the length of a bar, a share of an area, a place on a scale, a clock or a map. Take the numbers from the code. Then make sure in the pictures that a reader sees the same, with nothing cut off, covered or run together. Does each agree with the number it stands for? In a diagram, is every line, sign, arrow and letter right, on the right thing, and clear at the size it is shown? Enlarge the small ones before you say so.`,
-      `Take every figure, name, date, reason and quotation that the request did not give. Is it right, and said no more surely than it is known? Work every sum out again, and look up what you are not sure of. Where something is made up, can the reader see that it is an example? Do two places contradict each other?`,
+      `Take every figure, name, date, reason and quotation that the request did not give. Is it right, and said no more surely than it is known? Work every sum out again, and look up what you are not sure of. Where a rule or a formula stands beside an example, put the example into it: does exactly that come out, and is it the rule for the question it stands with? Where something is made up, can the reader see that it is an example? Do two places contradict each other?`,
+      `Take every sentence that says which way something goes: up or down, left or right, more or less, higher or deeper, sooner or later, who pays, who gains. Take those that come up only after a press too. Does the picture beside it go the same way, and do the numbers?`,
       `Do what the piece tells its reader to do, one instruction after another, with what they would have in hand: a pen on the printed page, a thumb on the phone, the question or example it gives itself. Does each one work, and does it lead to the right answer?`,
       used &&
-        `Follow in the code what each control does: on another day, after a reload, with everything emptied, and with the smallest and the largest values. Does it do what it says?`,
+        `Follow in the code what each control does: on another day, after a reload, with the page left open overnight, with everything emptied, and with the smallest and the largest values. Then in another order: with only half of it done, and when something is added, changed or taken back after a result has been copied, paid, ticked off or handed in. Does it do what it says, and is what was done before still counted?`,
+      used &&
+        `If it asks its reader questions, take them one by one, as each stands there before an answer is given. Write down the right answer, then everything on the screen at that moment, the words and numbers in the picture beside it too, also when they come from an earlier press. Can the answer be read there?`,
       excused.length &&
         `These were measured as faults and kept on purpose. Look at each place, enlarged. Report it if a reader loses anything by it: a word, a figure, a part of the piece.\n${excused.map(k => `   ${k.id}${k.at ? ` (${k.at})` : ""}: ${k.hits.join("; ")}. The reason given: ${k.why}`).join("\n")}`
     ].filter(Boolean);
@@ -1343,11 +1405,13 @@ else {
         `Somebody else judges how it looks. You check only whether what it says, shows and does is right.\n`,
         `The piece: ${target}${how}`,
         `Pictures of it: ${info.sheet}, and the single views in the same folder${/\.html?$/i.test(target) ? `\nAny part of it, enlarged: node "${join(here, "snap.mjs")}" "${target}" --of "SELECTOR" --zoom 3 --out "${join(out, result.larger)}"` : ""}\n`,
+        since && `It was checked before, as it stands in ${since}. Compare the two (diff, without the data: URIs) and make a list of what has been put in or changed since then. Check only that, and whether the rest still agrees with it.\n`,
         ...steps.map((s, i) => `${i + 1}. ${s}`),
         `\nReport only what is really wrong, the worst first, in at most 500 words: where, what it says or shows, what it should be, and how you know. Write MISLEADS where its reader would believe or do something wrong. Leave out what is right, and matters of taste, wording and emphasis. If nothing is wrong, say so.`,
         `You may run small scripts that only read these files. What they write goes into ${join(out, "check")}. Change nothing else.\n`
-      ].join("\n")
+      ].filter(s => typeof s === "string").join("\n")
     );
+    if (!since) noteChecked();
     return `Read ${to} and do what it says.`;
   };
   if (ready && pair) {
@@ -1374,7 +1438,7 @@ else {
           `Two designers each made a finished piece ${wanted}`,
           `You are its reader, and a demanding art director.\n`,
           `1. Before you open anything, write down the three things you will really come to the finished piece for, each concrete enough to have a right answer or a clear end.${job ? ` For a piece like this one of them can be: ${job}` : ""}`,
-          `2. Open both sheets, then the single views.${going}${pressed} Open nothing else, run nothing and measure nothing: what cannot be seen by looking does not count.`,
+          `2. Open both sheets, then the single views.${going}${menu}${pressed} Open nothing else, run nothing and measure nothing: what cannot be seen by looking does not count.`,
           // They may have no way to list a folder.
           ...dirs.map((d, i) => `   Piece ${i + 1}: ${join(d, "sheet.jpg")}, then in the same folder ${views(d).join(", ")}`),
           // Asked before they have learnt their way around a piece. Later they forgive it for being full.
@@ -1383,10 +1447,11 @@ else {
           `4. Seen as pictures (drawing, colour, lettering, composition, space), which one is more beautiful? Name the three worst things to look at in each.`,
           `5. Name anything wrong, missing or made up in the content of either.`,
           `6. What of each would you still see tomorrow with your eyes shut? Which one could only have been made for this request?`,
-          `7. You must send one of them to the client today, who opens it cold: first with the first look of 2, then with the use of 3. Which one? Then say for both of them, each by itself, what would help it most, as three lists:`,
+          `7. You must send one of them to the client today, who opens it cold: first with the first look of 2, then with the use of 3. Which one? Then say for both of them, each by itself, what would help it most, as four lists:`,
           // Asked for changes, readers ask for more of everything, and a piece that gets all it is asked for fills up. They
           // are asked about both, because the one they chose may have to win over somebody else yet.
           `   OUT: at least three things in it that you never needed, that say again what something else already says, or that crowd what you came for.`,
+          `   MISSING: what the other piece lets its reader learn, try out or decide for this request and this one does not. Go through the other one part by part before you answer. At most two, the one that matters most first, or “nothing”.`,
           `   TOGETHER: what you had to collect from more than one place, and the one place where it should stand. Where the other piece got you there sooner, say in words how that one arranges it: what stands beside what, and in which order.`,
           `   BETTER: at most three things to make larger, clearer or more beautiful: where, and what to do there in that piece’s own style.`,
           `   Never ask one to look like the other.`,
@@ -1407,7 +1472,7 @@ else {
       `\nThe first two choose. Yours is piece ${pair[0].yours} for the first and piece ${pair[1].yours} for the second. Leave the pictures of the other one closed, or you will drift towards it.`,
       told
         ? `When both have answered, give their last lines to the dealer. It says whether the piece has won, and what to do next:\n\n  node "${join(here, "deal.mjs")}" verdict ${hand.id} "FIRST LOOK …, ${codes[0]}" "FIRST LOOK …, ${codes[1]}"`
-        : `It has won when both would send yours and find it the more beautiful, and at least one of them was done sooner with it. The first time at least one must also have thought so at the first look. Then ask nobody else. Until then take out what they name, bring together what they had to collect, make the rest better, and run this again with new subagents, three rounds at most.`,
+        : `It has won when both would send yours and find it the more beautiful, and at least one of them was done sooner with it. The first time at least one must also have thought so at the first look. Then ask nobody else. Until then take out what they name, put in what they found missing, bring together what they had to collect, make the rest better, and run this again with new subagents, three rounds at most.`,
       `\nThe third checks what yours says and shows. Look into each thing it reports, and correct what is really wrong, whatever the other two chose.`
     );
   } else if (ready && plainSheet && !settled)
@@ -1425,6 +1490,15 @@ else {
       `Fix first whatever the plain one did better, by making words larger, heavier, fewer, level or closer to what they describe. The picture keeps its room and the colours keep their share: if the picture is weak, draw it better. Then fix the rest. Look again. Two rounds are enough, but if the last one made you rebuild a part, show that part to one more new reader. Keep the best version.`,
       `\nStart another one at the same time with this: ${proof()} Look into each thing it reports, and correct what is really wrong.`
     );
+  if (ready && added) {
+    const before = checked.replace(/\.html$/, "-before.html"); // the next look counts from what is checked now
+    copyFileSync(checked, before);
+    L.push(
+      `\n${added} words in it are new since its content was checked, and nobody has checked those yet. Start a new subagent with exactly this prompt, and correct what is really wrong:\n`,
+      `  ${proof(before)}`
+    );
+    noteChecked();
+  }
   if (ready && hand?.plain)
     L.push(
       `\nNobody compares a plain piece, but what it says has to be right. Start a new subagent with exactly this prompt, unless that has been done and no word or figure has changed since. Then correct what is really wrong:\n`,

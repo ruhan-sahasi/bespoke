@@ -1303,6 +1303,16 @@ export function craft(view, { kind, u, pixels, fonts, narrow = false, problems =
     `make the title${kind === "app" ? " or the answer" : ""} at least ${enough} times as loud as the text (its size, and a little for its weight), headings half as large again and heavy, and what the reader looks for as loud as a heading`
   );
 
+  // On a phone a long one has to break somewhere.
+  if (!narrow)
+    add(
+      "warn",
+      "broken-formula",
+      T.flatMap(t => (t.broken || []).map(b => `“${b}” (${t.at})`)),
+      "a formula goes on in the next line",
+      "one step of a working to a line, as it would be written down, and a short formula kept whole (white-space: nowrap)"
+    );
+
   const heads = T.filter(t => t.heading && t.lines.length >= 2 && !t.svg),
     lonely = heads.filter(t => {
       const l = t.lines.at(-1);

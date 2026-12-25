@@ -19,7 +19,7 @@ The scripts are in `${CLAUDE_SKILL_DIR}/scripts` (the folder this file is in) an
 Settle these in writing. Decide what the person left open and say what you assumed at the end; ask only when the answer would change the whole piece.
 
 - **Request.** Save their message in `SCRATCH/request.md`, word for word but without any mention of this skill, then whatever else from the conversation a stranger would need: the full path of every file they gave you, and what stands in those the piece is made from, because most strangers open nothing else. SCRATCH is a temporary folder of yours, a new one for each piece. All your working files go there.
-- **Reader.** Who, where, for how long, and the three things they will come to the finished piece for, each concrete enough to have a right answer or a clear end.
+- **Reader.** Who, where, for how long, and the three things they will come to the finished piece for, each concrete enough to have a right answer or a clear end. In a tool the first of the three is what they will do over and over.
 - **Order.** Arrange everything for those three. It starts from what the reader has in hand when they come (the question they were asked, the statement in front of them), not from how the subject is organised. Facts that answer each other touch: a goal and its number, a step and its risk, what is in and what is out. Each number carries its own label. Where they would have to choose something or find the words, it is chosen and written for them. A value nobody gave is marked as missing.
 - **Words.** All the real content in plain text: headings, sentences, figures, labels. Each part goes under the name its reader would look for. Leave them no gap to fill: the meaning comes before the example, an example shows what goes in, the step and what comes out, and every letter and unit is named. Check every fact. Cut what the reader would not miss, your own additions first: a sum worked out, a remark or a note stays only where it answers one of the three. Invent no people, quotes, logos or results; say what is missing.
 - **Job.** The one thing the reader does with it:
@@ -51,7 +51,7 @@ A plain hand has nothing to choose: set it as it says, go to step 7, and hand it
 
 Yours has to beat what this person would have got anyway, so have that made now, while you design. Start a subagent in the background with this prompt:
 
-> Do what is asked in SCRATCH/request.md. Make it as well as you possibly can and finish it completely. Work alone, without the bespoke skill. Save everything in SCRATCH/ordinary, change nothing outside it, publish and send nothing, and answer with only the path of the finished file.
+> Do what is asked in SCRATCH/request.md. Make it as well as you possibly can and finish it completely. Work alone, without the bespoke skill. If it keeps what people put in, let it open with a few entries that are marked as made up and go with one press, so that it can be seen in use. Save everything in SCRATCH/ordinary, change nothing outside it, publish and send nothing, and answer with only the path of the finished file.
 
 Never open what it makes, because you would drift towards it. Only the script and the strangers of step 8 look at it.
 
@@ -59,7 +59,7 @@ Never open what it makes, because you would drift towards it. Only the script an
 
 You cannot tell which of your own ideas is the good one, so propose three and let a stranger choose.
 
-**Each is led by one large picture the piece will be remembered by.** It comes out of this content and this reader’s own day: the evidence counted out one by one, the object drawn, the rule worked through, the sheet they will be handed, the shelf they share. Words set huge are not yet a picture: draw the things they name. Asked for a diagram, a map, a chart, a dashboard or a tool, that thing is the picture: all of it, drawn as one scene with its words on it. It shows this reader the main point at a glance and needs no explaining. Three proposals, three different pictures.
+**Each is led by one large picture the piece will be remembered by.** It comes out of this content and this reader’s own day: the evidence counted out one by one, the object drawn, the rule worked through, the sheet they will be handed, the shelf they share. Words set huge are not yet a picture: draw the things they name. Asked for a diagram, a map, a chart, a dashboard or a tool, that thing is the picture: all of it, drawn as one scene with its words on it. It shows this reader the main point at a glance (what goes wrong for them, where they said so) and needs no explaining. Three proposals, three different pictures.
 
 **The idea goes on after the first view.** The things in the picture are what the later parts are made with: counted, moved on, opened, marked, measured again, each time doing that part’s own work. A part they never reach could stand in anybody’s document.
 
@@ -81,6 +81,14 @@ FORM      what it is, plainly the thing they asked for, and its parts in the ord
           the name they would look for
 ANSWERS   for each of the three things they come for, the one place where all of it stands together, labelled in their
           words, and what the eye meets before it gets there. More than two stops: arrange it again
+TROUBLE   what they say goes wrong for them, if anything: two things they mix up, a step they forget, a question they
+          dread. The first view answers it, and the picture shows it: the trap by its name, the rule in one sentence,
+          the reason in words. Where a press can answer, short cases to try come next. Each asks for the whole answer
+          they will have to give in earnest, says which part it belongs to, and has nothing beside it that gives it
+          away. The reason follows, and the ones they missed can be called up again
+AGAIN     in a tool: what they will do over and over (put in a cost, tick a day, find a name), and each thing it asks
+          them for then. Only what they named themselves; anything else is filled in already and seldom touched. The
+          rule that works on it is the one they gave, no finer, in a sentence they could repeat to somebody else
 FIRST     everything in the first view, top to bottom, as real words and real things: the picture, the title, and only
           what the reader needs in order to start
 PICTURE   what is drawn, from which data or measurements, in the system's own way of drawing, in a place of its own:
@@ -91,11 +99,14 @@ SHOWN     each other step, amount, date, choice and comparison that is quicker t
           marked, moved on one step. One amount in each drawing. What would need labels of its own to be understood
           stays in words, in rows that read straight across
 WORDS     the block or the columns they stand in, and the edges those share. Only short labels go into the picture,
-          and they stand level
+          and they stand level. A sum or a proof of more than one step stands one step to a line, the way they will
+          write it down themselves
 PARTS     every other part the person asked for: its share of the room, and how the reader gets to it. What they
-          need in the moment is in sight, never behind a click
+          need in the moment is in sight, never behind a click. So is the way to each part, on a page longer than
+          three screens
 LEARN     whatever a stranger would have to work out before using it: a code, a symbol, a fold, one thing drawn as
-          another. Change the plan until this says nothing
+          another, or drawn otherwise than where they will meet it in earnest (the graph in the exam, the form at the
+          counter). Change the plan until this says nothing
 LEVELS    face, size and weight of each, so that nobody can confuse them at arm's length: 1 the title, at least four
           times the text; 2 the headings, half as large again as the text and heavy; 3 the one kind of thing this
           reader keeps looking for (the term, the formula, the price, the next step), as loud as a heading wherever
@@ -147,9 +158,9 @@ The first two do the reader’s job with both pieces, without knowing whose is w
 node "${CLAUDE_SKILL_DIR}/scripts/deal.mjs" verdict HAND "FIRST LOOK 2, EASIER 2, BEAUTIFUL 2, MADE FOR THIS 1, SEND 2, K7Q" "FIRST LOOK 1, EASIER 1, BEAUTIFUL 1, MADE FOR THIS 1, SEND 1, M4T"
 ```
 
-It says whether yours has won, needs another round or needs another idea, and what to do next. Once it has won, ask nobody else: correct what they named, look once more, and hand it over.
+It says whether yours has won, needs another round or needs another idea, and what to do next. Once it has won, ask nobody else which is better: correct what they named, put in what they found missing, and look once more. If that prints one more prompt, for the words that are new since the content was checked, use it and correct what is wrong. Then hand it over.
 
-Until then change it in this order. **First take out** what they never needed, what says something again, and what crowds the things they came for: after a round there is less in the piece than before it, even with a fact they missed put in. **Then bring together** what they had to collect. Where the other piece got them there sooner, take over how it arranges that part (what stands beside what, and in which order), never its picture or its look. **Only then** enlarge, redraw and reletter, in your own design’s way of drawing. A mistake in the content is corrected whoever finds it and whenever.
+Until then change it in this order. **First take out** what they never needed, what says something again, and what crowds the things they came for: after a round there is less on each page or screen than before it. What they found missing takes the place of something that went or, in a page or an app, gets a screen of its own. **Then bring together** what they had to collect. Where the other piece got them there sooner, take over how it arranges that part (what stands beside what, and in which order), never its picture or its look. **Only then** enlarge, redraw and reletter, in your own design’s way of drawing. A mistake in the content is corrected whoever finds it and whenever.
 
 With no subagents available there is no ordinary version. Set the same words plainly in `plain.html`, black on white, in the order that serves the reader best, and look with `--beside plain.html`. Then answer the brief’s questions in writing yourself, with the sheet at a third of its size.
 

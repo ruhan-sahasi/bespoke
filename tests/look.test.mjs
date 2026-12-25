@@ -382,7 +382,10 @@ describe("look", { concurrency: 4 }, () => {
       told = /Read (\/.+\/check\.md) and do what it says/.exec(r.out);
     assert.ok(told, r.out);
     const brief = readFileSync(told[1], "utf8");
-    assert.match(brief, /what each control does[\s\S]*another day/);
+    assert.match(brief, /what each control does[\s\S]*another day[\s\S]*left open overnight/);
+    // a cost put in late, after somebody has paid: the app asked them for the whole sum again
+    assert.match(brief, /in another order[\s\S]*only half of it done[\s\S]*after a result has been copied, paid[\s\S]*what was done before still counted/);
+    assert.match(brief, /asks its reader questions[\s\S]*before an answer is given[\s\S]*Can the answer be read there/);
     // everybody shares one scratch folder, and pictures of its own would lie about in it
     assert.match(brief, /What they write goes into \/.+\/check\. Change nothing else/);
   });
@@ -490,7 +493,7 @@ describe("look", { concurrency: 4 }, () => {
       assert.equal(views[yours[i] - 1].filter(f => /^page-/.test(f)).length, 2, r.out);
       assert.equal(views[2 - yours[i]].filter(f => /^page-/.test(f)).length, 3, r.out);
       assert.match(brief, /FIRST LOOK n, EASIER n, BEAUTIFUL n, MADE FOR THIS n, SEND n, [A-Z]\d[A-Z]/);
-      assert.match(brief, /before you read either[^]*OUT:[^]*TOGETHER:[^]*BETTER:/);
+      assert.match(brief, /before you read either[^]*OUT:[^]*MISSING:[^]*TOGETHER:[^]*BETTER:/);
       assert.match(brief, /run nothing/i);
       assert.doesNotMatch(brief, /window after window/);
     });
@@ -506,7 +509,7 @@ describe("look", { concurrency: 4 }, () => {
     assert.ok(!check.startsWith(dirname(folders[0][0])), check);
     assert.match(content, /library opening hours/);
     assert.ok(content.includes(mine) && content.includes(join(out, "sheet.jpg")), content);
-    assert.doesNotMatch(content, /ordinary-one|what each control does/);
+    assert.doesNotMatch(content, /ordinary-one|what each control does|asks its reader questions/);
 
     // their last lines carry a code, so it is known which piece each of them meant; once both choose ours, nobody else is asked
     const answers = briefs.map((b, i) => /FIRST LOOK n.*/.exec(b)[0].replace(/\bn\b/g, yours[i]));
@@ -517,6 +520,26 @@ describe("look", { concurrency: 4 }, () => {
     assert.equal(last.code, 0, last.out);
     assert.match(last.out, /READY.*hand it over/i);
     assert.doesNotMatch(last.out, /FRESH EYES|do what it says|--request/);
+
+    // what goes in after its content was checked is checked too, once, and a few words put right are not
+    const was = readFileSync(mine, "utf8"),
+      grown = async words => {
+        writeFileSync(mine, was.replace("</p>", ` ${words}</p>`));
+        return run("look.mjs", [...base, "--against", other], home);
+      },
+      few = await grown("Ring the bell twice if nobody comes to the door."),
+      rows = Array.from({ length: 12 }, (_, i) => `Room ${i + 1} opens at ${i + 7} and closes at ${i + 9}.`).join(" "),
+      many = await grown(rows);
+    assert.equal(few.code, 0, few.out);
+    assert.doesNotMatch(few.out, /do what it says|are new/);
+    assert.match(many.out, /READY\. Two readers have chosen it already[^\n]*have what is new in it checked/);
+    const [recheck, ...others] = [...many.out.matchAll(/Read (\/.+\.md) and do what it says/g)].map(m => m[1]);
+    assert.equal(others.length, 0, many.out);
+    const what = readFileSync(recheck, "utf8"),
+      before = /as it stands in (\S+-before\.html)/.exec(what)[1];
+    assert.doesNotMatch(readFileSync(before, "utf8"), /Room 12 opens/);
+    assert.ok(what.includes(mine) && /Check only that/.test(what), what);
+    assert.doesNotMatch((await grown(rows)).out, /do what it says|are new/);
   });
 
   test("as much to read as in the ordinary version is said once, before anybody is asked", async () => {
@@ -1313,6 +1336,77 @@ for (const b of [mon, sun]) b.onclick = () => { localStorage.setItem("answered",
       briefs = [...r.out.matchAll(/Read (\/.+reader-\d\.md) and do what it says/g)].map(m => readFileSync(m[1], "utf8"));
     assert.equal(briefs.length, 2, r.out);
     for (const b of briefs) assert.match(b, /single views\. Where part of a page stays on the screen[^.]*window after window/);
+  });
+
+  // Three parts behind a menu, each with words of its own. The last one goes on for three screens and ends in a colour of its own.
+  const END = [255, 0, 255],
+    CHAPTERS = {
+      hours: "The doors open at eight on weekdays and at ten on Saturdays. On the last Friday of the month the reading room stays open until midnight, and tea is served on the stairs.",
+      lost: "Whatever is found on the shelves is kept at the desk for six weeks. Ask for the green box, describe what is missing, and sign for it in the book beside the lamp.",
+      fees: "A book that comes back late costs nothing in the first week. After that each day is a coin in the jar, and the jar buys the biscuits for the children on Wednesdays."
+    },
+    parted = (nav, script) => page(
+      `<nav>${Object.keys(CHAPTERS).map(nav).join(" ")}</nav>${Object.entries(CHAPTERS).map(([id, words], i) => `<section id="p-${id}"${i ? " hidden" : ""}><h1>The ${id}</h1><p>${words}</p><p>${[...words.split(". ")].reverse().join(". ")}</p>${id === "fees" ? `<div style="height:2300px"></div><div style="height:120px;background:rgb(${END})"></div>` : ""}</section>`).join("")}<script>const turn = id => document.querySelectorAll("section").forEach(s => s.hidden = s.id !== "p-" + id);${script}</script>`,
+      "nav a,nav button{font:20px Georgia;padding:14px 20px;background:#fff;color:#111;border:2px solid #111;display:inline-block}"
+    ),
+    readersOf = async (name, ours, theirs) => {
+      const home = join(dir, `home-${name}`),
+        d = await run("deal.mjs", ["--job", "look-up", "--as", "page", "--tone", "calm", "--about", "library opening hours"], home),
+        r = await run("look.mjs", [
+          file(`${name}.html`, ours), "--as", "page", "--hand", /^HAND (\w+)/m.exec(d.out)[1], "--no-record", "--out", join(dir, name),
+          "--keep", "more-to-read", "both hold the same words", "--against", file(`${name}-too.html`, theirs)
+        ], home),
+        briefs = [...r.out.matchAll(/Read (\/.+reader-\d\.md) and do what it says/g)].map(m => readFileSync(m[1], "utf8"));
+      assert.equal(briefs.length, 2, r.out);
+      return { briefs, folders: [...briefs[0].matchAll(/Piece \d: (\/.+)\/sheet\.jpg/g)].map(m => m[1]) };
+    };
+
+  test("the readers see every part a menu leads to, whole, and of both of the two", async () => {
+    const { briefs, folders } = await readersOf(
+      "parted",
+      parted(id => `<button role="tab" onclick="turn('${id}')">${id}</button>`, ""),
+      parted(id => `<a href="#${id}">${id}</a>`, `addEventListener("hashchange", () => turn(location.hash.slice(1)))`)
+    );
+    for (const f of folders) {
+      const parts = readdirSync(f).filter(n => /^part-/.test(n)).sort();
+      assert.deepEqual(parts, ["part-1.jpg", "part-2.jpg"], "the first part is what the page opens with");
+      const long = await picture(join(f, "part-2.jpg")); // two screens to a column
+      let found = 0;
+      for (let y = 0; y < long.h; y += 10) found += close(long.at(1460 + 100, y), END);
+      assert.ok(found >= 9, `the end of the long part is not in the picture: ${found}`);
+    }
+    for (const b of briefs) {
+      assert.match(b, /Pictures marked “part”/);
+      assert.equal(b.match(/part-1\.jpg, part-2\.jpg/g)?.length, 2, b);
+    }
+  });
+
+  test("links down one long page are no menu, and neither are the answers to a question or the buttons of a list", async () => {
+    const down = page(`<nav>${Object.keys(CHAPTERS).map(id => `<a href="#${id}">${id}</a>`).join(" ")}</nav>${Object.entries(CHAPTERS).map(([id, w]) => `<section id="${id}"><h1>The ${id}</h1><p>${w}</p></section>`).join("")}`, "nav a{display:inline-block;padding:14px 20px}"),
+      asks = page(`<h1>Which day?</h1><p>${CHAPTERS.hours}</p><p>${["Monday", "Friday", "Sunday"].map(d => `<button style="font:20px Georgia;padding:14px 20px" onclick="said.textContent='Look at the last line again.'">${d}</button>`).join(" ")}</p><p id="said"></p>
+        <main id="list"><p>${CHAPTERS.lost}</p><p>${CHAPTERS.fees}</p></main><p>${["Clear it", "Swim", "Read"].map((b, i) => `<span><button style="font:20px Georgia;padding:14px 20px" onclick="list.innerHTML='<p>${[`Nothing here yet. ${CHAPTERS.hours}`, "Two more for today, and then the week is full.", "Read on until the lamp goes out."][i]}</p>'.repeat(++times)">${b}</button></span>`).join(" ")}</p><script>let times = 0</script>`),
+      { briefs, folders } = await readersOf("unparted", down, asks);
+    for (const f of folders) assert.deepEqual(readdirSync(f).filter(n => /^part-/.test(n)), []);
+    for (const b of briefs) assert.doesNotMatch(b, /“part”/);
+  });
+
+  test("going through the menu of a page that is running somewhere changes nothing there", async () => {
+    const asked = [],
+      server = createServer((q, a) => {
+        asked.push(`${q.method} ${q.url}`);
+        a.setHeader("content-type", q.url === "/" ? "text/html" : "text/plain");
+        a.end(q.url === "/" ? parted(id => `<button onclick="turn('${id}');fetch('/list/${id}');fetch('/seen/${id}',{method:'POST'});navigator.sendBeacon('/beacon/${id}','x')">${id}</button>`, "") : "ok");
+      });
+    await new Promise(r => server.listen(0, "127.0.0.1", r));
+    try {
+      const out = join(dir, "running"),
+        r = await run("look.mjs", [`http://127.0.0.1:${server.address().port}/`, "--as", "app", "--alone", "--no-record", "--parts", "--out", out]);
+      assert.ok(existsSync(join(out, "part-2.jpg")), r.out);
+      assert.ok(asked.includes("GET /list/fees"), asked.join());
+      assert.deepEqual(asked.filter(a => !a.startsWith("GET ")), []);
+    } finally {
+      server.close();
+    }
   });
 
   test("a ground that stays while the page scrolls lies behind all of it, and the veil of a dialog only over the first screen", async () => {

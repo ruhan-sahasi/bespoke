@@ -20,7 +20,7 @@ Ask for slides, a study sheet, a web page, a dashboard or a PDF, start the messa
 <tr><td><img src="docs/pictures/wedding-day-final-test-without.jpg" alt="Wedding program, made without the skill"></td><td><img src="docs/pictures/wedding-day-final-test-with.jpg" alt="Wedding program, made with the skill"></td></tr>
 </table>
 
-All of these were requests the skill had never been tried on, with one try each. The first three were made with the version published here, the other three with an earlier one. [All thirty requests are shown here](docs/final-test.md), with the ones that lost.
+All of these were requests the skill had never been tried on, with one try each. The first three were made with a slightly older version of the skill, the other three with one older still. [All thirty requests are shown here](docs/final-test.md), with the ones that lost.
 
 ```
 /bespoke a one page pdf of the circle theorems, i want to spot which one it is in the exam
@@ -34,14 +34,14 @@ You can also just ask. In a test with twelve plain requests for things to look a
 
 Ask Claude for a design and it gives you the idea that comes to mind first. It is nearly the same idea every time, for everyone. Asking it to try harder does not change that, and neither does a list of things to avoid, because the second most common idea moves in. So this skill does not ask Claude for a fresh idea. It gives it one, from outside:
 
-1. **The words come first.** Claude settles who will read it, what they will do with it, and every sentence and figure it needs, before any design.
+1. **The words come first.** Claude settles who will read it, what they will do with it, and every sentence and figure it needs, before any design. If you say what goes wrong for you (two things you mix up, a step you forget), that is what the first view and the picture are about.
 2. **It is dealt a hand.** A script draws six of 64 working design systems by people who got it right (record sleeves, book series, sea charts, wall charts, film and opera posters), with real randomness, away from anything used lately.
 3. **The ordinary version gets made too.** A second Claude makes what you would have got without the skill. Yours never sees it, but has to beat it.
 4. **Three designs are proposed, and a stranger chooses.** Claude writes three, each led by a different picture made of your content and drawn in a different one of the six systems. A third Claude that has seen nothing else picks the one to make and says what must be got right.
 5. **It is drawn properly.** A small drawing library engraves, hatches, carves, maps and builds solids in perspective, so pictures are not put together from circles and boxes.
 6. **A script looks at the result** in Chrome at every size or page that matters, and at what a press brings up in a quiz or a tool. It fails designs that carry the marks of a default look, that resemble earlier pieces, or that have faults: overlaps, faint text, missing fonts, cut-off words. Smaller things, such as a half-empty page or a title that does not stand out, it points out.
-7. **It is held against the ordinary version, blind.** Two more Claudes that have seen neither look at both and then do the reader’s job with both, without knowing which is which. They say which one looked quicker, with which they were done sooner, which is more beautiful and which they would send. While yours does not win, it is changed in a fixed order: what those readers never needed comes out, what they had to collect is brought together, and only then is anything made larger or drawn better. Two new ones compare again. When nobody would send it, polishing stops: the idea is dropped and another one is built.
-8. **What it says is checked too.** Another Claude that does not care how it looks counts what is drawn, works every sum out again, looks up what you did not say yourself, and tries every control.
+7. **It is held against the ordinary version, blind.** Two more Claudes that have seen neither look at both, every section behind a menu included, and then do the reader’s job with both, without knowing which is which. They say which one looked quicker, with which they were done sooner, which is more beautiful and which they would send, and also what the other one lets you do that yours does not. While yours does not win, it is changed in a fixed order: what those readers never needed comes out, what was missing takes its place, what they had to collect is brought together, and only then is anything made larger or drawn better. Two new ones compare again. When nobody would send it, polishing stops: the idea is dropped and another one is built.
+8. **What it says is checked too.** Another Claude that does not care how it looks counts what is drawn, works every sum out again, looks up what you did not say yourself, tries every control, and makes sure that no quiz gives its answers away. What goes in after that is checked again.
 
 Your own words, brand or template always outrank the hand.
 
@@ -69,9 +69,9 @@ The record is a few small files in `~/.bespoke` on your computer: what was made,
 
 ## What was measured
 
-Twenty requests that had not been used while the skill was being made were each done twice by the same model, once with the skill and once without. New Claudes that knew nothing of a skill then compared the two from pictures, each pair both ways round. After that the skill was improved where it had been weak, and ten more new requests were done in the same way with the version published here. The goals in brackets were set before anything was made.
+Twenty requests that had not been used while the skill was being made were each done twice by the same model, once with the skill and once without. New Claudes that knew nothing of a skill then compared the two from pictures, each pair both ways round. After that the skill was improved where it had been weak, and ten more new requests were done in the same way. The goals in brackets were set before anything was made.
 
-| | Opus 5.5, first test | Opus 5.5, this version | Opus 5.6, first test | Opus 5.6, this version |
+| | Opus 5.5, first test | Opus 5.5, second test | Opus 5.6, first test | Opus 5.6, second test |
 |---|---|---|---|---|
 | Made for this request and no other | 18 of 20 (goal: 14) | **10 of 10** (goal: 7) | 14½ of 20 (goal: 14) | **8½ of 10** (goal: 7) |
 | The one they would send | 14 of 20 (goal: 12) | **9 of 10** | 10 of 20 (goal: 12) | **6½ of 10** (goal: 6) |
@@ -97,7 +97,7 @@ The judges are Claudes too, so take this as a sign and look at the pairs yoursel
 | | |
 |---|---|
 | `skills/bespoke/SKILL.md` | what Claude reads |
-| `skills/bespoke/data` | the design systems with a sample picture of each, what is known about 83 forms people already use for 17 kinds of job, typefaces, and rules for each medium |
+| `skills/bespoke/data` | the design systems with a sample picture of each, what is known about 84 forms people already use for 17 kinds of job, typefaces, and rules for each medium |
 | `skills/bespoke/scripts/deal.mjs` | deals a hand and keeps the record |
 | `skills/bespoke/scripts/draw.mjs` | the drawing library |
 | `skills/bespoke/scripts/look.mjs` | opens the finished piece and reports on it |

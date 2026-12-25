@@ -55,6 +55,21 @@ describe("craft", { concurrency: 5 }, () => {
     [`<p>It’s the reader’s choice, 5'10" tall.</p><pre>'a' "b"</pre>`, "pre{font-family:Menlo,monospace}"]
   );
 
+  // Whoever learns from a working writes it down again, one step to a line. A break that somebody put there is meant.
+  trips(
+    "craft: broken-formula",
+    [`<p style="width:96px;font:18px Georgia">Demand is <b>P = 100 − 2Q</b> here.</p>`, ""],
+    [
+      `<p style="width:96px;font:18px Georgia">Demand is <b style="white-space:nowrap">P = 100 − 2Q</b> here.</p><p style="width:96px;font:18px Georgia">P = 60<br>= 20 + 40</p><p style="width:96px;font:18px Georgia">Open Monday – Friday − or not, x = 1</p><pre style="width:96px;white-space:pre-wrap">let price = 100 - 2 * q</pre>`,
+      ""
+    ]
+  );
+  trips(
+    "craft: broken-formula",
+    [`<p style="width:150px;font:18px Georgia">What is left for the seller is 68 − 16 = 52 dollars.</p>`, ""],
+    [`<p style="width:640px;font:18px Georgia">What is left for the seller is 68 − 16 = 52 dollars.</p>`, ""]
+  );
+
   // Georgia has only old-style figures; Hoefler Text has both kinds.
   trips(
     "craft: low-figures",

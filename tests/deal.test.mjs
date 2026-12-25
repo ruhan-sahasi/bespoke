@@ -718,6 +718,21 @@ test("what has to go comes before what has to be better", () => {
   assert.match(told, /1\. OUT:[^]*2\. TOGETHER:[^]*3\. BETTER:/);
 });
 
+test("what they found missing goes in, and only a piece on a screen can give it a screen of its own", () => {
+  const home = fresh(),
+    told = (as, ...lines) => run(home, "verdict", asked(home, { as }).id, ...lines).stdout,
+    split = [said(1, 2, 2, 1, "K7Q"), said(1, 1, 1, 1, "M4T")],
+    won = [said(2, 2, 2, 2, "K7Q"), said(1, 1, 1, 1, "M4T")];
+  for (const as of ["page", "app"]) {
+    assert.match(told(as, ...split), /found missing[^]*a screen of its own[^]*less on each screen/, as);
+    assert.match(told(as, ...won), /^WON[^]*found missing[^]*a screen of its own/m, as);
+  }
+  for (const as of ["print", "slides"]) {
+    assert.match(told(as, ...split), /found missing takes the place of something[^]*less in the piece/, as);
+    for (const lines of [split, won]) assert.doesNotMatch(told(as, ...lines), /a screen of its own/, as);
+  }
+});
+
 test("when both prefer the other piece in everything, it is the idea that has to change", () => {
   const home = fresh(),
     h = asked(home);
