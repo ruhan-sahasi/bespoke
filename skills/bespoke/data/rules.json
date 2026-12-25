@@ -8,7 +8,9 @@
    "Body 16 to 19 px in a column of 45 to 75 characters. The title at least four times the body, headings half as large again as the body and heavy, and what the reader keeps looking for as loud as a heading. Four or five sizes in total.",
    "A menu only if there are places to go. Sections differ in shape because their content differs.",
    "Links say where they go, buttons say what happens. Touch targets 44 px, inputs 16 px, visible keyboard focus, prefers-reduced-motion respected.",
-   "A screen can do what paper cannot: let the reader work the thing. Drag the value, run the step, try the question, turn the part. One thing that really responds beats ten effects. Nothing fades in on scroll."
+   "It is worked like a thing, from top to bottom. In the first view the picture moves a little by itself and answers the pointer or the thumb at once. Scrolling works it: over 2 or 3 screens it is opened, filled, taken apart, turned over or lit, and ends as the next part, with real words on it (a page people come back to, to look something up or to enter something, does without this one). In the first view, or straight after that scene, there is one thing to set, drag or try, which gives the visitor an answer of their own, in the picture and in words. references/live.md has the ways to do it and a kit that does the hard parts.",
+   "Every movement shows how the thing works, what comes next or what the visitor changed. The words hold still. Nothing fades in on scroll, nothing tilts, runs past or trails the pointer for its own sake.",
+   "Nobody has to wait or scroll through a scene for an answer: name, what it is, price or date and the one button are there at once. With reduced motion, or with no script, every part stands in its finished state."
   ],
   "plain": [
    "One HTML file: <!doctype html>, a real <title> (it names the tab, not the page), a viewport meta tag, styles inside, one Google css2 link for the typeface.",

@@ -12,6 +12,7 @@ import { findFrames, grab, owners, stack, turnThrough } from "./lib/deck.mjs";
 import { inMm, mm, sheetsOf } from "./lib/paper.mjs";
 import { decodePng, hex, hideWords, hueName, oklch, palette, parseHex, showWords } from "./lib/pixels.mjs";
 import { craft, fontClass, sameness, signs, skeleton } from "./lib/judge.mjs";
+import { film, sheets as filmSheets, told as filmTold, verdict } from "./lib/film.mjs";
 import { lendOfficeFonts } from "./lib/officefonts.mjs";
 import { moreToRead, reading } from "./lib/reading.mjs";
 import { free, shelf } from "./lib/shelf.mjs";
@@ -41,6 +42,7 @@ const HELP = `node look.mjs <design> [options]
   --series NAME     part of a set that should match earlier pieces of the same set
   --theme light|dark   which theme the reader sees first (default: what this computer is set to)
   --out DIR         where to put the pictures (default: a temp folder). Files that others put there stay as they are
+  --film            film a page in motion even while it has faults. Without faults it is filmed anyway
   --no-record       do not remember this design
   --json            machine-readable result
 
@@ -50,7 +52,7 @@ Exit code 0: ready to hand over. 1: something to fix, or a PDF or picture, which
 const args = process.argv.slice(2),
   opt = { keep: {}, state: [] },
   rest = [],
-  OPTION = /^--(as|hand|against|beside|request|name|series|theme|out|json|no-record|alone|parts|help)(?:=([^]*))?$/,
+  OPTION = /^--(as|hand|against|beside|request|name|series|theme|out|json|no-record|alone|parts|film|no-film|help)(?:=([^]*))?$/,
   stop = message => {
     console.error(`bespoke look: ${message}`);
     process.exit(2);
@@ -65,7 +67,7 @@ for (let i = 0; i < args.length; i++) {
     const what = args[++i] || "",
       presses = (args[++i] || "").split(";").map(s => s.trim()).filter(Boolean);
     opt.state.push({ name: what, presses });
-  } else if (/^(json|no-record|alone|parts|help)$/.test(name)) opt[name] = true;
+  } else if (/^(json|no-record|alone|parts|film|no-film|help)$/.test(name)) opt[name] = true;
   else if (name) {
     if (value === undefined && (i + 1 >= args.length || OPTION.test(args[i + 1]))) stop(`--${name} needs something after it. See --help`);
     opt[name] = value ?? args[++i];
@@ -1099,12 +1101,12 @@ if (hand?.plain) found.signs = found.signs.filter(s => !/^(no-idea|one-voice|no-
 // A sign or a hint that was kept on purpose does not count, as long as a reason was given. A fault stays a fault, unless it
 // rests on measuring: that can be wrong about a page nobody has thought of, though hardly in more than two ways at once.
 // Kept is what goes by the name that was given, and the same words wherever they turn up again. The rest stays.
-const MEASURED = /^(never-appears|clipped-text|hidden-text|scrolling-text|overlapping-text|low-contrast|tiny-text|tiny-target|sideways-scroll|off-the-edge|half-empty-page|page-breaks)$/,
+const MEASURED = /^(never-appears|clipped-text|hidden-text|scrolling-text|overlapping-text|low-contrast|tiny-text|tiny-target|sideways-scroll|off-the-edge|half-empty-page|page-breaks|dead-control|blank-view|unseen-words)$/,
   named = s => (s.at ? `${s.id} [${s.at}]` : s.id),
   given = Object.keys(opt.keep).filter(name => opt.keep[name].trim().length > 7),
-  isFault = name => found.craft.some(f => named(f) === name && f.level === "fail" && MEASURED.test(f.id)),
-  faults = given.filter(isFault).slice(0, 2),
-  first = found.craft.filter(f => !f.at),
+  isFault = name => found.craft.some(f => named(f) === name && f.level === "fail" && MEASURED.test(f.id));
+let faults = given.filter(isFault).slice(0, 2);
+const first = found.craft.filter(f => !f.at),
   used = new Set(),
   kept = [],
   still = s => {
@@ -1119,15 +1121,67 @@ const MEASURED = /^(never-appears|clipped-text|hidden-text|scrolling-text|overla
   open_ = found.signs.flatMap(still);
 found.craft = found.craft.flatMap(still);
 
-const points = open_.reduce((n, s) => n + s.points, 0),
+const points = open_.reduce((n, s) => n + s.points, 0);
+
+// --- in motion ---
+// A page is scrolled and played with, and none of that is in a still picture. It is filmed once the rest is in order. When
+// it is to be compared, it is filmed whatever is wrong with it, or one of the two would come without.
+const motion = { told: [], open: [], sheets: [] };
+if (kind === "page" && main && source.url && source.type !== "svg" && !hand?.plain && !opt["no-film"] && (hand || opt.film || opt.alone) &&
+  (opt.film || opt.alone || (points < 2 && !repeats.length && !found.craft.some(f => f.level === "fail")))) {
+  let camera;
+  try {
+    camera = await launch();
+    const wide = await film(camera, source.url, { theme }),
+      phone = await film(camera, source.url, { width: 390, height: 844, mobile: true, hands: false, theme });
+    for (const f of [wide, phone]) {
+      motion.told.push(...filmTold(f));
+      for (const [name, data] of Object.entries(await filmSheets(camera, f))) {
+        put(name, data);
+        motion.sheets.push(name);
+      }
+    }
+    const v = verdict(wide),
+      sign = (id, what, fix) => ({ id, what, fix, hits: [], count: 1 }),
+      missing = [
+        !v.moves && sign("still", "nothing in the first view moves by itself or answers the pointer", "let its main picture turn, breathe or follow the pointer, in the way the real thing would"),
+        !v.scrolls && sign("paper", "scrolling only slides the page past: nothing in it turns, opens, fills or travels", "hold the main picture in view with position: sticky and let the scrolling work it"),
+        !v.works && sign("no-hand", "there is nothing on it that a visitor can turn, drag, press or set that changes a picture", "give the visitor the one thing they would want to try, and let the picture answer")
+      ].filter(Boolean);
+    // A page that was dealt a hand has all three. A scene would be in the way on one that people come back to for something,
+    // and of a page that was not dealt it is only said.
+    const again = /^(recall|look-up|code|monitor|track|transact)$/.test(hand?.job);
+    for (const s of missing) motion.open.push(...still({ ...s, level: hand && !(again && s.id === "paper") ? "sign" : "warn" }));
+    const fault = (id, hits, what, fix, at) => hits.length && { level: "fail", id, count: hits.length, hits, what, fix, ...(at ? { at } : {}) },
+      px = y => `${y.toLocaleString("en-US")} px down`,
+      more = [
+        fault("dead-control", v.dead.map(h => `“${h.label}” ${h.did}`), "a control that changes nothing anywhere", "make it work, or take it out"),
+        fault("blank-view", wide.blank.map(px), "scrolling comes to an empty view", "shorten that stretch, or let something happen in it"),
+        fault("blank-view", phone.blank.map(px), "scrolling comes to an empty view", "shorten that stretch, or let something happen in it", "390px wide"),
+        fault("unseen-words", wide.unseen.map(t => `“${t}”`), "words that never show, however far one scrolls", "let them come up when they reach the view, and stay"),
+        fault("unseen-words", phone.unseen.filter(t => !wide.unseen.includes(t)).map(t => `“${t}”`), "words that never show, however far one scrolls", "let them come up when they reach the view, and stay", "390px wide")
+      ].filter(Boolean);
+    found.craft.push(...more);
+    faults = [...faults, ...given.filter(isFault)].slice(0, 2);
+    found.craft = [...found.craft.filter(f => !more.includes(f)), ...more.flatMap(still)];
+    if (wide.slow) motion.open.push({ level: "warn", id: "slow", count: 1, hits: [], what: `${wide.slow} ms pass between two frames while it scrolls`, fix: "move things with transform and opacity only, and draw less at once" });
+    info.film = { idle: wide.idle, pointer: wide.pointer, scroll: wide.scroll, hand: wide.hand, blank: wide.blank, unseen: wide.unseen, slow: wide.slow, phone: phone.scroll, sheets: motion.sheets };
+  } catch (e) {
+    motion.told.push(`It could not be filmed: ${inWords(e)}`);
+    motion.open.push({ level: "sign", id: "not-filmed", count: 1, hits: [], what: "nobody has seen it in motion", fix: "look again" });
+  }
+  await camera?.close();
+}
+
+const lifeless = motion.open.filter(s => s.level === "sign"),
   fails = found.craft.filter(f => f.level === "fail"),
   warns = found.craft.filter(f => f.level === "warn");
 
 const generic = points >= 2,
-  sound = !source.pages && !generic && !fails.length && !repeats.length;
+  sound = !source.pages && !generic && !fails.length && !repeats.length && !lifeless.length;
 
 // Another file looked at the way this one was: what that look answers, or null when the file would not open.
-const lookAt = (file, to, { light = false, states = [], parts = false } = {}) => {
+const lookAt = (file, to, { light = false, states = [], parts = false, films = !light } = {}) => {
   // On a busy computer a file may not open the first time.
   for (let go = 0; go < 2; go++)
     try {
@@ -1135,7 +1189,7 @@ const lookAt = (file, to, { light = false, states = [], parts = false } = {}) =>
         spawnSync(
           process.execPath,
           [fileURLToPath(import.meta.url), file, "--as", kind, "--out", to, "--theme", light ? "light" : theme, "--alone", "--no-record", "--json",
-            ...(parts ? ["--parts"] : []), ...states.flatMap(s => ["--state", s.name, s.presses.join(" ; ")])],
+            ...(parts ? ["--parts"] : []), ...(films ? [] : ["--no-film"]), ...states.flatMap(s => ["--state", s.name, s.presses.join(" ; ")])],
           { encoding: "utf8", maxBuffer: 1 << 26 }
         ).stdout
       );
@@ -1169,7 +1223,7 @@ if (rival && hand && !settled && info.reading && existsSync(rival)) {
     of = `${size} ${Math.round(mtimeMs)}`;
   if (hand.theirs?.of !== of) {
     const raw = scratch("pair");
-    rivalSeen = { raw, ...lookAt(rival, raw, { parts: sound }) };
+    rivalSeen = { raw, ...lookAt(rival, raw, { parts: sound, films: sound }) }; // its film is only for the readers
     if (rivalSeen.info?.reading) hand.theirs = { ...hand.theirs, ...rivalSeen.info.reading, of };
   }
   const place = kind === "slides" ? "on a slide" : kind !== "print" ? "on the first screen" : info.frames > 1 ? "on a sheet" : "on the sheet",
@@ -1197,7 +1251,7 @@ if (sound && rival && !settled && !tooMuch && existsSync(rival)) {
     const known = which && rivalSeen?.info ? rivalSeen : null,
       raw = known?.raw || scratch("pair"),
       name = randomBytes(3).toString("hex"),
-      seen = !short && (known || lookAt(files[which], raw, { parts: true, states: which ? [] : opt.state }));
+      seen = !short && (known || lookAt(files[which], raw, { parts: true, states: which ? [] : opt.state, films: !!which }));
     if (!seen) return null;
     if (seen.info.short) {
       short = { file: files[which], ...seen.info.short };
@@ -1207,6 +1261,7 @@ if (sound && rival && !settled && !tooMuch && existsSync(rival)) {
     parts ||= !!seen.info.parts;
     mkdirSync(join(at, name), { recursive: true });
     readers.push(name);
+    if (!which) for (const f of motion.sheets) copyFileSync(join(out, f), join(raw, f)); // it was filmed just now
     for (const f of readdirSync(raw).filter(f => f.endsWith(".jpg"))) copyFileSync(join(raw, f), join(at, name, f));
     return join(at, name);
   });
@@ -1259,6 +1314,7 @@ result = {
   target: rest[0],
   points: +points.toFixed(1),
   signs: open_,
+  motion: motion.open,
   kept,
   craft: found.craft,
   repeats,
@@ -1294,6 +1350,12 @@ else {
     if (refused.length)
       L.push(`  --keep takes two faults at the most, and only those of place, size or colour, so ${refused.join(" and ")} ${refused.length > 1 ? "have" : "has"} to be mended`);
     for (const f of warns) line("·", f.id, f.count, f.what, f.hits, f.fix, f.at);
+    if (motion.told.length) {
+      L.push(`\nIN MOTION: ${lifeless.length ? "no" : "yes"}`);
+      for (const t of motion.told) L.push(`  ${t}`);
+      for (const s of motion.open) line(s.level === "sign" ? "✗" : "·", s.id, s.count, s.what, s.hits, s.fix);
+      if (motion.sheets.length) L.push(`  Look at it in ${out}: ${motion.sheets.join(", ")}`);
+    }
     for (const name of Object.keys(opt.keep))
       if (!given.includes(name)) L.push(`  --keep ${name} needs the reason after it, in a few words`);
       else if (!refused.includes(name) && !used.has(name)) {
@@ -1428,6 +1490,12 @@ else {
         .filter(f => f !== "sheet")
         .sort((a, b) => a.localeCompare(b, "en", { numeric: true }))
         .map(f => `${f}.jpg`);
+    // One of the two may have nothing to work, and then it has no sheet for that.
+    const films = [...new Set(pair[0].dirs.flatMap(d => readdirSync(d).filter(f => /^film-.*\.jpg$/.test(f))))].sort().reverse(),
+      shown = { "film-scroll.jpg": "the page while it opens, under the pointer, and scrolled from top to bottom", "film-hand.jpg": "it before and after each thing a visitor can work (a folder without this one has nothing to work)", "film-phone.jpg": "it scrolled on a phone" },
+      filmed = films.length
+        ? ` Each folder also holds ${films.map(f => `${f}: ${shown[f]}`).join("; ")}. Judge the page as somebody who scrolls it and plays with it, not as a poster: count motion and interaction for a piece when they show or answer something, and against it when they are in the way.`
+        : "";
     const briefs = pair.map(({ dirs }, n) => {
       const name = free(at, `reader-${n + 1}.md`),
         to = join(at, name);
@@ -1438,7 +1506,7 @@ else {
           `Two designers each made a finished piece ${wanted}`,
           `You are its reader, and a demanding art director.\n`,
           `1. Before you open anything, write down the three things you will really come to the finished piece for, each concrete enough to have a right answer or a clear end.${job ? ` For a piece like this one of them can be: ${job}` : ""}`,
-          `2. Open both sheets, then the single views.${going}${menu}${pressed} Open nothing else, run nothing and measure nothing: what cannot be seen by looking does not count.`,
+          `2. Open both sheets, then the single views.${going}${menu}${pressed}${filmed} Open nothing else, run nothing and measure nothing: what cannot be seen by looking does not count.`,
           // They may have no way to list a folder.
           ...dirs.map((d, i) => `   Piece ${i + 1}: ${join(d, "sheet.jpg")}, then in the same folder ${views(d).join(", ")}`),
           // Asked before they have learnt their way around a piece. Later they forgive it for being full.

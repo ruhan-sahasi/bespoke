@@ -30,6 +30,24 @@ All of these were requests the skill had never been tried on, with one try each.
 
 You can also just ask. In a test with twelve plain requests for things to look at or use, Opus 5.5 and Opus 5.6 both loaded the skill by themselves all twelve times, and neither did for eight questions and file jobs that are not about design. Typing `/bespoke` makes sure.
 
+## Web pages that are worked like a thing
+
+![A page about a student council’s budget, being scrolled: a striped tower of 48,000 dollars comes apart into five stacks, and further down the visitor sets a guess](docs/pictures/live-council.gif)
+![A page for a night market, being scrolled: the evening goes from yellow to dark and the string of bulbs lights up](docs/pictures/live-market.gif)
+
+A web page made with it is built round one real thing from its subject, and that thing does four things:
+
+- **It moves by itself**, a little, as soon as the page is open.
+- **It answers the pointer or the thumb** at once.
+- **Scrolling works it.** It is folded, filled, taken apart, sorted or lit while you scroll, and ends as the next part of the page.
+- **You can try something.** There is one thing to drag, set or press that gives you an answer of your own, in the picture and in words.
+
+The words stand still, and name, price or date and the one button are there before anything has moved. Pages that people come back to, such as study sheets and trackers, have no scroll scene in the way. For anybody who has motion switched off, everything stands in its finished state.
+
+Claude does not write this from nothing each time. It has [a small kit](skills/bespoke/assets/live.js) for scroll scenes, solids that turn and come apart, panels that fold, dragging with weight, and crowds of counted things that sort themselves. And the finished page is filmed, so that the script and the readers judge it in motion.
+
+**How that turned out.** Nine pages were made from everyday requests and compared, on film, with the ordinary version by two new Claudes each that did not know which was which. 16 of 18 found the page made with the skill more beautiful, 16 of 18 more alive, 16 of 18 would rather show it to a friend, and 15 of 18 would put it online. For getting a visitor to what they came for sooner it was 9½ of 18. The numbers for each page, what the judges held against them, and what this does not show are in [the test report](docs/final-test.md#web-pages-that-move).
+
 ## Why it is needed
 
 Ask Claude for a design and it gives you the idea that comes to mind first. It is nearly the same idea every time, for everyone. Asking it to try harder does not change that, and neither does a list of things to avoid, because the second most common idea moves in. So this skill does not ask Claude for a fresh idea. It gives it one, from outside:
@@ -39,7 +57,7 @@ Ask Claude for a design and it gives you the idea that comes to mind first. It i
 3. **The ordinary version gets made too.** A second Claude makes what you would have got without the skill. Yours never sees it, but has to beat it.
 4. **Three designs are proposed, and a stranger chooses.** Claude writes three, each led by a different picture made of your content and drawn in a different one of the six systems. A third Claude that has seen nothing else picks the one to make and says what must be got right.
 5. **It is drawn properly.** A small drawing library engraves, hatches, carves, maps and builds solids in perspective, so pictures are not put together from circles and boxes.
-6. **A script looks at the result** in Chrome at every size or page that matters, and at what a press brings up in a quiz or a tool. It fails designs that carry the marks of a default look, that resemble earlier pieces, or that have faults: overlaps, faint text, missing fonts, cut-off words. Smaller things, such as a half-empty page or a title that does not stand out, it points out.
+6. **A script looks at the result** in Chrome at every size or page that matters, and at what a press brings up in a quiz or a tool. It fails designs that carry the marks of a default look, that resemble earlier pieces, or that have faults: overlaps, faint text, missing fonts, cut-off words. Smaller things, such as a half-empty page or a title that does not stand out, it points out. A web page is filmed too: while it opens, under the pointer, scrolled from top to bottom, and with everything on it that can be pressed or dragged. If nothing moves, nothing is worked by scrolling or there is nothing to try, it is not ready.
 7. **It is held against the ordinary version, blind.** Two more Claudes that have seen neither look at both, every section behind a menu included, and then do the reader’s job with both, without knowing which is which. They say which one looked quicker, with which they were done sooner, which is more beautiful and which they would send, and also what the other one lets you do that yours does not. While yours does not win, it is changed in a fixed order: what those readers never needed comes out, what was missing takes its place, what they had to collect is brought together, and only then is anything made larger or drawn better. Two new ones compare again. When nobody would send it, polishing stops: the idea is dropped and another one is built.
 8. **What it says is checked too.** Another Claude that does not care how it looks counts what is drawn, works every sum out again, looks up what you did not say yourself, tries every control, and makes sure that no quiz gives its answers away. What goes in after that is checked again.
 
@@ -92,6 +110,7 @@ The judges are Claudes too, so take this as a sign and look at the pairs yoursel
 - A Claude checked the facts, not a person. Read anything important yourself.
 - It takes longer than a quick answer. In the tests Opus 5.5 took 19 to 36 minutes for a piece, where most took 4 to 6 without the skill. Opus 5.6 at its highest effort setting took between 1¼ and nearly 4 hours, where most took 30 to 65 minutes without. Ten were being made at once on one laptop. With one to five at a time, Opus 5.5 took 16 to 43 minutes, and six slides took Opus 5.6, one effort setting lower, 53.
 - Decks are drawn as HTML and turned into PowerPoint files with editable text, tables and shapes. Drawings go in as pictures. The files were taken apart and looked at with the preview that macOS has built in, but not yet opened in PowerPoint itself.
+- Moving pages were made and tested in Chrome, at the size of a laptop and of a phone. They have not been tried in Safari, in Firefox or on a real phone.
 - Without Chrome the checks cannot run, and Claude works through a written checklist instead.
 
 ## What is in here
@@ -102,7 +121,9 @@ The judges are Claudes too, so take this as a sign and look at the pairs yoursel
 | `skills/bespoke/data` | the design systems with a sample picture of each, what is known about 84 forms people already use for 17 kinds of job, typefaces, and rules for each medium |
 | `skills/bespoke/scripts/deal.mjs` | deals a hand and keeps the record |
 | `skills/bespoke/scripts/draw.mjs` | the drawing library |
+| `skills/bespoke/assets/live.js` | the kit for pages that move and answer |
 | `skills/bespoke/scripts/look.mjs` | opens the finished piece and reports on it |
+| `skills/bespoke/scripts/film.mjs` | films a page as it opens, under the pointer, scrolled and worked |
 | `skills/bespoke/scripts/snap.mjs` | pictures any part of a piece while it is being made |
 | `skills/bespoke/scripts/to-pptx.mjs` | turns HTML slides into an editable PowerPoint file |
 | `skills/bespoke/scripts/pack.mjs` | puts the fonts and pictures inside a page, and makes a deck that can be shown from any browser |

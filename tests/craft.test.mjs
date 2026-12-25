@@ -507,6 +507,13 @@ describe("craft", { concurrency: 5 }, () => {
   ])
     quiet(`${name} runs through nothing`, "craft: crossed-words", body, css);
 
+  test("words that wait for their stop in a scene are not faint, but faint words on a bar are", async () => {
+    const stage = `<section style="height:2200px"><div style="position:sticky;top:0;height:800px"><h2>The lid goes down</h2><p style="opacity:.2">${P}</p></div></section>`,
+      [scene, bar] = await Promise.all([stage, `<div style="position:sticky;top:0;height:60px;background:#fff"><p style="opacity:.2">${P}</p></div><p>${P}</p>`].map(async body => (await view(body)).craft));
+    assert.equal(scene["low-contrast"], undefined, JSON.stringify(scene["low-contrast"]));
+    assert.equal(bar["low-contrast"]?.count, 1);
+  });
+
   test("words that lie under a bar for a moment are neither faint nor hidden", async () => {
     const lines = `<p>${P}</p>`.repeat(24),
       bar = (ink, how = "position:fixed;bottom:0") =>

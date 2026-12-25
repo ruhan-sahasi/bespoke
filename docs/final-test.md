@@ -337,6 +337,54 @@ Of 41 messages that spoke of these readers when a piece was handed over, 18 call
 |---|---|
 | ![Web app that compares two job offers, without the skill](pictures/job-offers-last-runs-without.jpg) | ![Web app that compares two job offers, with the skill](pictures/job-offers-last-runs-with.jpg) |
 
+## Web pages that move
+
+After these tests the skill was changed once more, so that every web page is as alive as the start-up page among the last trial runs, and not only that one. This took one hour, on one laptop, and the test is as small as that sounds.
+
+**What was missing.** The version tested above planned a page for each of ten requests nobody had used before. A new Claude then listed what moves in each plan. Nothing moved by itself in any of the ten, and scrolling did nothing in any of them. The plans were rated 2.7 of 5 for how alive the page would be.
+
+**What was changed.** A page is now planned as a thing that is worked: what it does by itself, how it answers the pointer, what scrolling does to it, and what the visitor can try. Claude gets [a kit](../skills/bespoke/assets/live.js) and [a guide](../skills/bespoke/references/live.md) for that, and the finished page is filmed, for the script and for the readers.
+
+| Plans only, ten requests each | Before | After | After, ten other requests |
+|---|---|---|---|
+| Something moves by itself in the first view | 0 | 10 | 10 |
+| It answers the pointer or the thumb | 6 | 10 | 10 |
+| Scrolling works the thing | 0 | 10 | 10 |
+| There is something to try | 10 | 10 | 10 |
+| How alive, of 5 | 2.7 | 4.2 | 4.1 |
+
+The ten requests in the last column were written when the guide was finished, and everything in the guide that came from the first ten had been taken out.
+
+**The pages.** Thirteen pages were begun, from requests typed the way people type them, by Opus 5.5. Nine got far enough to be judged. The other four were stopped to free the computer, not because of how they looked. Each page was filmed, and so was the ordinary version of it that a Claude without the skill had made. Two new Claudes, one Opus 5.6 and one Sonnet 5.6, saw the two films without knowing which was which. For two pages, the coat drive and the student council’s money, part of a film was missing at the first try, so both were filmed and judged again, and only the second time counts.
+
+| | More beautiful | More alive | Would show it to a friend | Would put it online | Gets a visitor there sooner | How alive, of 5: with the skill, without it |
+|---|---|---|---|---|---|---|
+| Saturday bread stall | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 4.0, 2.0 |
+| New climbing gym | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 1½ of 2 | 4.0, 2.5 |
+| Campus night market | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 4.0, 1.0 |
+| Furniture designer’s portfolio | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 1 of 2 | 4.0, 3.0 |
+| App that finds forgotten subscriptions | 2 of 2 | 2 of 2 | 2 of 2 | 1 of 2 | 0 of 2 | 4.0, 3.0 |
+| Travel kettle that folds flat | 0 of 2 | 0 of 2 | 0 of 2 | 0 of 2 | 0 of 2 | 3.0, 4.0 |
+| Where the student council’s money went | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 1 of 2 | 4.0, 2.0 |
+| Coat drive | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 4.0, 1.0 |
+| Robot sumo tournament | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 0 of 2 | 4.0, 2.0 |
+| **All** | **16 of 18** | **16 of 18** | **16 of 18** | **15 of 18** | **9½ of 18** | **3.9, 2.3** |
+
+They were also asked how much each page looks like the usual page an AI makes, from 1 (one of a kind) to 5 (seen a hundred times): 1.8 with the skill, 4.4 without it.
+
+The bread stall is the only page that was finished by the skill’s own rules, with two readers of its own preferring it. The climbing gym, the market, the portfolio and the subscriptions page were judged as they stood when the skill’s script first let them go to readers, with up to two rounds of changes still to come. The robot tournament, the kettle, the student council’s money and the coat drive were still being checked for faults when time ran out, and were judged as they were.
+
+![A page about a student council’s budget, being scrolled: a striped tower of 48,000 dollars comes apart into five stacks, and further down the visitor sets a guess](pictures/live-council.gif)
+![A page for a night market, being scrolled: the evening goes from yellow to dark and the string of bulbs lights up](pictures/live-market.gif)
+
+**The kettle lost**, on every question and with both judges. The ordinary page squashed its kettle by itself in the first seconds and had a slider for it in the first view. The skill’s page kept that for its foot. Since then the guide says that what a thing is known for happens first.
+
+**What the judges held against the others.** The same few things came back on nearly every page: text too small beside a large picture, empty stretches while scrolling, a scene that holds longer than it has something new to show, and on a phone buttons or labels on top of the drawing. The guide has had a rule for each of them since. No page has been made with those rules yet.
+
+**What the script got wrong.** While the pages were being made, the checker turned out to be mistaken in three ways, and sent builders back for nothing: it did not see a drawing move when the page draws it anew each time, it pulled a slider that already stood at its end the wrong way, and it called words faint that were only waiting for their turn in a scene. All three are mended, each with a test.
+
+**What this does not show.** The judges are Claudes and saw films cut into still frames, not the pages themselves. The pages were made and looked at in Chrome only, so nobody has scrolled them in Safari or Firefox or on a real phone. And two judges for each page are few: they agree with each other more than people would.
+
 ## The twenty requests, and both answers to each
 
 These are the pieces made with Opus 5.5. One request, choosing between four apartments, is in the numbers but not shown here, because the addresses invented for it read like real ones.

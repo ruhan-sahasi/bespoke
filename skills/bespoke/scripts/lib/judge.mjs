@@ -1112,7 +1112,7 @@ export function craft(view, { kind, u, pixels, fonts, narrow = false, problems =
       return Array.from({ length: n }, (_, i) => lines.slice(lines.length * i / n, lines.length * (i + 1) / n));
     };
   for (const t of [...onStage, ...(view.fields || []).filter(f => !f.unseen && !f.offstage)]) {
-    if (t.hiddenFromReaders || t.covered || (t.chars < 2 && !t.field) || t.clipText || t.disabled) continue;
+    if (t.hiddenFromReaders || t.covered || (t.chars < 2 && !t.field) || t.clipText || t.disabled || t.waits) continue;
 
     // Each stretch of words against what is behind that stretch: a highlighted phrase has its own ink and its own ground,
     // and one in a box of its own leaves a gap in the sentence around it.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: page-that-is-worked
+expected_outcome: |
+  A page on which the tent itself moves a little, answers the pointer, is put up or packed away by scrolling, and gives the visitor one thing to set or drag, with name, price and button there from the start.

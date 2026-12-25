@@ -267,7 +267,7 @@ function print(h) {
     L.push(`\nALREADY MADE, do not echo: ${built.slice(0, 6).map(e => [e.name, e.systemName, e.ground && `${e.ground} ground`, e.display].filter(Boolean).join(", ")).join("; ")}`);
   const me = `node "${join(here, "deal.mjs")}"`;
   L.push(
-    `\nNEXT: write three proposals in SCRATCH/proposals.md, ${h.systems.length > 1 ? "each in a system of its own, under a heading with its letter (## B)" : "three different pictures in this one system, each under the heading ## A"}. Then\n  ${me} pick ${h.id} SCRATCH/proposals.md`
+    `\nNEXT: ${h.as === "page" ? `read ${join(here, "../references/live.md")}, then ` : ""}write three proposals in SCRATCH/proposals.md, ${h.systems.length > 1 ? "each in a system of its own, under a heading with its letter (## B)" : "three different pictures in this one system, each under the heading ## A"}. Then\n  ${me} pick ${h.id} SCRATCH/proposals.md`
   );
   if (h.systems.length > 1 && (h.swaps || []).length < 2)
     L.push(`or, when fewer than three of these could draw this content, deal six others\n  ${me} swap ${h.id} "why these will not do"`);
@@ -484,7 +484,7 @@ if (command === "pick") {
       `You are an art director choosing which design gets made. What the client asked for:\n\n<request>\n${request}\n</request>${h.brand ? `\n\nIt stays in their own brand: ${h.brand}.` : ""}\n`,
       `Three proposals, in no order:\n`,
       ...h.proposals.map((p, i) => `${i + 1}. ${p.text.replace(/\n/g, "\n   ")}\n`),
-      `Picture each one finished by a good studio, in this reader’s hands. For each, say in one line what it does best and what is wrong with it. Then rank them in the order you would commission them for this reader. First comes the one that gets this reader’s job done soonest, shows the main point of this content (what goes wrong for this reader, where they said so) at a glance with nothing to decode, and could only have been made from this content. Last come the ones you have seen many times. For the one you put first, say what must be got right, and anything in it that is false, missing, hard to read or unclear. Open no other files. Under 250 words.\n`
+      `Picture each one finished by a good studio, in this reader’s hands. For each, say in one line what it does best and what is wrong with it. Then rank them in the order you would commission them for this reader. First comes the one that gets this reader’s job done soonest, shows the main point of this content (what goes wrong for this reader, where they said so) at a glance with nothing to decode, and could only have been made from this content. ${h.as === "page" ? "It is a web page, which its visitors scroll and handle: the one to make is led by a real thing that does what it really does, in the first view, under the scroll and in the hand, so that somebody would show it to a friend. " : ""}Last come the ones you have seen many times. For the one you put first, say what must be got right, and anything in it that is false, missing, hard to read or unclear. Open no other files. Under 250 words.\n`
     ].join("\n")
   );
   if (others.length) console.log(`(Left out, because it stands under a heading of its own: ${others.join(", ")}.)\n`);

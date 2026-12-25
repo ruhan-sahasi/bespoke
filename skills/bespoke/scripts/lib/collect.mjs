@@ -712,6 +712,8 @@ async function collect({ root: rootSelector = null, limit = 6000, rules: sheet =
       lh: s.lineHeight === "normal" ? null : +(parseFloat(s.lineHeight) / set).toFixed(2),
       color: tint(s, svg),
       opacity: +strength(main.el).toFixed(2),
+      // Words of a scene that is worked by scrolling: they are on their way in or out, and stand in full at their own stop.
+      waits: strength(main.el) < 0.6 && (() => { for (let p = main.el; p; p = p.parentElement) if (css(p).position === "sticky" && p.offsetHeight > 300) return true; return false; })(),
       unseen: runs.every(r => traceless(r.el, svg)),
       bg: bg.color,
       bgImage: bg.image,

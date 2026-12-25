@@ -13,6 +13,9 @@ import { tmp } from "./tmp.mjs";
 const scripts = join(dirname(fileURLToPath(import.meta.url)), "../skills/bespoke/scripts"),
   dir = tmp("look");
 
+// A page that was dealt a hand has to be alive. These are notices, and stand still.
+const STILL = ["--keep", "still", "a notice on a door", "--keep", "no-hand", "a notice on a door"];
+
 let looks = 0;
 const run = (script, args, home = join(dir, "home"), env = {}) =>
   new Promise(ok =>
@@ -404,7 +407,7 @@ describe("look", { concurrency: 4 }, () => {
       "look.mjs",
       [
         sound("b1.html", "Open until eight tonight"), "--as", "page", "--hand", id, "--keep", "no-idea",
-        "one short notice", "--beside", plain
+        "one short notice", ...STILL, "--beside", plain
       ],
       home
     );
@@ -423,11 +426,25 @@ describe("look", { concurrency: 4 }, () => {
           )
         ),
         "--as", "page", "--hand", /^HAND (\w+)/m.exec(next.out)[1], "--keep", "no-idea", "one short notice", "--keep",
-        "flat-field", "one short notice", "--beside", plain
+        "flat-field", "one short notice", ...STILL, "--beside", plain
       ],
       home
     );
     assert.match(second.out, /“earlier”/);
+  });
+
+  test("a page that was dealt a hand has to move, answer and be worked, and no other page has to", async () => {
+    const home = join(dir, "home-alive"),
+      f = file("alive.html", page(`<h1>Open until eight tonight</h1><p>${P}</p>`)),
+      deal = async job => /^HAND (\w+)/m.exec((await run("deal.mjs", ["--job", job, "--as", "page", "--tone", "calm", "--about", "library opening hours"], home)).out)[1],
+      look = (id, ...more) => run("look.mjs", [f, "--as", "page", ...(id ? ["--hand", id] : []), "--keep", "no-idea", "one short notice", "--no-record", "--json", ...more], home),
+      told = r => Object.fromEntries(JSON.parse(r.json).motion.map(s => [s.id, s.level]));
+    const [sold, sought] = [await deal("launch"), await deal("look-up")];
+    assert.deepEqual(told(await look(sold)), { still: "sign", paper: "sign", "no-hand": "sign" });
+    // one that people come back to for something needs no scene in its way
+    assert.deepEqual(told(await look(sought)), { still: "sign", paper: "warn", "no-hand": "sign" });
+    assert.deepEqual(told(await look(null)), {});
+    assert.deepEqual(told(await look(null, "--film")), { still: "warn", paper: "warn", "no-hand": "warn" });
   });
 
   test("a dealt piece is held against the same words set plainly", async () => {
@@ -441,7 +458,7 @@ describe("look", { concurrency: 4 }, () => {
       out = join(dir, "beside"),
       f = file("beside.html", page(`<h1>Open until eight tonight</h1><p>${P}</p>`)),
       plain = file("beside-plain.html", page(`<h2>Opening hours</h2><p>${P}</p>`)),
-      base = [f, "--as", "page", "--hand", id, "--keep", "no-idea", "one short notice", "--no-record", "--out", out];
+      base = [f, "--as", "page", "--hand", id, "--keep", "no-idea", "one short notice", ...STILL, "--no-record", "--out", out];
     const alone = await run("look.mjs", base, home);
     assert.equal(alone.code, 1, alone.out);
     assert.match(alone.out, /NOT READY/);
@@ -651,7 +668,7 @@ describe("look", { concurrency: 4 }, () => {
       other = file("words-other.html", page(`<h2>Opening hours</h2><p>${P}</p>`));
     await commit(id, home, "ABC", asked);
     file(`scratch-${id}/request.md`, "and now an invitation for lena, saturday at 3"); // the next request is saved in the same place
-    const r = await run("look.mjs", [f, "--as", "page", "--hand", id, "--keep", "no-idea", "one short notice", "--no-record", "--out", join(dir, "words"), "--against", other], home),
+    const r = await run("look.mjs", [f, "--as", "page", "--hand", id, "--keep", "no-idea", "one short notice", ...STILL, "--no-record", "--out", join(dir, "words"), "--against", other], home),
       briefs = [...r.out.matchAll(/Read (\/.+\.md) and do what it says/g)].map(m => readFileSync(m[1], "utf8"));
     assert.equal(briefs.length, 3, r.out); // the two who choose, and the one who checks what it says
     for (const b of briefs) assert.ok(b.includes(asked), b);

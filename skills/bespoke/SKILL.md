@@ -1,6 +1,6 @@
 ---
 name: bespoke
-description: "Use when making, restyling or fixing the look of anything people will see or use, such as slides, decks, PowerPoint files, PDFs, study guides, cheat sheets, flashcards, one-pagers, resumes, posters, menus, invitations, web pages, landing pages, artifacts, diagrams, and every new dashboard, web app, tracker, calculator or other small tool with a screen, even if the request says only what it should do. Load it first, before any skill for the format or for charts (pptx, pdf, docs, dataviz, frontend-design): those are about building the file and do not replace this one. Also use whenever someone wants it beautiful, polished, aesthetic, unique, human or less cluttered, or says a design looks generic, templated, AI-generated or like Claude made it. Not for changes to what an existing page or app does or says."
+description: "Use when making, restyling or fixing the look of anything people will see or use, such as slides, decks, PowerPoint files, PDFs, study guides, cheat sheets, flashcards, one-pagers, resumes, posters, menus, invitations, web pages, landing pages, artifacts, diagrams, and every new dashboard, web app, tracker, calculator or other small tool with a screen, even if the request says only what it should do. Load it first, before any skill for the format or for charts (pptx, pdf, docs, dataviz, frontend-design): those are about building the file and do not replace this one. Also use whenever someone wants it beautiful, polished, aesthetic, unique, human, dynamic, animated, interactive or less cluttered, or says a design looks generic, templated, AI-generated or like Claude made it. Not for changes to what an existing page or app does or says."
 license: MIT
 ---
 
@@ -63,9 +63,11 @@ You cannot tell which of your own ideas is the good one, so propose three and le
 
 **The idea goes on after the first view.** The things in the picture are what the later parts are made with: counted, moved on, opened, marked, measured again, each time doing that part’s own work. A part they never reach could stand in anybody’s document.
 
+**A web page is worked like a thing.** Read `references/live.md` before you write the proposals for one. Its picture is something with parts and weight, and each proposal says four things about it: what it does by itself, how it answers the pointer or a thumb, what scrolling does to it and which part of the page it has turned into by then, and what the visitor sets, drags or tries to get an answer of their own. All four come out of what this thing really does. The words stand ready and still from the start.
+
 **Each is drawn in a system of its own.** A system is a way of drawing and setting words: a line, a light, inks, letters, a page. What it was first used to draw stays behind, and nothing gets drawn that is not in this content. For each picture take the system whose way of drawing shows it best and whose page can carry all the rest. Open the sample pictures of the ones you lean towards first.
 
-Write them in `SCRATCH/proposals.md`, each under a heading with the letter of its system (`## B`), in about 150 words: what it is; how it looks (ground, colours, letters, picture); exactly what the reader sees first, with the real words and how much room the picture gets; where every other part goes, and what the things in the picture do there.
+Write them in `SCRATCH/proposals.md`, each under a heading with the letter of its system (`## B`), in about 150 words, 200 for a web page: what it is; how it looks (ground, colours, letters, picture); exactly what the reader sees first, with the real words and how much room the picture gets; where every other part goes, and what the things in the picture do there; for a web page the four things above.
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/scripts/deal.mjs" pick HAND SCRATCH/proposals.md
@@ -101,6 +103,10 @@ SHOWN     each other step, amount, date, choice and comparison that is quicker t
           that shows it, in the picture’s own hand and often with things out of the picture: counted out, measured off,
           marked, moved on one step. One amount in each drawing. What would need labels of its own to be understood
           stays in words, in rows that read straight across
+LIVE      on a web page. ITSELF: what moves in the first view untouched. POINTER: how the thing answers a pointer, and
+          a thumb. SCROLL: its states, from which to which, over how many screens, the words at each stop, and which part
+          of the page it turns into. HAND: what the visitor sets, drags, opens or tries, and the answer they get, in the
+          picture and in a sentence. STILL: what stands there with no script, or for somebody who wants no motion
 WORDS     the block or the columns they stand in, and the edges those share. Only short labels go into the picture,
           and they stand level. A sum or a proof of more than one step stands one step to a line, the way they will
           write it down themselves
@@ -130,6 +136,7 @@ This is the real work, so give it most of the time: every part designed, every s
 - Give the picture its room first and draw it well. Then set the words in one or two columns, with the same left edges from top to bottom and from page to page. Things of one kind are set in one way, so the eye can run down them and compare.
 - Follow the system's letters, colour shares and lines exactly. When it gives no value for something, work it out from the ones it gives.
 - Read `references/pictures.md` before drawing anything, and draw with the library it describes (`node "${CLAUDE_SKILL_DIR}/scripts/draw.mjs" --help`). It engraves, hatches, carves, shades, maps and builds solids, so nothing has to be put together from circles and boxes.
+- On a web page the thing and its scene come before everything else. Build them with `assets/live.js`, the way `references/live.md` shows, and film them (`node "${CLAUDE_SKILL_DIR}/scripts/film.mjs" page.html --out SCRATCH/film`) until every frame is worth looking at. Only then dress the rest.
 - Look at every part while you make it. `node "${CLAUDE_SKILL_DIR}/scripts/snap.mjs" page.html --of "#chart" --zoom 2 --out SCRATCH/now.jpg` pictures any part, at any size, after any press, several on one sheet.
 - Make the levels loud: size first, then weight, then the system's strongest colour. Even grey pages are the commonest reason a good idea looks unfinished.
 - Say each thing once. What space and position already say needs no box, line or label. Where the reader has to act, the one thing to press is the loudest thing after the title.
@@ -146,6 +153,8 @@ node "${CLAUDE_SKILL_DIR}/scripts/look.mjs" FILE --as print --hand HAND --agains
 It opens the file at every size or page that matters and lists signs of a default look, likeness to earlier designs, and faults. A sign means the decision behind it was weak, so change the decision, not the property. `--keep NAME "why"` (the name as it is printed, brackets included) is for a sign that is truly right here, or for a fault of place, size or colour that the script sees wrongly (two at most). Repeat until it says READY.
 
 In a quiz, a tool or any page that changes when it is used, most of the reader's time goes to what comes after the first press. Have that looked at too, once for each thing a press brings up: `--state "wrong answer" ".choice:nth-child(2)"` (`;` between several presses, `wait 5` in seconds for what a press sets going).
+
+A web page is filmed as well: opening, under the pointer, scrolled from top to bottom, and before and after each thing a visitor can work. Read `film-scroll.jpg` and `film-hand.jpg` like a strip cartoon. Is every frame a finished picture, with words that can be read at that moment? Do the frames alone tell what the thing is and what it does? Is there a moment somebody would show to a friend?
 
 Then open the sheet it made and look at it as a picture. Cover the words (`snap.mjs` with `--no-words`): is what is left worth looking at, and does it still show the main point? From arm's length, can you find the title, every heading, and the thing this reader keeps looking for? Is there one clear place to start, and does the eye know where to go next? Does anything collide, crowd, float or sag? Is any part dull, or drawn worse than the rest? Would the reader want to use it? Fix what you see.
 
