@@ -52,7 +52,7 @@ export function shelf(dir) {
       if (closed) return;
       closed = true;
       try {
-        writeFileSync(join(dir, list), JSON.stringify({ by: "bespoke look", ...result, files }, null, 1));
+        writeFileSync(join(dir, list), JSON.stringify({ by: "bespoke look", readers: earlier.readers, ...result, files }, null, 1));
       } catch {} // a full disk is told by whatever was being done
     }
   };

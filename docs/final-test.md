@@ -52,7 +52,7 @@ The judges thought that the ordinary pieces *look* easier to use. When other rea
 
 ## What went wrong along the way
 
-- Everything was built on one laptop, up to fourteen pieces at a time. The Opus 5.6 half was interrupted twice, once for five hours by the weekly limit of the account and once for some minutes because the disk was full. Every piece went on where it had stopped, and none was begun again. All twenty were finished.
+- Everything was built on one laptop, up to fourteen pieces at a time. The Opus 5.6 half was interrupted three times: for five and a half hours by the weekly limit of the account, and for a few minutes and later half an hour because the disk was full. Every piece went on where it had stopped, and none was begun again. All twenty were finished.
 - When the PowerPoint files were photographed, the pictures left out charts and moved some of the text. That made the decks made *without* the skill look worse than they are. It was mended, and all decks were photographed again before a judge saw any of them.
 
 ## What has changed since
@@ -97,9 +97,11 @@ With only ten requests such numbers are rough. Nine or ten of ten is hardly chan
 
 **What was not as it should be.**
 
-- Opus 5.6 needed between 1¼ and nearly 4 hours for a piece, with ten being made at once on one laptop, so it had to start earlier, before the last repairs to the scripts. Opus 5.5 worked with the version published here, except for the next two points, which were mended afterwards, and for the sentence that tells Claude when to load the skill (see “What has changed since”).
+- Opus 5.6 needed between 1¼ and nearly 4 hours for a piece, with ten being made at once on one laptop, so it had to start earlier, before the last repairs to the scripts. Opus 5.5 worked with the version published here, except for the next four points, which were mended afterwards, and for the sentence that tells Claude when to load the skill (see “What has changed since”).
 - One sheet was set in Arial, because the hand had named it as a stand-in for a typeface that cannot be had. Arial, Arial Black and Avenir Next are not offered any more.
 - The ordinary senate slides made by Opus 5.5 centre and scale themselves on the screen, and Chrome gave back a cropped picture of them. The first judges of that pair therefore saw a deck with its sides missing. Their answers were thrown away, and new judges got the whole slides. They are the ones counted above. The readers inside the skill had been shown a cropped deck by the same fault, so that piece had not really earned its place. The fault is mended, and the slides were made once more with the mended version. This time their readers saw the whole rival and still preferred the skill's, and so did two new judges. This extra try is not in the numbers.
+- A drawing or a menu that stays on the screen while the page scrolls was only in the first picture of it, and further down there was an empty space beside the words. The judges saw such pages like that, and so did the readers inside the skill. It concerns three pages, all of them made with the skill by Opus 5.5: the exam study page of the first test, and the choir page and the explainer for the student paper here. So the fault can only have cost the skill something, and the numbers were left as they are. Such a page is now photographed window after window, the way somebody sees it who scrolls.
+- After a look that a piece had not passed, the files for its last two readers stayed where they were, and the next readers could be sent to the old version by mistake. This happened in a trial after both tests. They are cleared away now.
 - Two of the ten pieces made by Opus 5.5, the food pantry and the lending desk, are drawn in the same system and look related. All ten had been started within one minute, which uses up most of the stock. Pieces made one after the other do not share one.
 
 These are the ten requests, with both answers by Opus 5.5.

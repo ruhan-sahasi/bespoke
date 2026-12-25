@@ -88,7 +88,7 @@ The judges are Claudes too, so take this as a sign and look at the pairs yoursel
 - It cannot promise you will like every piece, or that every piece beats the ordinary one. It can promise that each one starts somewhere different and has been checked, and that you are told when its readers still preferred the ordinary one. If none of them would ever have sent the new one, you get both.
 - Its pieces do not look alike, but they do have a hand: one large drawing that carries the facts, strong flat colours, hard edges, few words. Somebody who has seen many of them would know a new one.
 - A Claude checked the facts, not a person. Read anything important yourself.
-- It takes longer than a quick answer. In the tests Opus 5.5 took 19 to 36 minutes for a piece, where most took 4 to 6 without the skill. Opus 5.6 at its highest effort setting took between 1¼ and nearly 4 hours, where most took 30 to 65 minutes without. Ten were being made at once on one laptop.
+- It takes longer than a quick answer. In the tests Opus 5.5 took 19 to 36 minutes for a piece, where most took 4 to 6 without the skill. Opus 5.6 at its highest effort setting took between 1¼ and nearly 4 hours, where most took 30 to 65 minutes without. Ten were being made at once on one laptop. Nearly alone on it, a study guide took Opus 5.5 half an hour, and six slides took Opus 5.6, one effort setting lower, 53 minutes.
 - Decks are drawn as HTML and turned into PowerPoint files with editable text, tables and shapes. Drawings go in as pictures. The files were taken apart and looked at with the preview that macOS has built in, but not yet opened in PowerPoint itself.
 - Without Chrome the checks cannot run, and Claude works through a written checklist instead.
 

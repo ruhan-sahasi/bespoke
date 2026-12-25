@@ -86,6 +86,87 @@ export async function openUp(page, w, h, { mobile = false } = {}) {
   return hidden(await page.eval(LENGTHS)).map(a => `${a.all - a.shown}px of ${a.name}, which scrolls inside the page`);
 }
 
+// Runs in the page. A drawing beside the words or a menu down the side may stay on the screen while the rest scrolls. One
+// long picture has it only where it begins, and nothing beside all that follows. Marks what scrolls and answers true when
+// that is so. No more than a bar is not enough, and what lies over the whole window until somebody presses is left alone.
+const STAYS = `(() => {
+  const root = document.documentElement, all = Math.max(root.scrollHeight, document.body.scrollHeight), size = e => e.clientWidth * e.clientHeight,
+    area = all <= innerHeight + 4 && [...document.querySelectorAll("[data-bespoke-area]")].sort((a, b) => size(b) - size(a))[0],
+    step = area ? area.clientHeight : innerHeight, down = (area ? area.scrollHeight : all) - step, top = e => e.getBoundingClientRect().top,
+    go = y => (area || window).scrollTo({ top: y, behavior: "instant" }),
+    shows = e => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) &&
+      (e.innerText?.trim() || e.matches("svg,canvas,img,video") || e.querySelector("svg,canvas,img,video") || /url/.test(getComputedStyle(e).backgroundImage)),
+    held = [...document.querySelectorAll("body *")].filter(e =>
+      /fixed|sticky/.test(getComputedStyle(e).position) || area && !area.contains(e) && !e.contains(area) && !e.ownerSVGElement);
+  let stays = false, over = false;
+  if (down < step / 4 || down > step * 30) return false;
+  for (let y = 0; held.length && y < down && !stays && !over; ) {
+    y = Math.min(y + step, down);
+    go(y - 30);
+    const tops = held.map(top);
+    go(y);
+    held.forEach((e, i) => {
+      if (Math.abs(top(e) - tops[i]) >= 1) return;
+      const r = e.getBoundingClientRect(), w = (Math.min(r.right, innerWidth) - Math.max(r.left, 0)) / innerWidth, h = (Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / innerHeight;
+      if (w <= 0 || h <= 0 || w * h < 1 / 8 || !shows(e)) return;
+      if (w < 0.95 || h < 0.95 || getComputedStyle(e).position !== "fixed") stays = true;
+      else over ||= e.contains(document.elementFromPoint(innerWidth / 2, innerHeight / 2));
+    });
+  }
+  go(0);
+  if (stays && !over) (area || root).setAttribute("data-bespoke-turn", "");
+  return stays && !over;
+})()`,
+
+  // Goes to a place on the way down. Answers where that is, where the way ends, how high the window is, and how much of it
+  // lies under what stays at its top and at its foot. A column that is taken up from top to bottom hides nothing.
+  STOP = `(y => {
+    const e = document.querySelector("[data-bespoke-turn]"), whole = e === document.documentElement, by = whole ? window : e,
+      box = whole ? { left: 0, top: 0, right: innerWidth, bottom: innerHeight } : e.getBoundingClientRect(), high = box.bottom - box.top,
+      down = Math.max(e.scrollHeight, whole ? document.body.scrollHeight : 0) - high, go = y => by.scrollTo({ top: y, behavior: "instant" }), at = Math.max(0, Math.min(y, down)),
+      held = [...document.querySelectorAll("body *")].filter(e => /fixed|sticky/.test(getComputedStyle(e).position) && e.checkVisibility({ visibilityProperty: true, opacityProperty: true }));
+    go(at + 30 <= down ? at + 30 : at - 30);
+    const tops = held.map(e => e.getBoundingClientRect().top);
+    go(at);
+    const boxes = held.map(e => e.getBoundingClientRect()).filter((r, i) => Math.abs(r.top - tops[i]) < 1 && r.width && r.height),
+      columns = [...Array(24).keys()].map(i => {
+        const x = box.left + (i + 0.5) * (box.right - box.left) / 24, on = boxes.filter(r => r.left <= x && r.right >= x);
+        return [
+          Math.max(0, ...on.filter(r => r.top <= box.top + 8).map(r => r.bottom - box.top)),
+          Math.max(0, ...on.filter(r => r.bottom >= box.bottom - 8).map(r => box.bottom - r.top))
+        ];
+      }).filter(([a, b]) => Math.max(a, b) < high * 0.9),
+      most = k => columns.map(c => c[k]).sort((a, b) => b - a)[Math.floor(columns.length / 5)] || 0;
+    return { at, down, high, top: most(0), foot: most(1) };
+  })`;
+
+// Such a page as somebody sees it who goes down it: window after window, each once it has come to rest, and each beginning
+// where the last one ended. Null for any other.
+export async function windowsOf(page, { quiet = true, most = 70 } = {}) {
+  await page.eval(AREAS);
+  if (!(await page.eval(STAYS))) return null;
+  const stop = y => page.eval(`${STOP}(${y})`),
+    list = [];
+  for (let now = await stop(0); ; ) {
+    await sleep(quiet ? 150 : 500);
+    let seen = await page.shot();
+    for (let tries = quiet ? 6 : 0, last; tries && !last?.equals(seen); tries--) {
+      last = seen;
+      await sleep(180);
+      seen = await page.shot();
+    }
+    list.push(seen);
+    now = await stop(now.at); // a head may have become smaller on the way
+    if (list.length >= most || now.down - now.at < 40) break;
+    const end = now.at + now.high - now.foot - 24; // a line that is cut stands whole in the next one
+    let next = await stop(end - now.top);
+    if (Math.abs(next.top - now.top) > 4) next = await stop(end - next.top);
+    now = next.at < now.at + now.high / 8 ? await stop(now.at + now.high / 2) : next;
+  }
+  await stop(0);
+  return list;
+}
+
 // Runs in the page. A ground that stays while the page scrolls lies behind the words at every turn of the wheel, but Chrome
 // draws it only behind the first screen of a longer picture. So it becomes as long as the page, and so does a tint or a grain
 // in front that lets clicks pass. A start screen or the veil under a dialog lies over the page until somebody presses, and

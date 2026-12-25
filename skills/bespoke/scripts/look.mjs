@@ -16,7 +16,7 @@ import { moreToRead, reading } from "./lib/reading.mjs";
 import { free, shelf } from "./lib/shelf.mjs";
 import { ensureDir, guess, open, rasterPdf, scratch, spelled } from "./lib/sources.mjs";
 import { stand } from "./lib/stand.mjs";
-import { longGrounds, lowerBars, openUp, sample } from "./lib/whole.mjs";
+import { longGrounds, lowerBars, openUp, sample, windowsOf } from "./lib/whole.mjs";
 import * as ledger from "./lib/ledger.mjs";
 
 const HELP = `node look.mjs <design> [options]
@@ -201,12 +201,12 @@ const inRows = (pages, n, others) => {
 };
 
 // The whole of a long page at a glance: columns between the other views, narrower the longer it is.
-const overview = (data, w, h, ahead, behind) => {
+const overview = (data, w, h, ahead, behind, name = "whole page") => {
   for (let n = 3; ; n++) {
     const width = beside(n),
       all = h * width / w,
       cells = [...Array(Math.ceil(all / 900)).keys()].map(k => ({
-        label: k ? "continued" : "whole page",
+        label: k ? "continued" : name,
         data,
         width,
         height: Math.min(900, Math.round(all - k * 900)),
@@ -251,6 +251,24 @@ async function strips(page, w, from, to, each) {
     list.push({ data: await page.shot({ clip: { x: 0, y, width: w, height: h } }), h });
   }
   return list;
+}
+
+// Windows of a page one under another, with a gap that tells them apart, `each` to a picture.
+async function piled(browser, list, w, h, { each = 2, scale = 1 } = {}) {
+  const page = await browser.newPage(),
+    file = join(scratch("piled"), "p.html"),
+    [across, down, gap] = [w, h, 20].map(n => Math.round(n * scale)),
+    pictures = [];
+  for (let i = 0; i < list.length; i += each) {
+    const some = list.slice(i, i + each),
+      tall = some.length * (down + gap) - gap;
+    writeFileSync(file, `<!doctype html><style>body{margin:0;background:#8b8b8b}img{display:block;width:${across}px;height:${down}px;margin-bottom:${gap}px}</style>${some.map(d => `<img src="data:image/jpeg;base64,${d.toString("base64")}">`).join("")}`);
+    await page.size(across, tall);
+    await page.goto(pathToFileURL(file).href, { settle: 60 });
+    pictures.push({ data: await page.shot(), h: tall });
+  }
+  await page.close();
+  return pictures;
 }
 
 // A page many screens long on a phone: its strips as columns that stand side by side, five to a picture.
@@ -450,6 +468,7 @@ try {
       [vw, vh] = source.frame || (kind === "slides" ? [1920, 1080] : kind === "print" ? [1000, 1300] : [1440, 900]),
       turned = null, // the slides of a deck that shows one at a time
       first = null, // the first screen of a page, as it is before anything is opened
+      windows = null, // a page in which a part stays on the screen while the rest scrolls, window after window
       fold = null,
       missing = null, // the words that never came up
       H = 0; // how far down it is looked at
@@ -507,6 +526,7 @@ try {
         await page.eval(scrolledPast);
         first = await page.shot();
         fold = decodePng(await page.shot({ clip: { x: 0, y: 0, width: vw, height: vh, scale: 0.25 }, format: "png" }));
+        windows = await windowsOf(page, { quiet });
         const shut = await openUp(page, vw, vh);
         if (shut) await page.rest(quiet ? undefined : 900);
         missing = await neverSeen(page, vh);
@@ -751,9 +771,14 @@ try {
       if (H > vh + 40) {
         await page.eval(lowerBars);
         // The rest of a long page, two screens to a picture, so that its words can be read.
-        for (const [i, part] of (await strips(page, vw, vh, H, 2 * vh)).entries()) put(`desktop-${i + 2}.jpg`, part.data);
+        const rest = windows ? piled(browser, windows.slice(1), vw, vh) : strips(page, vw, vh, H, 2 * vh);
+        for (const [i, part] of (await rest).entries()) put(`desktop-${i + 2}.jpg`, part.data);
       }
-      if (H > vh * 1.15) whole = await page.shot({ clip: { x: 0, y: 0, width: vw, height: H, scale: Math.min(1, Math.max(7000 / H, 0.2)) } });
+      const glance = all => Math.min(1, Math.max(7000 / all, 0.2));
+      if (windows) {
+        const all = windows.length * (vh + 20) - 20;
+        whole = [(await piled(browser, windows, vw, vh, { each: windows.length, scale: glance(all) }))[0].data, vw, all];
+      } else if (H > vh * 1.15) whole = [await page.shot({ clip: { x: 0, y: 0, width: vw, height: H, scale: glance(H) } }), vw, H];
       shots.push({
         label: `${vw} wide, first screen${themes ? `, ${theme} theme (what this computer shows)` : ""}`,
         data: first,
@@ -772,7 +797,8 @@ try {
         await setTheme(p, t);
         await p.rest(quiet ? undefined : 900);
         await p.eval(scrolledPast);
-        const r = { first: await p.shot(), shut: await openUp(p, w, h, { mobile }) };
+        const r = { first: await p.shot(), windows: t === theme ? await windowsOf(p, { quiet, most: tall }) : null };
+        r.shut = await openUp(p, w, h, { mobile });
         if (r.shut) await p.rest(quiet ? undefined : 900);
         const missing = await neverSeen(p, h);
         await p.eval(longGrounds);
@@ -783,7 +809,7 @@ try {
           r.colours = palette(await sample(p, { width: w, height: down, scale: 0.2 })).filter(c => c.share > 0.002);
         } else {
           await p.eval(lowerBars);
-          r.strips = await strips(p, w, 0, Math.min(down, h * tall), 2 * h);
+          r.strips = r.windows ? await piled(browser, r.windows, w, h) : await strips(p, w, 0, Math.min(down, h * tall), 2 * h);
         }
         await p.close();
         return r;
@@ -930,9 +956,10 @@ try {
         }
       }
       info.states = opt.state.length;
+      info.windows = !!(windows || phone.windows);
       info.theme = themes ? theme : null;
     }
-    if (whole) shots.push(...overview(whole, vw, H, shots, [...behind, ...before]));
+    if (whole) shots.push(...overview(...whole, shots, [...behind, ...before], windows ? "window after window" : undefined));
     shots.push(...behind);
     if (framed) notPressed();
     if (unread.length)
@@ -1098,7 +1125,11 @@ const at = `${out}-readers`;
 // Once two readers have chosen it, or its rounds are over, nobody else is asked.
 const rounds = hand?.rounds || [],
   settled = rounds.at(-1)?.won ? "won" : rounds.length >= ledger.roundsFor(rounds) ? "over" : "";
-const readers = []; // what stands in that place, for the next look to clear away
+// What stands in that place, for the next look to clear away. It goes whatever comes of that look, or somebody would be sent
+// to a version that is gone. A look that asks nobody leaves it alone, because it may still be read.
+const left = (made.earlier.readers || []).filter(f => /^([0-9a-f]{6}|(look-)*reader-\d\.md)$/.test(f)),
+  readers = rival ? [] : left;
+if (rival) for (const f of left) rmSync(join(at, f), { recursive: true, force: true });
 
 // As much to read as in somebody else’s version of the same request is the commonest reason to lose against it. That version
 // is measured once, and again after it has changed. Before anybody is asked, the maker hears of it once.
@@ -1131,7 +1162,7 @@ if (sound && rival && !settled && !tooMuch && existsSync(rival)) {
   const files = [source.path || rest[0], rival],
     first = randomInt(2);
   if (info.short) short = { file: files[0], ...info.short };
-  for (const f of made.earlier.readers || []) if (/^([0-9a-f]{6}|(look-)*reader-\d\.md)$/.test(f)) rmSync(join(at, f), { recursive: true, force: true });
+  let apart = false; // the pictures of one of the two go down it window after window
   const dirs = [first, 1 - first].map(which => {
     const known = which && rivalSeen?.info ? rivalSeen : null,
       raw = known?.raw || scratch("pair"),
@@ -1142,13 +1173,14 @@ if (sound && rival && !settled && !tooMuch && existsSync(rival)) {
       short = { file: files[which], ...seen.info.short };
       return null;
     }
+    apart ||= !!seen.info.windows;
     mkdirSync(join(at, name), { recursive: true });
     readers.push(name);
     for (const f of readdirSync(raw).filter(f => f.endsWith(".jpg"))) copyFileSync(join(raw, f), join(at, name, f));
     return join(at, name);
   });
   // Two readers, because one alone is too easily of another mind the next time. Each piece comes first once.
-  if (dirs.every(Boolean)) pair = [{ dirs, yours: first + 1 }, { dirs: [...dirs].reverse(), yours: 2 - first }];
+  if (dirs.every(Boolean)) pair = Object.assign([{ dirs, yours: first + 1 }, { dirs: [...dirs].reverse(), yours: 2 - first }], { apart });
   if (!opt.out && existsSync(at)) writeFileSync(join(at, MARK), ""); // it goes with its neighbour
 }
 
@@ -1270,6 +1302,9 @@ else {
     pressed = info.states
       ? ` Pictures marked “pressed” show it after something was pressed.${pair ? " When only one of the two has them, the other one was not pressed: that is no fault of its own." : ""}`
       : "",
+    going = (pair ? pair.apart : info.windows)
+      ? " Where part of a page stays on the screen while the rest scrolls, its pictures go down it window after window, and that part is in every one of them."
+      : "",
     slow = "a place where the eye had to search or jump, words that are small or slow to read, a code or symbol to work out first, something hidden",
     from = opt.request || hand?.request, // where the words of the request are
     asked = from && existsSync(from) && readFileSync(from, "utf8").trim(),
@@ -1339,7 +1374,7 @@ else {
           `Two designers each made a finished piece ${wanted}`,
           `You are its reader, and a demanding art director.\n`,
           `1. Before you open anything, write down the three things you will really come to the finished piece for, each concrete enough to have a right answer or a clear end.${job ? ` For a piece like this one of them can be: ${job}` : ""}`,
-          `2. Open both sheets, then the single views.${pressed} Open nothing else, run nothing and measure nothing: what cannot be seen by looking does not count.`,
+          `2. Open both sheets, then the single views.${going}${pressed} Open nothing else, run nothing and measure nothing: what cannot be seen by looking does not count.`,
           // They may have no way to list a folder.
           ...dirs.map((d, i) => `   Piece ${i + 1}: ${join(d, "sheet.jpg")}, then in the same folder ${views(d).join(", ")}`),
           // Asked before they have learnt their way around a piece. Later they forgive it for being full.
@@ -1379,7 +1414,7 @@ else {
     L.push(
       `\nFRESH EYES: you made it, so you cannot see it. Start a new subagent with this brief:\n`,
       `  You are seeing a finished piece for the first time, as its reader and as a demanding art director. It was made ${wanted}`,
-      `  Look at ${info.sheet}, then at the single views in ${out}: ${single.join(", ")}. Then look at ${plainSheet}: the same words set plainly, to hold it against.${pressed}${info.earlier ? " Small pictures at the bottom marked “earlier” are other pieces by the same maker." : ""} ${eyes}`,
+      `  Look at ${info.sheet}, then at the single views in ${out}: ${single.join(", ")}. Then look at ${plainSheet}: the same words set plainly, to hold it against.${going}${pressed}${info.earlier ? " Small pictures at the bottom marked “earlier” are other pieces by the same maker." : ""} ${eyes}`,
       `  1. Look at the sheet from arm’s length. What do you see first, second and third on each page? Say where the levels of the words run together, and whether the thing this reader keeps looking for can be picked out at once.`,
       `  2. Do the reader’s job with both: ${job} If that does not fit this piece, do the three things its reader will come to it for. Name every point where the plain one was quicker or clearer, and what got in the way in the finished one: ${slow}.`,
       `  3. Name the three worst things to look at: where, what is wrong, and the change that fixes it. Overlaps, uneven gaps, weak drawing, empty or crowded areas and dull stretches all count.`,

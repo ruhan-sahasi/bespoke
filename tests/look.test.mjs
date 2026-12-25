@@ -492,6 +492,7 @@ describe("look", { concurrency: 4 }, () => {
       assert.match(brief, /FIRST LOOK n, EASIER n, BEAUTIFUL n, MADE FOR THIS n, SEND n, [A-Z]\d[A-Z]/);
       assert.match(brief, /before you read either[^]*OUT:[^]*TOGETHER:[^]*BETTER:/);
       assert.match(brief, /run nothing/i);
+      assert.doesNotMatch(brief, /window after window/);
     });
     // and nothing of ours lies next to them, where a reader who lists the folder would see it
     const beside = readdirSync(dirname(folders[0][0])).filter(f => !folders[0].some(d => d.endsWith(`/${f}`)));
@@ -895,13 +896,13 @@ sun.onpointerdown = () => { said.textContent = "Yes, it is shut on Sunday."; };<
           `<h1>One trip</h1><div style="height:560px"></div><button id="go">Play the trip</button><p id="said"></p><div style="height:1400px"></div><p>${P}</p>`,
           "button{font:20px Georgia;padding:14px 22px;background:#fff;color:#111;border:2px solid #111}.no{color:#ddd}"
         ).replace("</body>", "") +
-          `<script>go.onclick = () => setTimeout(() => { said.textContent = "Half way there, at the second stop."; said.className = "no"; }, 1500);
+          `<script>go.onclick = () => setTimeout(() => { said.textContent = "Half way there, at the second stop."; said.className = "no"; }, 6000);
 let done; go.onpointerdown = () => { done = scrollY; if (innerWidth > 600 && done > 0) document.querySelector("h1").insertAdjacentHTML("beforebegin", "<table style='width:3000px'><td>It moved</table>"); };</script>`
       ),
       base = [f, "--as", "page", "--no-record", "--keep", "no-idea", "one small trip"];
     const [early, later] = await Promise.all([
       run("look.mjs", [...base, "--state", "start", "#go"]),
-      run("look.mjs", [...base, "--state", "half way", "#go; wait 2"])
+      run("look.mjs", [...base, "--state", "half way", "#go; wait 6.5"])
     ]);
     assert.doesNotMatch(early.out, /low-contrast/);
     assert.match(later.out, /low-contrast \[half way/);
@@ -1224,6 +1225,94 @@ for (const b of [mon, sun]) b.onclick = () => { localStorage.setItem("answered",
     assert.ok(runs(phone, 8, [31, 90, 122])[0] < 3);
     // the first screens on the sheet: the wide one, and the phone beside it, which is 671 high there
     assert.ok(close(sheet.at(14 + 8, 14 + 670), RED) && close(sheet.at(14 + 1080 + 14 + 5, 14 + 664), RED));
+  });
+
+  // A drawing on the left that stays, a bar at the foot, and between them rows that can be told apart by their colours.
+  const PINNED = [255, 220, 0],
+    ROWS = [...Array(24).keys()].map(i => [40 + 80 * (i % 3), 40 + 80 * (Math.floor(i / 3) % 3), 40 + 80 * Math.floor(i / 9)]),
+    pinned = css => page(
+      `<aside><svg viewBox="0 0 100 100" width="100"><circle cx="50" cy="50" r="40"/></svg></aside><main><h1>Every reader</h1><p>${P}</p>${ROWS.map(c => `<div style="height:100px;background:rgb(${c})"></div>`).join("")}<footer>Loans</footer></main>`,
+      `body{margin:0}h1{margin:20px 0}aside{background:rgb(${PINNED})}footer{position:sticky;bottom:0;height:70px;background:rgb(0,255,255)}${css}`
+    ),
+    BESIDE = "body{display:grid;grid-template-columns:1fr 1fr}aside{position:sticky;top:0;height:100vh}@media (max-width:800px){body{display:block}aside{height:40vh}}",
+    // how many rows of pixels each colour takes up, down one line in every picture
+    seen = (pictures, xs) => ROWS.map(c => pictures.reduce((n, img, k) => n + xs[k].reduce((m, x) => m + [...Array(img.h).keys()].filter(y => close(img.at(x, y), c)).length, 0), 0));
+
+  test("a drawing that stays beside the words is in every picture of the page, and nothing is lost under a bar", async () => {
+    const out = join(dir, "beside"),
+      r = await run("look.mjs", [file("beside.html", pinned(BESIDE)), "--as", "page", "--no-record", "--out", out]),
+      wide = await Promise.all(["desktop.jpg", "desktop-2.jpg", "desktop-3.jpg"].map(f => picture(join(out, f)))),
+      phone = await picture(join(out, "phone.jpg"));
+    assert.deepEqual(wide.map(p => p.h), [900, 1820, 900], r.out);
+    for (const p of wide) for (let y = 450; y < p.h; y += 920) assert.ok(close(p.at(60, y), PINNED), `${y}`);
+    seen(wide, wide.map(() => [1300])).forEach((n, i) => assert.ok(n >= 96, `row ${i}: ${n}`));
+    // two windows in a column on the phone, and the drawing at the head of each
+    const columns = [...Array(Math.round((phone.w + 20) / 410)).keys()].map(i => i * 410 + 300);
+    assert.equal(phone.h, 2 * 844 + 20);
+    for (const x of columns) assert.ok(close(phone.at(x, 300), PINNED), `${x}`);
+    seen([phone], [columns]).forEach((n, i) => assert.ok(n >= 96, `row ${i} on a phone: ${n}`));
+  });
+
+  test("the same goes for an app in which only one side scrolls, and a veil over all of it is left alone", async () => {
+    const [half, veil] = [join(dir, "half"), join(dir, "veil")],
+      [r, v] = await Promise.all([
+        run("look.mjs", [
+          file("half.html", pinned("body{height:100vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}main{overflow:auto}")),
+          "--as", "app", "--no-record", "--out", half
+        ]),
+        run("look.mjs", [
+          file("veil.html", pinned(`${BESIDE}.ask{position:fixed;inset:0;z-index:9;background:#fff}`).replace("<aside>", `<div class="ask"><h2>Ready?</h2><button>Start</button></div><aside>`)),
+          "--as", "app", "--no-record", "--json", "--out", veil
+        ])
+      ]),
+      wide = await Promise.all(["desktop.jpg", "desktop-2.jpg", "desktop-3.jpg"].map(f => picture(join(half, f))));
+    assert.deepEqual(wide.map(p => p.h), [900, 1820, 900], r.out);
+    for (const p of wide) for (let y = 450; y < p.h; y += 920) assert.ok(close(p.at(60, y), PINNED), `${y}`);
+    seen(wide, wide.map(() => [1300])).forEach((n, i) => assert.ok(n >= 96, `row ${i}: ${n}`));
+    assert.equal(JSON.parse(v.json).info.windows, false);
+  });
+
+  test("nobody is sent to an older version: what the last readers were given goes with the next look, whatever comes of that", async () => {
+    const home = join(dir, "home-again"),
+      d = await run("deal.mjs", ["--job", "look-up", "--as", "print", "--tone", "calm", "--about", "library opening hours"], home),
+      out = join(dir, "again"),
+      full = (h, n = 15) => `<h2>${h}</h2>${`<p style="margin:0 0 14px">${P}</p>`.repeat(n)}`,
+      good = sheets("print", 816, 1056, [full("Winter hours", 12), full("Summer hours", 12)]),
+      mine = file("again.html", good),
+      other = file("again-ordinary.html", sheets("print", 816, 1056, ["Monday", "Friday", "Sunday"].map(h => full(h)))),
+      look = (...more) =>
+        run("look.mjs", [mine, "--as", "print", "--hand", /^HAND (\w+)/m.exec(d.out)[1], "--no-record", "--out", out, "--keep", "no-idea", "a plain notice", ...more], home),
+      there = () => readdirSync(`${out}-readers`).sort();
+    let r = await look("--against", other);
+    assert.match(r.out, /READY for fresh eyes/);
+    const first = there();
+    assert.deepEqual(first.filter(f => f.endsWith(".md")), ["reader-1.md", "reader-2.md"], r.out);
+    // they may still be reading while the maker looks at something for itself
+    await look();
+    assert.deepEqual(there(), first);
+    // a version that is not good enough to be shown: nobody can be asked about the one before it
+    file("again.html", good.replace("<h2", '<h2 style="color:#eee"'));
+    r = await look("--against", other);
+    assert.match(r.out, /NOT READY/);
+    assert.deepEqual(there(), []);
+    // and the names are the usual ones again
+    file("again.html", good);
+    r = await look("--against", other);
+    assert.deepEqual(there().filter(f => f.endsWith(".md")), ["reader-1.md", "reader-2.md"], r.out);
+    assert.equal(there().length, 4);
+  });
+
+  test("the readers are told when a part of one of the two stays on the screen", async () => {
+    const home = join(dir, "home-pinned"),
+      d = await run("deal.mjs", ["--job", "look-up", "--as", "page", "--tone", "calm", "--about", "library opening hours"], home),
+      long = css => page(`<aside><h2>Opening hours</h2><p>${P}</p></aside><main><h1>Every reader</h1>${`<p>${P}</p>`.repeat(16)}</main>`, `body{margin:0}aside,main{padding:30px}${css}`),
+      r = await run("look.mjs", [
+        file("hours.html", long("")), "--as", "page", "--hand", /^HAND (\w+)/m.exec(d.out)[1], "--no-record", "--out", join(dir, "pinned"),
+        "--keep", "no-idea", "a plain notice", "--against", file("hours-too.html", long(BESIDE))
+      ], home),
+      briefs = [...r.out.matchAll(/Read (\/.+reader-\d\.md) and do what it says/g)].map(m => readFileSync(m[1], "utf8"));
+    assert.equal(briefs.length, 2, r.out);
+    for (const b of briefs) assert.match(b, /single views\. Where part of a page stays on the screen[^.]*window after window/);
   });
 
   test("a ground that stays while the page scrolls lies behind all of it, and the veil of a dialog only over the first screen", async () => {
