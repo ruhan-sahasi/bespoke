@@ -383,7 +383,7 @@ The bread stall is the only page that was finished by the skill’s own rules, w
 
 **What the script got wrong.** While the pages were being made, the checker turned out to be mistaken in three ways, and sent builders back for nothing: it did not see a drawing move when the page draws it anew each time, it pulled a slider that already stood at its end the wrong way, and it called words faint that were only waiting for their turn in a scene. All three are mended, each with a test.
 
-**What this does not show.** The judges are Claudes and saw films cut into still frames, not the pages themselves. The pages were made and looked at in Chrome only, so nobody has scrolled them in Safari or Firefox or on a real phone. And two judges for each page are few: they agree with each other more than people would.
+**What this does not show.** The judges are Claudes and saw films cut into still frames, not the pages themselves. The pages were made and judged in Chrome. Two of them, the night market and the student council’s money, were also scrolled once in Safari’s engine, and their scenes play there too. None has been tried in Firefox or on a real phone. And two judges for each page are few: they agree with each other more than people would.
 
 ## The twenty requests, and both answers to each
 
