@@ -677,6 +677,7 @@ test("two readers who choose it end the rounds, in whatever order their answers 
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /^WON/m);
   assert.match(r.stdout, /no more readers/i);
+  assert.match(r.stdout, /other Claudes[^\n]*never people/);
   assert.equal(kept(home, h).rounds.length, 1);
   assert.equal(kept(home, h).rounds[0].won, true);
 });
@@ -775,6 +776,7 @@ test("made for the request, but sent by nobody twice running: then the idea is d
   assert.match(verdict(home, h, "SMG", "BM"), /NOT YET.*round 3 of 4/);
   const last = verdict(home, h, "BM", "BM");
   assert.match(last, /LAST ROUND/);
+  assert.match(last, /other Claudes[^\n]*never people/);
   assert.match(last, /version of round 3 did best/);
 });
 

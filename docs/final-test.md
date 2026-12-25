@@ -267,12 +267,19 @@ This is how the pieces made after each step did, all of them with Opus 5.5:
 | The same slides against the ordinary ones of the first try | 4 of 4 | 4 of 4 | 7, 5 | 3 of 4 |  |
 | **After the sixth** | | | | | |
 | Web app that compares two job offers | 4 of 4 | 4 of 4 | 12, 0 | 4 of 4 | 3, 2 |
+| The app for the shared house, third try | 4 of 4 | 4 of 4 | **2, 7** | **0 of 4** | 4 (1), 2 (1) |
+| **After the seventh** | | | | | |
+| Slides on smallpox, third try, against the ordinary ones of the first table | 4 of 4 | 4 of 4 | **3, 8** | **0 of 4** | 2, 1 |
 
-Each of the 68 times that a new Claude compared two of these pieces, it would have sent the skill’s and found it more beautiful. Against the ordinary version made for it, readers did 95 jobs sooner with the skill’s piece and 50 sooner with the other; 11 were level.
+Each of the 76 times that a new Claude compared two of these pieces, it would have sent the skill’s and found it more beautiful. Against the ordinary version made for it, readers did 97 jobs sooner with the skill’s piece and 57 sooner with the other; 14 were level.
 
-Three pieces could be held against the same strong ordinary one before and after the changes. For the economics guide the jobs went from 2, 10 to 7, 5, and for the café owner’s slides from 2, 10 to 7, 5. For the slides on smallpox nothing was gained: 0, 6 before and 0, 9 after. Their 6, 5 in the table was against an easier opponent. The last step came out of that.
+Three pieces could be held against the same strong ordinary one before and after the changes. For the economics guide the jobs went from 2, 10 to 7, 5, and for the café owner’s slides from 2, 10 to 7, 5. The slides on smallpox stayed behind: 0, 6 before, 0, 9 after the second step and 3, 8 after the seventh. (Their 6, 5 in the table was against an easier opponent.) In the last deck every dot, figure and colour is named, but its drawing of the ring shows nobody who is left out, and the ordinary one does. It is a distinctive deck, though: the four new Claudes gave it 1, 1, 1 and 1 on the scale from “made for this” to “template”, and the ordinary one 4, 3, 4 and 3.
 
-The skill’s own readers are a check and no proof. They passed the first deck for the café owner and both tries at the shared house, and new readers were quicker with the ordinary ones. They turned down the landing page and the second café deck, three times each, and both were handed over with a note that said so. All the new Claudes that saw those two against the ordinary version made for them would have sent the skill’s piece.
+The app for the shared house did not get quicker to use in three tries: 4, 4, then 3, 8, then 2, 7. In the third, each housemate is a single letter in the corner of a tile, and what somebody owes has to be added up across the tiles. The ordinary one has four buttons with whole names in the form, and a click on a name opens every line of their share. One more rule against this was tried in a small test and left out: there, all five answers with the old rules had whole names and a sum that opens, just like the five with the new one. So where a tool is used every day by several people, the ordinary version can still be the better one.
+
+The skill’s own readers are a check and no proof. They passed the first deck for the café owner and the first two tries at the app, and new readers were quicker with the ordinary ones. They turned down the landing page, the second café deck, the third try at the app and the third deck on smallpox, three times each, and all four were handed over with a note that said so. All the new Claudes that compared those four with an ordinary version would have sent the skill’s piece.
+
+Of 41 messages that spoke of these readers when a piece was handed over, 18 called them people or testers. They were other Claudes, and the script now has Claude say so.
 
 ### Discrete maths study guide
 

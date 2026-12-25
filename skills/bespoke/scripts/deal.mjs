@@ -413,12 +413,14 @@ if (command === "verdict") {
   // Only what is used on a screen can grow by a part without anything else getting fuller.
   const screens = h.as === "page" || h.as === "app",
     tidy = `Correct what they named, wherever that only makes the same design clearer, and anything wrong in the content. What they found missing goes in too${screens ? ", on a screen of its own if it would crowd what is there" : ", if it crowds nothing"}.`;
+  // Without this, 18 of 41 messages in the tests called these readers people or testers.
+  const called = " If your message mentions these readers, call them what they are: other Claudes that had not seen the piece, never people or testers.";
   if (won)
-    console.log(`WON\n${each.join("\n")}\n\nBoth would send yours and find it the more beautiful, and ${sooner === 2 ? "both were" : "one was"} done sooner with it. No more readers. ${tidy} Look once more: that shows whether anything broke, and has what you put in checked. Then hand it over.`);
+    console.log(`WON\n${each.join("\n")}\n\nBoth would send yours and find it the more beautiful, and ${sooner === 2 ? "both were" : "one was"} done sooner with it. No more readers. ${tidy} Look once more: that shows whether anything broke, and has what you put in checked. Then hand it over.${called}`);
   else if (rounds.length >= limit) {
     const top = rounds[best],
       missed = [...new Set(top.got.flatMap(g => POINTS.filter((_, n) => !g[n])))].join(", ");
-    console.log(`THAT WAS THE LAST ROUND\n${each.join("\n")}\n\nThe version of round ${best + 1} did best, so hand over that one. ${tidy} It lost on: ${missed}. Say so when you hand it over.${top.got.every(g => !g[SEND]) ? "\nBoth readers would still have sent the other piece. Say that too, and give the person both files, so that they can choose." : ""}`);
+    console.log(`THAT WAS THE LAST ROUND\n${each.join("\n")}\n\nThe version of round ${best + 1} did best, so hand over that one. ${tidy} It lost on: ${missed}. Say so when you hand it over.${called}${top.got.every(g => !g[SEND]) ? "\nBoth readers would still have sent the other piece. Say that too, and give the person both files, so that they can choose." : ""}`);
   } else if (dropped)
     console.log(`THE IDEA IS WRONG, not its details (round ${rounds.length} of ${limit})\n${each.join("\n")}\n\n${!wins(rounds[0]) ? "Both prefer the other piece in everything." : first ? "Neither would send it, and neither thinks it was made for this request." : "Twice running nobody would have sent it, and more polish does not change that."} Keep a copy of this version, in case the new one does worse. Then go back to step 5 with what they told you, and plan a new picture and a new page in the same system. This time the picture is the reader’s own thing, shown directly, so that nothing has to be worked out first. Then look again, with new readers.`);
   else
